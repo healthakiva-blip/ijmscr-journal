@@ -10,6 +10,7 @@ const navItems = [
   { label: "Submit Manuscript", href: "/submit" },
   { label: "Archive", href: "/archive" },
   { label: "Editorial Board", href: "/editorial-board" },
+  { label: "Partners", href: "/partners" },
   { label: "Policies", href: "/policies" },
   { label: "Contact", href: "/contact" },
 ];
@@ -27,9 +28,7 @@ function JournalLogo() {
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(() => 
-    typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
-  );
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -141,7 +140,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Footer */}
-      <footer className="border-t bg-muted/30 mt-auto">
+      <footer className="border-t bg-slate-50 dark:bg-slate-900/50 mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Journal info */}
@@ -185,7 +184,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   { label: "Publication Ethics", href: "/ethics" },
                   { label: "Peer Review Process", href: "/peer-review" },
                   { label: "All Policies", href: "/policies" },
-                  { label: "Editorial Board", href: "/editorial-board" },
+                  { label: "Partners & Affiliations", href: "/partners" },
                 ].map((link, i) => (
                   <li key={i}>
                     <Link href={link.href}>

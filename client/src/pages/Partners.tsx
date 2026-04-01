@@ -56,20 +56,70 @@ interface Membership {
 
 const partnerInstitutions: PartnerInstitution[] = [
   {
-    name: "Partner institutions will be listed here as they join",
+    name: "NIMS University",
     type: "university",
     location: "Jaipur, Rajasthan",
     country: "India",
     partnerSince: "2026",
-    description: "We are actively seeking partnerships with medical colleges, universities, hospitals, and research institutions across India and internationally. Partner institutions receive special benefits for their faculty and PG students.",
+    description: "NIMS University is a NAAC-accredited deemed university offering undergraduate, postgraduate, and doctoral programs in medical, dental, nursing, pharmacy, and allied health sciences. NIMS Medical College & Hospital is a leading tertiary care teaching hospital in Rajasthan.",
+    website: "https://nimsuniversity.org",
     tier: "founding",
-    benefits: [
-      "50% discount on APCs (when applicable) for affiliated authors",
-      "Priority peer review (faster turnaround)",
-      "Institutional subscription to the editorial dashboard",
-      "Co-branded certificates for published authors",
-      "Annual research collaboration opportunities",
-    ],
+    benefits: ["Faculty publication support", "PG thesis publication pathway", "Joint research initiatives"],
+  },
+  {
+    name: "Arya Medical College & Hospital",
+    type: "hospital",
+    location: "Jaipur, Rajasthan",
+    country: "India",
+    partnerSince: "2026",
+    description: "Arya Medical College, established under Arya Group of Colleges, provides comprehensive medical education and clinical training. The institution fosters a strong research culture among its faculty and postgraduate students.",
+    tier: "founding",
+    benefits: ["Dedicated submission channel", "Faculty mentorship for first-time authors", "Institutional certificates"],
+  },
+  {
+    name: "Geetanjali Medical College & Hospital, Udaipur",
+    type: "hospital",
+    location: "Udaipur, Rajasthan",
+    country: "India",
+    partnerSince: "2026",
+    description: "Geetanjali Medical College & Hospital, affiliated with Geetanjali University, is a premier medical institution in southern Rajasthan with robust academic and research programs across all clinical and pre-clinical departments.",
+    website: "https://geetanjaliuniversity.com",
+    tier: "founding",
+    benefits: ["PG dissertation publication support", "Fast-track review for institutional submissions", "Joint CME programs"],
+  },
+  {
+    name: "Geetanjali Medical College & Hospital, Jaipur",
+    type: "hospital",
+    location: "Jaipur, Rajasthan",
+    country: "India",
+    partnerSince: "2026",
+    description: "The Jaipur campus of Geetanjali Medical College extends quality medical education and tertiary healthcare services. Faculty and PG students contribute actively to clinical research in community medicine, general medicine, and surgical specialties.",
+    tier: "academic",
+    benefits: ["Publication fee waivers", "Research methodology workshops", "Co-branded author certificates"],
+  },
+];
+
+const professionalSocieties = [
+  {
+    name: "IAPSM — Indian Association of Preventive & Social Medicine",
+    description: "The premier national body for Community Medicine and Public Health professionals in India. IAPSM members include faculty from all medical colleges across the country, actively engaged in public health research, teaching, and field practice.",
+    website: "https://www.iapsm.org",
+    memberBenefits: "IAPSM members receive priority review and special consideration for thematic issues on public health, epidemiology, and community medicine.",
+    status: "affiliated" as const,
+  },
+  {
+    name: "IMA — Indian Medical Association",
+    description: "The largest voluntary organization of doctors in India with branches in every district. IMA members from all specialties are welcome to submit research and case reports.",
+    website: "https://www.ima-india.org",
+    memberBenefits: "IMA members and their institutional affiliates can access discounted publication support.",
+    status: "planned" as const,
+  },
+  {
+    name: "IPHA — Indian Public Health Association",
+    description: "A professional body dedicated to promoting public health research and practice in India. IPHA publishes the Indian Journal of Public Health and organizes national conferences.",
+    website: "https://www.iphaonline.org",
+    memberBenefits: "IPHA members working in public health, environmental health, and health systems research are encouraged to submit.",
+    status: "planned" as const,
   },
 ];
 
@@ -296,24 +346,80 @@ export default function Partners() {
             Medical colleges, universities, and hospitals that collaborate with IJMSCR to advance medical research and publication.
           </p>
 
-          <Card className="border-dashed border-2 border-primary/30 bg-primary/5">
-            <CardContent className="p-8 text-center">
-              <Building2 className="h-10 w-10 text-primary/40 mx-auto mb-4" />
-              <h3 className="font-semibold text-lg mb-2">Seeking Founding Partners</h3>
-              <p className="text-sm text-muted-foreground max-w-lg mx-auto mb-4">
-                IJMSCR is actively seeking partnerships with medical institutions across India and internationally.
-                Founding partners will be prominently featured and receive exclusive benefits for their faculty and postgraduate students.
-              </p>
-              <div className="flex flex-wrap justify-center gap-3 mb-4">
-                <Badge variant="outline" className="gap-1"><Stethoscope className="h-3 w-3" /> Medical Colleges</Badge>
-                <Badge variant="outline" className="gap-1"><Building2 className="h-3 w-3" /> Teaching Hospitals</Badge>
-                <Badge variant="outline" className="gap-1"><GraduationCap className="h-3 w-3" /> Universities</Badge>
-                <Badge variant="outline" className="gap-1"><Microscope className="h-3 w-3" /> Research Institutes</Badge>
-                <Badge variant="outline" className="gap-1"><Users className="h-3 w-3" /> Medical Societies</Badge>
-                <Badge variant="outline" className="gap-1"><Landmark className="h-3 w-3" /> Government Bodies</Badge>
-              </div>
+          <div className="grid sm:grid-cols-2 gap-4 mb-6">
+            {partnerInstitutions.map((inst) => (
+              <Card key={inst.name} className="hover:shadow-md transition-shadow" data-testid={`card-partner-${inst.name.toLowerCase().replace(/\s+/g, "-").slice(0, 30)}`}>
+                <CardContent className="p-5">
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                        {inst.type === "university" ? <GraduationCap className="h-4 w-4 text-primary" /> : <Stethoscope className="h-4 w-4 text-primary" />}
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-sm leading-tight">{inst.name}</h3>
+                        <p className="text-xs text-muted-foreground flex items-center gap-1"><MapPin className="h-3 w-3" />{inst.location}</p>
+                      </div>
+                    </div>
+                    <Badge variant={inst.tier === "founding" ? "default" : "secondary"} className="text-xs shrink-0">
+                      {inst.tier === "founding" ? "Founding" : "Academic"}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed mb-3">{inst.description}</p>
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    {inst.benefits.map((b, i) => (
+                      <span key={i} className="inline-flex items-center gap-1 text-xs text-primary/80">
+                        <CheckCircle className="h-3 w-3" /> {b}
+                      </span>
+                    ))}
+                  </div>
+                  {inst.website && (
+                    <a href={inst.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
+                      Visit website <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Professional Societies */}
+          <h3 className="font-semibold text-base mb-3 flex items-center gap-2 mt-8">
+            <Users className="h-4 w-4 text-primary" />
+            Professional Society Affiliations
+          </h3>
+          <div className="space-y-3 mb-6">
+            {professionalSocieties.map((soc) => (
+              <Card key={soc.name} className="hover:shadow-sm transition-shadow">
+                <CardContent className="p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <h4 className="font-semibold text-sm">{soc.name}</h4>
+                        <Badge variant={soc.status === "affiliated" ? "default" : "outline"} className="text-xs">
+                          {soc.status === "affiliated" ? "Affiliated" : "Planned"}
+                        </Badge>
+                      </div>
+                      <p className="text-xs text-muted-foreground leading-relaxed mb-1">{soc.description}</p>
+                      <p className="text-xs text-primary/80">{soc.memberBenefits}</p>
+                    </div>
+                    <a href={soc.website} target="_blank" rel="noopener noreferrer" className="shrink-0">
+                      <Button variant="outline" size="sm" className="gap-1 text-xs">
+                        <ExternalLink className="h-3 w-3" /> Visit
+                      </Button>
+                    </a>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* CTA for more partners */}
+          <Card className="border-dashed border-2 border-primary/20 bg-primary/5">
+            <CardContent className="p-6 text-center">
+              <p className="text-sm text-muted-foreground mb-3">More institutional partnerships are being finalized. Interested in partnering?</p>
               <Button
                 onClick={() => document.getElementById("become-a-partner")?.scrollIntoView({ behavior: "smooth" })}
+                variant="outline"
                 className="gap-2"
                 data-testid="button-become-partner-cta"
               >
