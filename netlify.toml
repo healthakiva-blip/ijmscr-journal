@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist/public"
+
+# SPA redirect — all routes go to index.html (hash routing handles the rest)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
