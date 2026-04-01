@@ -12,7 +12,11 @@ import Submit from "@/pages/Submit";
 import Archive from "@/pages/Archive";
 import EditorialBoard from "@/pages/EditorialBoard";
 import Ethics from "@/pages/Ethics";
+import PeerReview from "@/pages/PeerReview";
+import Policies from "@/pages/Policies";
 import Contact from "@/pages/Contact";
+import ArticleView from "@/pages/ArticleView";
+import Partners from "@/pages/Partners";
 
 function AppRouter() {
   return (
@@ -22,8 +26,12 @@ function AppRouter() {
       <Route path="/guidelines" component={Guidelines} />
       <Route path="/submit" component={Submit} />
       <Route path="/archive" component={Archive} />
+      <Route path="/article/:id" component={ArticleView} />
       <Route path="/editorial-board" component={EditorialBoard} />
       <Route path="/ethics" component={Ethics} />
+      <Route path="/peer-review" component={PeerReview} />
+      <Route path="/policies" component={Policies} />
+      <Route path="/partners" component={Partners} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>

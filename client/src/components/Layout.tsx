@@ -10,7 +10,7 @@ const navItems = [
   { label: "Submit Manuscript", href: "/submit" },
   { label: "Archive", href: "/archive" },
   { label: "Editorial Board", href: "/editorial-board" },
-  { label: "Ethics", href: "/ethics" },
+  { label: "Policies", href: "/policies" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -183,9 +183,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <ul className="space-y-2">
                 {[
                   { label: "Publication Ethics", href: "/ethics" },
-                  { label: "Peer Review Process", href: "/ethics" },
+                  { label: "Peer Review Process", href: "/peer-review" },
+                  { label: "All Policies", href: "/policies" },
                   { label: "Editorial Board", href: "/editorial-board" },
-                  { label: "Contact Us", href: "/contact" },
                 ].map((link, i) => (
                   <li key={i}>
                     <Link href={link.href}>
