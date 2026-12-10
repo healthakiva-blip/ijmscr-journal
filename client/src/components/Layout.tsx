@@ -83,6 +83,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col">
       <a href="#main" className="pm-skip">Skip to content</a>
+      {import.meta.env.VITE_PREVIEW === "1" && (
+        <p className="bg-amber-100 text-amber-950 text-xs text-center px-4 py-2">
+          Preview build. The article shown is a labelled test file, and the forms are not connected.
+        </p>
+      )}
       <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5 shrink-0" data-testid="link-home">

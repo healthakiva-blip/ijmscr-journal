@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { withViewTransition } from "@/lib/motion";
 import { Switch, Route, Router, Redirect, type BaseLocationHook } from "wouter";
 import { useBrowserLocation } from "wouter/use-browser-location";
+import { memoryLocation } from "wouter/memory-location";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -60,12 +61,16 @@ function AppRouter() {
   );
 }
 
+// Self-contained preview build (VITE_PREVIEW=1): routes live in memory so the site runs inside a single hosted page.
+const PREVIEW = import.meta.env.VITE_PREVIEW === "1";
+const previewLocation = PREVIEW && typeof window !== "undefined" ? memoryLocation({ path: "/" }) : null;
+
 export default function App({ ssrPath, ssrSearch }: { ssrPath?: string; ssrSearch?: string }) {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Router hook={useCleanLocation} ssrPath={ssrPath} ssrSearch={ssrSearch}>
+        <Router hook={previewLocation?.hook ?? useCleanLocation} ssrPath={ssrPath} ssrSearch={ssrSearch}>
           <AppRouter />
         </Router>
       </TooltipProvider>

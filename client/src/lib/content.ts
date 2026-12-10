@@ -67,7 +67,7 @@ export function useArticlePage(slug: string): { article: ArticlePage | null; sta
     }
     let live = true;
     setStatus("loading");
-    fetch(dataPath(slug))
+    fetch(import.meta.env.VITE_PREVIEW === "1" ? dataPath(slug).slice(1) : dataPath(slug))
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d: ArticlePage) => live && (setArticle(d), setStatus("ready")))
       .catch(() => live && setStatus("missing"));

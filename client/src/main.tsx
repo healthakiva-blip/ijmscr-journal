@@ -10,5 +10,5 @@ if (window.location.hash.startsWith("#/")) {
 
 const root = document.getElementById("root")!;
 // Pages are pre-rendered at build time: hydrate them. The dev server serves an empty shell: render.
-if (root.firstElementChild) hydrateRoot(root, <App />);
+if (root.firstElementChild && import.meta.env.VITE_PREVIEW !== "1") hydrateRoot(root, <App />);
 else createRoot(root).render(<App />);
