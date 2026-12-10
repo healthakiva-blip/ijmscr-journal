@@ -9,6 +9,14 @@ no credential access, network use limited to documentation links). Keep the lice
 | accessibility-testing | [KreerC/ACCESSIBILITY.md](https://github.com/KreerC/ACCESSIBILITY.md) | 2bf8ddc | MIT (conesible.de) |
 | unslop | [heydamir/unslop](https://github.com/heydamir/unslop) | 8091f22 | CC BY 4.0 (Damir Sokolovsky). Its scripts launch a local Chrome/ffmpeg only when you ask for a page snapshot or video. |
 | jats-xml-conversion, citation-verification, image-integrity, statistical-review, prisma-compliance, credit-taxonomy | [edithatogo/scholarly-publishing-agents](https://github.com/edithatogo/scholarly-publishing-agents) | ddee062 | MIT (Dylan A. Mordaunt). Frontmatter added for Claude skill format; text unchanged. |
+| ui-ux-pro-max, design-system, brand, banner-design, ui-styling | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 7a2be25 | MIT (Next Level Builder). ui-styling bundles open-licensed fonts with their licence files. |
+| web-design-guidelines, vercel-composition-patterns, vercel-react-view-transitions, vercel-react-best-practices | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | 5a37a63 | MIT (Vercel). Three folders renamed to match their skill names. |
+| extract-design-md, taste-design | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | 7a82e1b | Apache-2.0 (Google LLC). Modified: extract-design-md's name changed from `stitch::extract-design-md` to a valid skill name. Google Stitch is optional for both. |
+| gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-react, gsap-frameworks, gsap-performance, gsap-utils | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | aed9cfd | MIT (GreenSock) |
+| webapp-testing | [anthropics/skills](https://github.com/anthropics/skills) | c82f95b | Apache-2.0 (Anthropic) |
+| brainstorming, writing-plans, test-driven-development, systematic-debugging, verification-before-completion | [obra/superpowers](https://github.com/obra/superpowers) | 22f0b46 | MIT (Jesse Vincent). Some mention other Superpowers skills (executing-plans, subagent-driven-development) that are not installed; skip those steps. |
 | publish-article | This repository | — | Same as repository |
+
+Review date for all rows above the publish-article row: 10 Dec 2026 (patterns scanned: pipe-to-shell installers, obfuscated code, reverse shells, hidden Unicode, prompt-injection phrases).
 
 To update a skill, re-clone its source, review the diff, and replace the folder.
