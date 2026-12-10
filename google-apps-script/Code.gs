@@ -1,33 +1,37 @@
 /**
  * Project Medicine — Google Apps Script back office
  *
- * Handles every form on projectmedicinejournal.com:
- *   submit_manuscript  → "Submissions" sheet + Drive folder per manuscript + editor and author emails
- *   status             → manuscript tracker (reads the Status column; editors update it by hand)
- *   contact            → "Contact Messages" sheet
- *   subscribe          → "Subscribers" sheet (new-article alerts)
- *   editor_application → "Editor Applications" sheet
+ * Lives inside the "Project Medicine — Editorial Office" Google Sheet (Extensions → Apps Script).
  *
- * Deploy: Deploy → Manage deployments → New version. Execute as: Me. Who has access: Anyone.
- * Approve the Drive and Gmail permissions when asked. Then set the web-app URL as VITE_APPS_SCRIPT_URL in Netlify.
+ *   POST submit_manuscript  → Submissions / Authors / Reviewers tabs, one Drive folder per manuscript, emails
+ *   POST status             → manuscript tracker on /track
+ *   POST contact | subscribe | editor_application
+ *   GET  ?action=articles&token=…   → rows of the Articles tab marked "Published" (read by the website build)
+ *   GET  ?action=file&id=…&token=…  → a published article's PDF or Word file (only files linked from a Published row)
+ *
+ * Menu "Project Medicine" (appears when the sheet opens):
+ *   Set up (run once) · Publish website now · Show sync token
+ *
+ * Deploy: Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
+ * Full instructions: docs/BACKEND-SETUP.md in the website repository.
  */
 
-const SPREADSHEET_ID = "108dQFzqogKIjMWeMB2IlbhvVzKVY26gWH_S5pjz1gBI";
+// ── Configuration ───────────────────────────────────────────────────────────
+// IDs of the sheet and Drive folders created for you. Change them here only if you move to new files.
+const SPREADSHEET_ID = "1UgaloZobzljjJMewK6ykPLXZmBpxjcwWdgt25D10AaI";
+const SUBMISSIONS_FOLDER_ID = "1PtAuj5LmFjomHONZznL4GLdo71gXnQ0q";
 const EDITOR_EMAIL = "support@akivahealth.com";
 const JOURNAL = "Project Medicine: Global Health & Surgery";
 const SITE = "https://projectmedicinejournal.com";
-const UPLOAD_FOLDER_NAME = "Project Medicine Submissions";
+const TZ = "Asia/Kolkata";
 
-// Submissions sheet columns (1-based). The first 17 match the original tracker layout.
-const COL = { ID: 1, TITLE: 2, CORR_EMAIL: 5, STATUS: 14, UPDATED: 16 };
-
-// Anti-spam: reject forms filled faster than this, and limit submissions per email per day
-const MIN_FILL_MS = 4000;
+const MIN_FILL_MS = 4000;                    // forms filled faster than this are treated as bots
 const MAX_SUBMISSIONS_PER_EMAIL_PER_DAY = 3;
 
-/** Status values editors may type in the Status column; shown to authors on /track */
-const STATUSES = ["Submitted", "Editorial screening", "Under review", "Revision requested", "Decision: accepted", "Decision: rejected", "In production", "Published", "Withdrawn"];
+/** Primary research on people: an ethics committee (IEC/IRB) letter is mandatory. Case reports need patient consent instead. */
+const ETHICS_LETTER_TYPES = ["original_research", "short_communication", "case_series"];
 
+// ── Entry points ────────────────────────────────────────────────────────────
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
@@ -45,14 +49,46 @@ function doPost(e) {
   }
 }
 
-function doGet() {
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.action === "articles") return handlePublishedArticles(p);
+  if (p.action === "file") return handlePublishedFile(p);
   return json({ status: "ok", service: JOURNAL });
 }
 
-// ── Spam protection ──────────────────────────────────────────────────────────
+// ── Sheet helpers (columns are found by header name, so editors may add columns at the end) ──
+function ss() { return SpreadsheetApp.openById(SPREADSHEET_ID); }
+
+function tab(name) {
+  const sheet = ss().getSheetByName(name);
+  if (!sheet) throw new Error('Tab "' + name + '" not found. Run Project Medicine → Set up.');
+  return sheet;
+}
+
+function headers(sheet) {
+  return sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+}
+
+/** Append a row given an object keyed by header names; unknown keys are ignored. */
+function appendByHeader(sheet, obj) {
+  const h = headers(sheet);
+  sheet.appendRow(h.map(function (name) { return obj[name] === undefined ? "" : obj[name]; }));
+}
+
+function rowsAsObjects(sheet) {
+  const values = sheet.getDataRange().getValues();
+  const h = values[0].map(String);
+  return values.slice(1).map(function (r, i) {
+    const o = { _row: i + 2 };
+    h.forEach(function (name, j) { o[name] = r[j]; });
+    return o;
+  });
+}
+
+// ── Spam protection ─────────────────────────────────────────────────────────
 function isBot(data) {
-  if (data.website) return true;                                   // honeypot field filled
-  if (Number(data.elapsedMs || 0) < MIN_FILL_MS) return true;      // filled impossibly fast
+  if (data.website) return true;                              // honeypot field filled
+  if (Number(data.elapsedMs || 0) < MIN_FILL_MS) return true; // filled impossibly fast
   return false;
 }
 
@@ -61,59 +97,116 @@ function rateLimited(key, max) {
   const k = "rl_" + Utilities.base64EncodeWebSafe(key).slice(0, 200);
   const n = Number(cache.get(k) || 0);
   if (n >= max) return true;
-  cache.put(k, String(n + 1), 21600); // 6 hours
+  cache.put(k, String(n + 1), 21600);
   return false;
 }
 
 // ── Submissions ─────────────────────────────────────────────────────────────
-function saveFiles(manuscriptId, filesJson) {
-  if (!filesJson) return "";
-  const files = JSON.parse(filesJson);
-  if (!files.length) return "";
-  const roots = DriveApp.getFoldersByName(UPLOAD_FOLDER_NAME);
-  const root = roots.hasNext() ? roots.next() : DriveApp.createFolder(UPLOAD_FOLDER_NAME);
-  const folder = root.createFolder(manuscriptId);
-  files.forEach(function (f) {
-    const bytes = Utilities.base64Decode(f.data);
-    const safeName = (f.role + " - " + f.name).replace(/[\\/:*?"<>|]/g, "_");
-    folder.createFile(Utilities.newBlob(bytes, f.mimeType, safeName));
-  });
-  return folder.getUrl();
-}
-
 function nextManuscriptId(sheet) {
-  const year = new Date().getFullYear();
-  const prefix = "PM-" + year + "-";
-  const ids = sheet.getLastRow() > 1 ? sheet.getRange(2, COL.ID, sheet.getLastRow() - 1, 1).getValues().map(function (r) { return String(r[0]); }) : [];
+  const prefix = "PM-" + new Date().getFullYear() + "-";
   let max = 0;
-  ids.forEach(function (id) { if (id.indexOf(prefix) === 0) max = Math.max(max, Number(id.slice(prefix.length)) || 0); });
+  rowsAsObjects(sheet).forEach(function (r) {
+    const id = String(r["Manuscript ID"] || "");
+    if (id.indexOf(prefix) === 0) max = Math.max(max, Number(id.slice(prefix.length)) || 0);
+  });
   return prefix + String(max + 1).padStart(3, "0");
 }
 
+/** Files that must be present, by article type and ethics answers. Mirrors the website's checks. */
+function requiredRoles(s) {
+  const roles = ["manuscript", "title-page", "author-declaration"];
+  if (s.ethics && s.ethics.humans === "yes" && ETHICS_LETTER_TYPES.indexOf(s.articleType) >= 0) roles.push("ethics-approval");
+  if (s.ethics && s.ethics.animals === "yes") roles.push("animal-ethics-approval");
+  if (s.articleType === "case_report" || s.articleType === "case_series") roles.push("patient-consent");
+  return roles;
+}
+
+function saveFiles(manuscriptId, files) {
+  const root = DriveApp.getFolderById(SUBMISSIONS_FOLDER_ID);
+  const folder = root.createFolder(manuscriptId);
+  const saved = [];
+  files.forEach(function (f, i) {
+    const safe = (String(i + 1).padStart(2, "0") + " " + f.role + " - " + f.name).replace(/[\\/:*?"<>|]/g, "_");
+    const file = folder.createFile(Utilities.newBlob(Utilities.base64Decode(f.data), f.mimeType, safe));
+    saved.push(f.role + ": " + file.getUrl());
+  });
+  return { folderUrl: folder.getUrl(), list: saved.join("\n") };
+}
+
 function handleManuscriptSubmission(data) {
-  const email = String(data.correspondingEmail || "").trim().toLowerCase();
-  if (!email || !data.title) return fail("Title and corresponding author email are required.");
-  if (data.privacyConsent !== "true") return fail("Privacy consent is required.");
+  const s = JSON.parse(data.submission || "{}");
+  const files = JSON.parse(data.files || "[]");
+  const authors = s.authors || [];
+  const corr = authors.filter(function (a) { return a.corresponding; })[0];
+  if (!s.title || !corr || !corr.email) return fail("Title and a corresponding author with an email address are required.");
+  if (!s.agreements || !s.agreements.privacy) return fail("Privacy consent is required.");
+  const have = files.map(function (f) { return f.role; });
+  const missing = requiredRoles(s).filter(function (r) { return have.indexOf(r) < 0; });
+  if (missing.length) return fail("Missing required file(s): " + missing.join(", ") + ".");
+
+  const email = String(corr.email).trim().toLowerCase();
   if (rateLimited("sub_" + email, MAX_SUBMISSIONS_PER_EMAIL_PER_DAY)) return fail("Too many submissions from this email today. Please contact the editorial office.");
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
-  let manuscriptId, filesUrl = "";
+  let manuscriptId, saved = { folderUrl: "", list: "" };
   try {
-    const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName("Submissions");
-    if (!sheet) return fail("Submissions sheet not found");
+    const sheet = tab("Submissions");
     manuscriptId = nextManuscriptId(sheet);
-    try { filesUrl = saveFiles(manuscriptId, data.files); } catch (fileErr) { filesUrl = "UPLOAD FAILED: " + fileErr.message; }
+    try { saved = saveFiles(manuscriptId, files); } catch (fileErr) { saved = { folderUrl: "UPLOAD FAILED: " + fileErr.message, list: "" }; }
     const now = new Date();
-    sheet.appendRow([
-      manuscriptId, data.title || "", data.authors || "", data.correspondingAuthor || "", email,
-      data.affiliation || "", data.articleType || "", data.specialty || "", data.keywords || "",
-      (data.abstract || "").substring(0, 3000), data.ethicsApproval || "", data.conflictOfInterest || "",
-      (data.coverLetter || "").substring(0, 1000), "Submitted", now, now, filesUrl,
-      // extra columns (R onwards)
-      data.waiverRequested === "true" ? "Waiver requested" : "", data.usedAuthorServices === "true" ? "Used publisher author services" : "",
-      data.reportingGuideline || "", data.fundingSources || "", data.clinicalTrialReg || "", data.aiUsed || "", data.authorsJson || "",
-    ]);
+    const eth = s.ethics || {}, dec = s.declarations || {}, fees = s.fees || {};
+    const reviewers = s.reviewers || [];
+    const listReviewers = function (type) {
+      return reviewers.filter(function (r) { return r.type === type; })
+        .map(function (r) { return r.name + " <" + (r.email || "") + ">" + (r.institution ? ", " + r.institution : ""); }).join("\n");
+    };
+    appendByHeader(sheet, {
+      "Manuscript ID": manuscriptId, "Received": now, "Status": "Submitted",
+      "Article type": s.articleType, "Study design": s.studyDesign || "", "Specialty": s.specialty,
+      "Title": s.title, "Running title": s.runningTitle || "", "Keywords": (s.keywords || []).join("; "),
+      "Abstract": String(s.abstract || "").substring(0, 5000), "Abstract words": s.abstractWords || "",
+      "Main text words": s.mainTextWords || "", "Figures": s.figures || "", "Tables": s.tables || "",
+      "Corresponding author": corr.name, "Corresponding email": email, "Corresponding phone": s.phone || "",
+      "Country": corr.country || "",
+      "Authors": authors.map(function (a) { return a.name; }).join("; "), "Author count": authors.length,
+      "Human participants": eth.humans || "", "Animal subjects": eth.animals || "",
+      "Ethics committee": eth.committee || "", "Ethics approval no.": eth.approvalNumber || "",
+      "Ethics approval date": eth.approvalDate || "",
+      "Consent": [eth.consent, eth.consentNote].filter(String).join(": "),
+      "Animal ethics body": eth.animalBody || "", "Animal approval no.": eth.animalApproval || "",
+      "Animal study country": eth.animalCountry || "",
+      "Trial registration": [eth.trialRegistry, eth.trialNumber].filter(String).join(" "),
+      "Reporting guideline": s.reportingGuideline || "",
+      "Funding": dec.funding || "", "Competing interests": dec.competingInterests || "",
+      "Data availability": dec.dataAvailability || "",
+      "AI use": dec.aiUse === "yes" ? "Yes: " + (dec.aiDescription || "") : "No",
+      "Preprint or prior presentation": dec.preprint || "",
+      "Suggested reviewers": listReviewers("Suggested"), "Opposed reviewers": listReviewers("Opposed"),
+      "Publication fee accepted": fees.accepted ? "Yes" : "No",
+      "Waiver requested": fees.waiver ? "Yes" : "No", "Waiver reason": fees.waiverReason || "",
+      "Partner institution": fees.partnerInstitution || "",
+      "Author services used": s.authorServices ? "Yes" : "No",
+      "Cover letter": String(s.coverLetter || "").substring(0, 5000),
+      "Drive folder": saved.folderUrl, "Files": saved.list, "Last updated": now,
+    });
+    const authorsTab = tab("Authors");
+    authors.forEach(function (a, i) {
+      appendByHeader(authorsTab, {
+        "Manuscript ID": manuscriptId, "Order": i + 1, "Name": a.name, "Degrees": a.degrees || "",
+        "Department": a.department || "", "Institution": a.institution || "", "City": a.city || "",
+        "Country": a.country || "", "Email": a.email || "", "ORCID": a.orcid || "",
+        "Corresponding": a.corresponding ? "Yes" : "", "CRediT roles": (a.credit || []).join("; "),
+        "Competing interests": a.coi || "",
+      });
+    });
+    const reviewersTab = tab("Reviewers");
+    reviewers.forEach(function (r) {
+      appendByHeader(reviewersTab, {
+        "Manuscript ID": manuscriptId, "Type": r.type, "Name": r.name, "Email": r.email || "",
+        "Institution": r.institution || "", "Country": r.country || "", "Reason": r.reason || "",
+      });
+    });
   } finally {
     lock.releaseLock();
   }
@@ -121,24 +214,28 @@ function handleManuscriptSubmission(data) {
   try {
     MailApp.sendEmail({
       to: EDITOR_EMAIL,
-      subject: "[Project Medicine] New submission " + manuscriptId + ": " + data.title,
+      subject: "[Project Medicine] New submission " + manuscriptId + ": " + s.title,
       htmlBody: "<h2>New submission " + manuscriptId + "</h2>" +
-        "<p><b>Title:</b> " + esc(data.title) + "</p><p><b>Type / specialty:</b> " + esc(data.articleType) + " / " + esc(data.specialty) + "</p>" +
-        "<p><b>Corresponding:</b> " + esc(data.correspondingAuthor) + " &lt;" + esc(email) + "&gt;</p>" +
-        "<p><b>Reporting guideline:</b> " + esc(data.reportingGuideline || "—") + "</p>" +
-        "<p><b>Waiver requested:</b> " + (data.waiverRequested === "true" ? "YES (publisher office only — do not forward to handling editor)" : "no") + "</p>" +
-        "<p><b>Files:</b> " + (filesUrl ? '<a href="' + filesUrl + '">' + filesUrl + "</a>" : "none") + "</p>",
+        "<p><b>Title:</b> " + esc(s.title) + "</p><p><b>Type / specialty:</b> " + esc(s.articleType) + " / " + esc(s.specialty) + "</p>" +
+        "<p><b>Corresponding:</b> " + esc(corr.name) + " &lt;" + esc(email) + "&gt;</p>" +
+        "<p><b>Human participants / animals:</b> " + esc((s.ethics || {}).humans) + " / " + esc((s.ethics || {}).animals) + "</p>" +
+        "<p><b>Waiver requested:</b> " + ((s.fees || {}).waiver ? "YES (publisher office only; do not forward to the handling editor)" : "no") + "</p>" +
+        "<p><b>Files:</b> " + (saved.folderUrl ? '<a href="' + saved.folderUrl + '">' + saved.folderUrl + "</a>" : "none") + "</p>" +
+        '<p><a href="https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '">Open the Editorial Office sheet</a></p>',
     });
     MailApp.sendEmail({
       to: email,
+      cc: authors.filter(function (a) { return !a.corresponding && a.email; }).map(function (a) { return a.email; }).join(","),
       replyTo: EDITOR_EMAIL,
       subject: "Submission received: " + manuscriptId + " — " + JOURNAL,
-      htmlBody: "<p>Dear " + esc(data.correspondingAuthor || "author") + ",</p>" +
-        "<p>Thank you for submitting your manuscript <b>“" + esc(data.title) + "”</b> to <i>" + JOURNAL + "</i>.</p>" +
+      htmlBody: "<p>Dear " + esc(corr.name) + ",</p>" +
+        "<p>Thank you for submitting <b>“" + esc(s.title) + "”</b> to <i>" + JOURNAL + "</i>. " +
+        "All co-authors are copied on this email so that everyone listed knows the manuscript has been submitted.</p>" +
         "<p>Your manuscript ID is <b>" + manuscriptId + "</b>. Please quote it in all correspondence. " +
-        'You can follow its progress at <a href="' + SITE + '/track">' + SITE + "/track</a> using this ID and your email address.</p>" +
-        "<p>The editorial office will screen the submission for scope, ethics and completeness before peer review. " +
-        "There is no charge to submit; an article processing charge applies only after acceptance (" + SITE + "/fees).</p>" +
+        'Follow its progress at <a href="' + SITE + '/track">' + SITE + "/track</a> with this ID and your email address.</p>" +
+        "<p>Next, the editorial office checks scope, ethics documents and formatting (usually within 7 days) before double-blind peer review. " +
+        "There is no charge to submit; the publication fee applies only after acceptance (" + SITE + "/fees).</p>" +
+        "<p>If any co-author did not agree to this submission, please reply to this email at once.</p>" +
         "<p>Kind regards,<br>Editorial Office<br>" + JOURNAL + "</p>",
     });
   } catch (mailErr) {
@@ -154,40 +251,126 @@ function handleStatus(data) {
   const email = String(data.email || "").trim().toLowerCase();
   if (!/^PM-\d{4}-\d{3,}$/.test(id) || !email) return fail("Enter a manuscript ID such as PM-2027-001 and the corresponding author's email.");
   if (rateLimited("status_" + email, 30)) return fail("Too many lookups. Please try again later.");
-  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName("Submissions");
-  const rows = sheet.getDataRange().getValues();
-  for (let i = 1; i < rows.length; i++) {
-    if (String(rows[i][COL.ID - 1]).toUpperCase() === id && String(rows[i][COL.CORR_EMAIL - 1]).toLowerCase() === email) {
-      const updated = rows[i][COL.UPDATED - 1];
-      return ok({
-        status: String(rows[i][COL.STATUS - 1] || "Submitted"),
-        title: String(rows[i][COL.TITLE - 1]),
-        updated: updated instanceof Date ? Utilities.formatDate(updated, "Asia/Kolkata", "d MMM yyyy") : String(updated || ""),
-      });
-    }
-  }
-  return fail("No manuscript matches that ID and email.");
+  const row = rowsAsObjects(tab("Submissions")).filter(function (r) {
+    return String(r["Manuscript ID"]).toUpperCase() === id && String(r["Corresponding email"]).toLowerCase() === email;
+  })[0];
+  if (!row) return fail("No manuscript matches that ID and email.");
+  const updated = row["Last updated"];
+  return ok({
+    status: String(row["Status"] || "Submitted"),
+    title: String(row["Title"]),
+    updated: updated instanceof Date ? Utilities.formatDate(updated, TZ, "d MMM yyyy") : String(updated || ""),
+  });
 }
 
-/** Keeps the "last updated" column current when editors change a status. Add as an installable On edit trigger. */
+/** Installable On-edit trigger (created by Set up): stamps "Last updated" and emails the author when Status changes. */
 function onStatusEdit(e) {
   const sheet = e.range.getSheet();
-  if (sheet.getName() !== "Submissions" || e.range.getColumn() !== COL.STATUS || e.range.getRow() < 2) return;
-  sheet.getRange(e.range.getRow(), COL.UPDATED).setValue(new Date());
+  if (sheet.getName() !== "Submissions" || e.range.getRow() < 2) return;
+  const h = headers(sheet);
+  if (e.range.getColumn() !== h.indexOf("Status") + 1) return;
+  const row = e.range.getRow();
+  sheet.getRange(row, h.indexOf("Last updated") + 1).setValue(new Date());
+  const get = function (name) { return sheet.getRange(row, h.indexOf(name) + 1).getValue(); };
+  const status = String(e.value || "");
+  const to = String(get("Corresponding email") || "");
+  if (!to || !status || status === "Submitted") return;
+  try {
+    MailApp.sendEmail({
+      to: to, replyTo: EDITOR_EMAIL,
+      subject: get("Manuscript ID") + ": status updated to “" + status + "” — " + JOURNAL,
+      htmlBody: "<p>Dear " + esc(get("Corresponding author")) + ",</p>" +
+        "<p>The status of your manuscript <b>" + esc(get("Manuscript ID")) + "</b>, “" + esc(get("Title")) + "”, is now <b>" + esc(status) + "</b>.</p>" +
+        '<p>Details: <a href="' + SITE + '/track">' + SITE + "/track</a>. The editorial office will write separately with any decision letter or reviewer comments.</p>" +
+        "<p>Editorial Office<br>" + JOURNAL + "</p>",
+    });
+  } catch (err) { Logger.log(err.message); }
 }
 
-/** Run once from the editor: adds a dropdown of allowed statuses to the Status column. */
-function setupStatusDropdown() {
-  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName("Submissions");
-  const rule = SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).setAllowInvalid(false).build();
-  sheet.getRange(2, COL.STATUS, sheet.getMaxRows() - 1, 1).setDataValidation(rule);
+// ── Published articles feed (read by the website build) ─────────────────────
+function checkToken(p) {
+  const token = PropertiesService.getScriptProperties().getProperty("SYNC_TOKEN");
+  return token && p.token && p.token === token;
+}
+
+function driveId(value) {
+  const s = String(value || "").trim();
+  const m = s.match(/[-\w]{25,}/);
+  return m ? m[0] : "";
+}
+
+function publishedRows() {
+  return rowsAsObjects(tab("Articles")).filter(function (r) { return String(r["Website status"]) === "Published" && r["Slug"]; });
+}
+
+function handlePublishedArticles(p) {
+  if (!checkToken(p)) return fail("Not authorised");
+  const fmt = function (d) { return d instanceof Date ? Utilities.formatDate(d, TZ, "yyyy-MM-dd") : String(d || ""); };
+  const rows = publishedRows().map(function (r) {
+    const o = {};
+    Object.keys(r).forEach(function (k) { if (k !== "_row") o[k] = r[k] instanceof Date ? fmt(r[k]) : r[k]; });
+    o.pdfId = driveId(r["PDF (Drive link or ID)"]);
+    o.wordId = driveId(r["Word file (Drive link or ID)"]);
+    return o;
+  });
+  const sheet = tab("Articles");
+  const col = headers(sheet).indexOf("Last synced") + 1;
+  if (col > 0) publishedRows().forEach(function (r) { sheet.getRange(r._row, col).setValue(new Date()); });
+  return ok({ articles: rows });
+}
+
+function handlePublishedFile(p) {
+  if (!checkToken(p)) return fail("Not authorised");
+  const id = driveId(p.id);
+  const allowed = publishedRows().some(function (r) {
+    return driveId(r["PDF (Drive link or ID)"]) === id || driveId(r["Word file (Drive link or ID)"]) === id;
+  });
+  if (!id || !allowed) return fail("File is not linked from a published article");
+  const blob = DriveApp.getFileById(id).getBlob();
+  return ok({ name: blob.getName(), mimeType: blob.getContentType(), data: Utilities.base64Encode(blob.getBytes()) });
+}
+
+// ── Menu and one-time setup ─────────────────────────────────────────────────
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu("Project Medicine")
+    .addItem("Publish website now", "publishWebsite")
+    .addItem("Show sync token", "showSyncToken")
+    .addSeparator()
+    .addItem("Set up (run once)", "setup")
+    .addToUi();
+}
+
+/** Creates the status trigger and the sync token. Safe to run again. */
+function setup() {
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty("SYNC_TOKEN")) props.setProperty("SYNC_TOKEN", Utilities.getUuid().replace(/-/g, ""));
+  const exists = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "onStatusEdit"; });
+  if (!exists) ScriptApp.newTrigger("onStatusEdit").forSpreadsheet(ss()).onEdit().create();
+  ["Submissions", "Authors", "Reviewers", "Articles"].forEach(tab);
+  SpreadsheetApp.getUi().alert("Set up complete.\n\nNext: Deploy → New deployment → Web app, then use “Show sync token” for the Netlify settings.");
+}
+
+function showSyncToken() {
+  const token = PropertiesService.getScriptProperties().getProperty("SYNC_TOKEN") || "(run Set up first)";
+  SpreadsheetApp.getUi().alert("Sync token for Netlify (SHEET_SYNC_TOKEN):\n\n" + token + "\n\nKeep it private.");
+}
+
+/** Triggers a Netlify rebuild. Set the Script Property NETLIFY_BUILD_HOOK to the build-hook URL from Netlify. */
+function publishWebsite() {
+  const hook = PropertiesService.getScriptProperties().getProperty("NETLIFY_BUILD_HOOK");
+  const ui = SpreadsheetApp.getUi();
+  if (!hook) { ui.alert("Add the Script Property NETLIFY_BUILD_HOOK (Project Settings → Script properties) first."); return; }
+  const n = publishedRows().length;
+  const res = UrlFetchApp.fetch(hook, { method: "post", muteHttpExceptions: true });
+  ui.alert(res.getResponseCode() < 300
+    ? "Website rebuild started with " + n + " published article(s). It is live in about two minutes."
+    : "Netlify refused the request (" + res.getResponseCode() + "). Check the build-hook URL.");
 }
 
 // ── Other forms ─────────────────────────────────────────────────────────────
 function getOrCreateSheet(name, header) {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  let sheet = ss.getSheetByName(name);
-  if (!sheet) { sheet = ss.insertSheet(name); sheet.appendRow(header); sheet.setFrozenRows(1); }
+  let sheet = ss().getSheetByName(name);
+  if (!sheet) { sheet = ss().insertSheet(name); sheet.appendRow(header); sheet.setFrozenRows(1); }
   return sheet;
 }
 

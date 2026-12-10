@@ -8,4 +8,5 @@
   `script/prerender.ts`.
 - Before finishing a change: `npm run check && npm run build && npm test`. For UI changes, preview with `npm run preview`
   and use the `accessibility` / `web-quality-audit` skills (target: zero axe WCAG 2.1 AA violations, light and dark).
+- Submissions and published articles live in the Google Sheet back office (`google-apps-script/Code.gs`, `docs/BACKEND-SETUP.md`); keep `client/src/pages/submit/model.ts` and `requiredRoles` in Code.gs in step.
 - Policy pages (fees, publisher, privacy, terms, ethics) are legal/indexing-sensitive: change wording only when asked.
