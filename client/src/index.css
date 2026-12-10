@@ -364,3 +364,60 @@ html { scroll-behavior: smooth; }
   .pm-lift, .pm-glyph { transition: none; }
   .pm-lift:hover, .pm-lift:hover .pm-glyph { transform: none; }
 }
+
+/* ── Premium layer (open-source: Lenis, GSAP SplitText, cobe, NiiVue, cmdk) ── */
+
+/* Lenis smooth scroll: recommended base styles */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Reading progress: a hairline under the header, driven by the scroll position itself (no JavaScript) */
+.pm-progress {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, hsl(195 90% 60%), hsl(var(--primary)), hsl(265 80% 65%));
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .pm-progress { animation: pm-progress linear both; animation-timeline: scroll(root block); }
+}
+@keyframes pm-progress { to { transform: scaleX(1); } }
+
+/* Pointer spotlight: a soft light follows the cursor across cards (position set by Layout) */
+.pm-spot { position: relative; isolation: isolate; }
+.pm-spot::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--primary) / .10), transparent 45%);
+  transition: opacity .4s;
+}
+.pm-spot::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0; padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--primary) / .55), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity .4s;
+}
+@media (hover: hover) { .pm-spot:hover::before, .pm-spot:hover::after { opacity: 1; } }
+
+/* Masked line reveals (SplitText adds the wrappers) */
+[data-split] .split-line-mask, [data-split] > div[style*="overflow"] { padding-bottom: .06em; margin-bottom: -.06em; }
+
+/* Chips and range input used by the imaging lab */
+.pm-chip { transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
+.pm-chip:not(:disabled):hover { border-color: hsl(0 0% 100% / .45); }
+.pm-chip:focus-visible, .pm-range:focus-visible { outline: 2px solid hsl(195 90% 70%); outline-offset: 2px; }
+.pm-range { accent-color: hsl(195 90% 65%); height: 1.5rem; }
+
+/* Globe section backdrop */
+.pm-orbit {
+  position: absolute; inset: 8%; border-radius: 9999px; pointer-events: none;
+  background: radial-gradient(closest-side, hsl(205 90% 55% / .22), transparent 70%);
+  filter: blur(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-progress { animation: none; transform: scaleX(0); }
+  .pm-spot::before, .pm-spot::after { transition: none; }
+}

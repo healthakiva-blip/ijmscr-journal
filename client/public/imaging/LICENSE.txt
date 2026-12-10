@@ -1,0 +1,18 @@
+mni152-2mm.nii.gz and the axial/coronal/sagittal .webp posters in this folder
+
+Source: MNI ICBM 152 non-linear 2009 template (an average of 152 healthy adult brain MRI scans),
+via the mni152.nii.gz sample distributed with NiiVue (https://github.com/niivue/niivue).
+Resampled to about 1.5 mm voxels and rescaled to 8-bit for the web by Project Medicine.
+This is a population-average template. It is not an image of any individual patient.
+
+Copyright (C) 1993-2009 Louis Collins, McConnell Brain Imaging Centre,
+Montreal Neurological Institute, McGill University.
+Permission to use, copy, modify, and distribute this software and its documentation for any
+purpose and without fee is hereby granted, provided that the above copyright notice appear in all
+copies. The authors and McGill University make no representations about the suitability of this
+software for any purpose. It is provided "as is" without express or implied warranty. The authors
+are not responsible for any data loss, equipment damage, property loss, or injury to subjects or
+patients resulting from the use or misuse of this software package.
+
+Reference: Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL. Unbiased average
+age-appropriate atlases for pediatric studies. NeuroImage 2011;54(1):313-327.

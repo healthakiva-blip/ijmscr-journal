@@ -27,6 +27,8 @@ async function buildAll() {
   console.log("prerendering...");
   const { prerender } = await import("./prerender");
   await prerender();
+  const { writeThirdPartyNotices } = await import("./third-party-notices");
+  writeThirdPartyNotices("dist/public");
 }
 
 buildAll().catch((err) => {

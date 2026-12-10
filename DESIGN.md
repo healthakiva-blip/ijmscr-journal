@@ -80,3 +80,18 @@ The home hero, page banners, the submission banner and the footer carry a calm c
   Transitions API). Sections rise in with an expo ease.
 - **Limits:** canvases pause off screen and in hidden tabs, draw one still frame under reduced motion, and never sit
   under body text. Light content areas stay plain paper and ink.
+
+## Premium layer (open-source libraries)
+
+| Feature | Library (licence) | Where | Rules |
+|---|---|---|---|
+| Dotted globe that unrolls into a map on scroll | cobe 2 (MIT) | Home, "Global health" | One marker only (editorial office). Never add markers, arcs or counts that imply readership, authors or partners we cannot prove. Loaded after paint; paused off screen. |
+| Real MRI volume viewer | NiiVue (BSD-2) + MNI ICBM152 2009 template | Home, "Imaging, in the browser" | Viewer code (~330 kB gz) and volume (0.6 MB) load only on "Open the 3D scan". Always label as a population average, not patient data. Credit line stays visible. |
+| Weighted wheel scrolling | Lenis (MIT) | Every page | Off for reduced motion; touch stays native; dialogs and `[data-lenis-prevent]` scroll natively. |
+| Masked line-by-line headline reveals | GSAP SplitText (free since 3.13) | `[data-split]` headings below the fold | Never on above-the-fold text. |
+| Magnetic buttons | GSAP quickTo | `[data-magnetic]` | Fine pointers only; off for reduced motion. |
+| Cmd/Ctrl+K and "/" search palette | cmdk (MIT) + MiniSearch | Header search button | Code loads on first open or when the browser is idle. |
+| Odometer percentage | NumberFlow (MIT) | Submission wizard progress | Plain text until loaded. |
+| Pointer spotlight, reading progress | CSS only | `.pm-spot` cards, header hairline | Progress uses `animation-timeline: scroll()`; no JavaScript. |
+
+Licence texts are written to `/third-party-notices.txt` at build time (`script/third-party-notices.ts`) and linked from the footer.

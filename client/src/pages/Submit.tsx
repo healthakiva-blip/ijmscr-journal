@@ -188,7 +188,15 @@ export default function Submit() {
           {restored && step > 0 && (
             <p className="mb-5 text-sm rounded-lg bg-muted/60 px-4 py-2.5">Your saved draft was restored. Files are not saved, so attach them again in the Files step.</p>
           )}
-          <p className="text-sm text-muted-foreground">Step {step + 1} of {STEPS.length}</p>
+          <div className="flex items-center gap-3 text-sm text-muted-foreground">
+            <span>Step {step + 1} of {STEPS.length}</span>
+            <span className="h-1 flex-1 max-w-48 rounded-full bg-muted overflow-hidden" aria-hidden="true">
+              <span className="block h-full rounded-full bg-gradient-to-r from-sky-400 via-primary to-violet-500 transition-[width] duration-700 ease-out" style={{ width: `${Math.round(((step + 1) / STEPS.length) * 100)}%` }} />
+            </span>
+            <span aria-hidden="true" className="pm-mono text-xs tabular-nums">
+              <Percent value={Math.round(((step + 1) / STEPS.length) * 100)} />
+            </span>
+          </div>
           <div className="flex items-center gap-3 mt-1 mb-6">
             <MediGlyph icon={STEP_GLYPHS[step].icon} hue={STEP_GLYPHS[step].hue} />
             <h2 ref={headingRef} tabIndex={-1} className="font-serif text-2xl font-semibold outline-none">{STEPS[step].label}</h2>
@@ -227,4 +235,15 @@ export default function Submit() {
       </div>
     </Layout>
   );
+}
+
+/** Percentage that rolls like an odometer (NumberFlow, MIT) once its code has loaded; plain text before that. */
+function Percent({ value }: { value: number }) {
+  const [Flow, setFlow] = useState<null | ((p: { value: number; suffix?: string }) => JSX.Element)>(null);
+  useEffect(() => {
+    let live = true;
+    import("@number-flow/react").then((m) => { if (live) setFlow(() => m.default as never); });
+    return () => { live = false; };
+  }, []);
+  return Flow ? <Flow value={value} suffix="%" /> : <>{value}%</>;
 }

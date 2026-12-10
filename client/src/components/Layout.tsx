@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import Ecg from "@/components/vfx/Ecg";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ComponentType } from "react";
 import { Menu, X, Sun, Moon, Search, ChevronDown, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { JOURNAL } from "@shared/journal";
 import { useScrollReveal } from "@/lib/motion";
+import { startSmoothScroll, resetScroll } from "@/lib/smooth";
 
 type NavLink = { label: string; href: string; desc?: string };
 type NavGroup = { label: string; items: NavLink[] };
@@ -62,6 +63,44 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const revealScope = useScrollReveal<HTMLElement>(location);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  type PaletteProps = { open: boolean; onOpenChange: (o: boolean) => void; isDark: boolean; onToggleTheme: () => void };
+  const [Palette, setPalette] = useState<ComponentType<PaletteProps> | null>(null);
+  // The search palette's code loads the first time it is opened (or when the browser is idle)
+  useEffect(() => {
+    if (Palette) return;
+    const load = () => import("@/components/CommandPalette").then((m) => setPalette(() => m.default));
+    if (paletteOpen) { load(); return; }
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    const id = w.requestIdleCallback ? w.requestIdleCallback(load) : window.setTimeout(load, 2500);
+    return () => { if (!w.requestIdleCallback) clearTimeout(id); };
+  }, [paletteOpen, Palette]);
+  const [isMac, setIsMac] = useState(true);
+
+  // Smooth wheel scrolling, the Cmd/Ctrl+K search palette, and the pointer spotlight on cards
+  useEffect(() => {
+    const stop = startSmoothScroll();
+    setIsMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
+    const onKey = (e: KeyboardEvent) => {
+      const typing = (e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable=true]");
+      if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) { e.preventDefault(); setPaletteOpen((o) => !o); }
+      else if (e.key === "/" && !typing) { e.preventDefault(); setPaletteOpen(true); }
+    };
+    const onPointer = (e: PointerEvent) => {
+      const card = (e.target as HTMLElement | null)?.closest?.<HTMLElement>(".pm-spot");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointermove", onPointer, { passive: true });
+    return () => {
+      stop();
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointermove", onPointer);
+    };
+  }, []);
 
   // Theme: start from what the inline script in index.html applied (saved choice or system setting)
   useEffect(() => {
@@ -76,7 +115,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMobileOpen(false);
-    window.scrollTo(0, 0);
+    resetScroll();
   }, [location]);
 
   const isActive = (href: string) => location === href || location.startsWith(href + "/");
@@ -90,6 +129,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </p>
       )}
       <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b">
+        <div className="pm-progress" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5 shrink-0" data-testid="link-home">
             <LogoMark />
@@ -127,8 +167,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-1.5">
-            <Button variant="ghost" size="icon" aria-label="Search articles" onClick={() => navigate("/articles")} data-testid="button-search-nav">
-              <Search className="h-4 w-4" />
+            <Button variant="ghost" aria-label="Search the journal" aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"} onClick={() => setPaletteOpen(true)} data-testid="button-search-nav"
+              className="h-9 gap-2 px-2.5 lg:pr-1.5 lg:border lg:bg-muted/40 text-muted-foreground">
+              <Search className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden lg:inline text-xs">Search</span>
+              <kbd className="hidden lg:inline pm-mono text-[10px] rounded border bg-background px-1.5 py-0.5" aria-hidden="true">{isMac ? "⌘" : "Ctrl"} K</kbd>
             </Button>
             <Button
               variant="ghost"
@@ -162,6 +205,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </header>
 
       <main id="main" ref={revealScope} className="flex-1">{children}</main>
+      {Palette && <Palette open={paletteOpen} onOpenChange={setPaletteOpen} isDark={isDark} onToggleTheme={toggleTheme} />}
 
       <footer className="pm-ink pm-grain text-white/80 mt-0 overflow-hidden isolate">
         <Ecg className="absolute top-0 left-0 w-full h-8 opacity-50 pointer-events-none" beats={16} />
@@ -203,7 +247,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
         <div className="border-t border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row gap-2 justify-between text-xs text-white/60">
-            <span>© {JOURNAL.publisherLegal.name}. Articles are open access under {JOURNAL.license.name}. <Link href="/privacy" className="hover:text-white underline-offset-2 hover:underline">Privacy</Link> · <Link href="/terms" className="hover:text-white underline-offset-2 hover:underline">Terms</Link></span>
+            <span>© {JOURNAL.publisherLegal.name}. Articles are open access under {JOURNAL.license.name}. <Link href="/privacy" className="hover:text-white underline-offset-2 hover:underline">Privacy</Link> · <Link href="/terms" className="hover:text-white underline-offset-2 hover:underline">Terms</Link> · <a href="/third-party-notices.txt" className="hover:text-white underline-offset-2 hover:underline">Open-source credits</a></span>
             <span>Published by <a href={JOURNAL.publisherUrl} className="hover:text-white underline-offset-2 hover:underline">{JOURNAL.publisher}</a>, {JOURNAL.publisherLocation}</span>
           </div>
         </div>

@@ -10,9 +10,11 @@ import CellField from "@/components/vfx/CellField";
 import ImagingViewport from "@/components/vfx/ImagingViewport";
 import Ecg from "@/components/vfx/Ecg";
 import MediGlyph, { SPECIALTY_HUES } from "@/components/MediGlyph";
+import GlobeScene from "@/components/vfx/GlobeScene";
+import ImagingLab from "@/components/ImagingLab";
 import {
   Search, Send, ArrowRight, ScanSearch, Scale, BookOpenCheck, FileCode2, Fingerprint,
-  Network, FileText, Globe2, CircleDashed, CheckCircle2, Users,
+  Network, FileText, Globe2, CircleDashed, CheckCircle2, Users, MapPin, BadgePercent,
 } from "lucide-react";
 
 const PIPELINE = [
@@ -107,10 +109,10 @@ export default function Home() {
             </form>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" className="gap-2 bg-white text-[hsl(222_42%_12%)] hover:bg-white/90 pm-shine" onClick={() => navigate("/submit")} data-testid="button-submit-hero">
+              <Button size="lg" className="gap-2 bg-white text-[hsl(222_42%_12%)] hover:bg-white/90 pm-shine" onClick={() => navigate("/submit")} data-testid="button-submit-hero" data-magnetic>
                 <Send className="h-4 w-4" aria-hidden="true" /> Submit a manuscript
               </Button>
-              <Button size="lg" variant="outline" className="gap-2 bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white" onClick={() => navigate("/guidelines")}>
+              <Button size="lg" variant="outline" className="gap-2 bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white" onClick={() => navigate("/guidelines")} data-magnetic>
                 Author guidelines <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
@@ -164,7 +166,7 @@ export default function Home() {
         <section className="pt-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="pm-eyebrow text-primary mb-2">Editor's picks</div>
-            <h2 className="font-serif text-3xl font-semibold mb-8">Highlighted research</h2>
+            <h2 data-split className="font-serif text-3xl font-semibold mb-8">Highlighted research</h2>
             <div className="grid md:grid-cols-3 gap-5">{featured.map((a) => <ArticleCard key={a.slug} article={a} />)}</div>
           </div>
         </section>
@@ -176,7 +178,7 @@ export default function Home() {
           <div className="flex items-end justify-between mb-8 gap-4">
             <div>
               <div className="pm-eyebrow text-primary mb-2">Latest</div>
-              <h2 className="font-serif text-3xl font-semibold">New articles</h2>
+              <h2 data-split className="font-serif text-3xl font-semibold">New articles</h2>
             </div>
             {ARTICLES.length > 0 && (
               <Link href="/articles" className="text-sm text-primary flex items-center gap-1 hover:gap-2 transition-all">
@@ -207,14 +209,14 @@ export default function Home() {
       <section className="py-20 border-y bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="pm-eyebrow text-primary mb-2">Scope</div>
-          <h2 className="font-serif text-3xl font-semibold mb-2">Every specialty, one journal</h2>
+          <h2 data-split className="font-serif text-3xl font-semibold mb-2">Every specialty, one journal</h2>
           <p className="text-muted-foreground mb-10 max-w-2xl">From primary care to super-specialty surgery. Browse by field or submit work from any discipline not listed here.</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {SPECIALTIES.map((s) => {
               const n = ARTICLES.filter((a) => a.specialty === s.name).length;
               return (
                 <Link key={s.name} href={`/articles?specialty=${encodeURIComponent(s.name)}`} data-reveal
-                  className="group pm-lift flex items-center gap-3 rounded-xl border bg-background px-4 py-3.5">
+                  className="group pm-lift pm-spot flex items-center gap-3 rounded-xl border bg-background px-4 py-3.5">
                   <MediGlyph icon={s.icon} hue={SPECIALTY_HUES[s.name] ?? 205} />
                   <span className="text-sm font-medium leading-tight flex-1">{s.name}</span>
                   {n > 0 && <span className="pm-mono text-[11px] text-muted-foreground">{n}</span>}
@@ -225,12 +227,72 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* ── Global reach: dotted WebGL globe that unrolls into a map ── */}
+      <section className="relative pm-ink pm-grain text-white overflow-hidden isolate" aria-labelledby="global-title">
+        <div className="pm-mesh" aria-hidden="true" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div className="pm-eyebrow text-sky-200 mb-3">Global health</div>
+            <h2 id="global-title" data-split className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-5 leading-tight">
+              Written anywhere. Read everywhere.
+            </h2>
+            <p className="text-white/70 max-w-xl mb-8 leading-relaxed">
+              Clinicians in any country can submit, and every published article is free to read, download and reuse
+              under {JOURNAL.license.name}, with no login and no paywall.
+            </p>
+            <ul className="space-y-4 text-sm">
+              <li className="flex gap-3" data-reveal>
+                <MediGlyph icon={Globe2} hue={200} size="sm" />
+                <span className="text-white/80"><strong className="text-white font-semibold">Open to authors worldwide.</strong> Submissions are accepted from every country and every specialty.</span>
+              </li>
+              <li className="flex gap-3" data-reveal>
+                <MediGlyph icon={BadgePercent} hue={150} size="sm" />
+                <span className="text-white/80"><strong className="text-white font-semibold">Fair fees.</strong> Waivers follow the World Bank income classification. <Link href="/fees" className="text-sky-200 underline underline-offset-4">See fees</Link></span>
+              </li>
+              <li className="flex gap-3" data-reveal>
+                <MediGlyph icon={MapPin} hue={265} size="sm" />
+                <span className="text-white/80"><strong className="text-white font-semibold">Editorial office.</strong> {JOURNAL.publisherLocation}, the one point marked on the globe.</span>
+              </li>
+            </ul>
+          </div>
+          <div className="relative mx-auto w-full max-w-[560px]">
+            <div className="pm-orbit" aria-hidden="true" />
+            <GlobeScene className="w-full" />
+            <p className="mt-2 text-center text-xs text-white/55">Drag to spin the globe. It unrolls into a map as you scroll.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Imaging lab: a real MRI volume, loaded on request ───── */}
+      <section className="relative pm-ink pm-grain text-white overflow-hidden isolate border-t border-white/10" aria-labelledby="imaging-title">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-4">
+            <div className="pm-eyebrow text-sky-200 mb-3">Imaging, in the browser</div>
+            <h2 id="imaging-title" data-split className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-5 leading-tight">
+              Figures you can turn over in your hands.
+            </h2>
+            <p className="text-white/70 leading-relaxed mb-4">
+              Imaging deserves more than a flat thumbnail. This viewer renders a real MRI volume on your graphics card:
+              spin it, slice through it and change the colour map.
+            </p>
+            <p className="text-xs text-white/55 leading-relaxed">
+              Volume: MNI ICBM152 2009 template, an average of 152 healthy adult brains (© 1993–2009 Louis Collins,
+              McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University). Viewer: NiiVue, BSD-2-Clause.
+            </p>
+          </div>
+          <div className="lg:col-span-8" data-reveal>
+            <ImagingLab />
+          </div>
+        </div>
+      </section>
+
       {/* ── Discoverability stack ───────────────────────────── */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <div className="pm-eyebrow text-primary mb-2">Infrastructure</div>
-            <h2 className="font-serif text-3xl font-semibold mb-4">Built so your work gets found</h2>
+            <h2 data-split className="font-serif text-3xl font-semibold mb-4">Built so your work gets found</h2>
             <p className="text-muted-foreground mb-8">
               Publishing is only half the job. Each article ships with the machine-readable metadata that search engines,
               citation databases and indexers rely on.
@@ -245,7 +307,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <div className="rounded-lg border bg-card p-6" data-reveal>
+          <div className="pm-spot rounded-lg border bg-card p-6" data-reveal>
             <h3 className="font-serif text-xl font-semibold mb-1">Machine access</h3>
             <p className="text-sm text-muted-foreground mb-5">Open endpoints that indexers and reference managers can read directly.</p>
             <ul className="divide-y text-sm">
@@ -265,7 +327,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-3 gap-10">
           <div>
             <div className="pm-eyebrow text-primary mb-2">Transparency</div>
-            <h2 className="font-serif text-3xl font-semibold mb-4">Indexing roadmap</h2>
+            <h2 data-split className="font-serif text-3xl font-semibold mb-4">Indexing roadmap</h2>
             <p className="text-muted-foreground">
               We list exactly where the journal stands with each database. Statuses change here only when an index
               has actually accepted the journal.
@@ -313,7 +375,7 @@ export default function Home() {
             <div className="pm-mesh" aria-hidden="true" />
             <div className="lg:col-span-2">
               <Globe2 className="h-6 w-6 text-sky-200 mb-4" aria-hidden="true" />
-              <h2 className="font-serif text-3xl font-semibold text-white mb-3">Help build a journal the world can rely on</h2>
+              <h2 data-split className="font-serif text-3xl font-semibold text-white mb-3">Help build a journal the world can rely on</h2>
               <p className="text-white/65 max-w-2xl">
                 We are recruiting section editors and peer reviewers in every specialty and region. Experienced
                 clinicians and researchers with an indexed publication record are invited to apply.
