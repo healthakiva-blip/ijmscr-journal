@@ -13,7 +13,7 @@ export default function AlertsSignup() {
     <div className="rounded-2xl border p-6 sm:p-8 grid lg:grid-cols-2 gap-6 items-center">
       <div>
         <BellRing className="h-5 w-5 text-primary mb-3" />
-        <h2 className="font-serif text-2xl font-bold mb-1">New-article alerts</h2>
+        <h2 className="font-serif text-2xl font-semibold mb-1">New-article alerts</h2>
         <p className="text-sm text-muted-foreground">One email when new articles are published. No spam; unsubscribe from any email.</p>
       </div>
       {state === "done" ? (

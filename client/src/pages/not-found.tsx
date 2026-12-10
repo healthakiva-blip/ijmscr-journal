@@ -9,7 +9,7 @@ export default function NotFound() {
       <div className="max-w-xl mx-auto px-4 py-28 text-center">
         <div className="pm-mono text-sm text-primary mb-3">404</div>
         <Compass className="h-10 w-10 text-muted-foreground mx-auto mb-4" />
-        <h1 className="font-serif text-3xl font-bold mb-3">Page not found</h1>
+        <h1 className="font-serif text-3xl font-semibold mb-3">Page not found</h1>
         <p className="text-muted-foreground mb-8">The page may have moved, or the link may be mistyped.</p>
         <div className="flex justify-center gap-3">
           <Link href="/"><Button>Home</Button></Link>

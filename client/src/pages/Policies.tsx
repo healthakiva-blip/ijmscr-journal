@@ -56,7 +56,7 @@ function OpenAccessPolicy() {
           <Unlock className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
         </div>
         <div>
-          <h2 className="font-serif text-xl font-bold">Open Access Policy</h2>
+          <h2 className="font-serif text-xl font-semibold">Open Access Policy</h2>
           <p className="text-xs text-muted-foreground">BOAI-compliant open access</p>
         </div>
       </div>
@@ -124,7 +124,7 @@ function CopyrightPolicy() {
           <Copyright className="h-5 w-5 text-blue-600 dark:text-blue-400" />
         </div>
         <div>
-          <h2 className="font-serif text-xl font-bold">Copyright & Licensing</h2>
+          <h2 className="font-serif text-xl font-semibold">Copyright & Licensing</h2>
           <p className="text-xs text-muted-foreground">CC BY 4.0 — Authors retain copyright</p>
         </div>
       </div>
@@ -200,7 +200,7 @@ function PlagiarismPolicySummary() {
           <FileWarning className="h-5 w-5 text-red-600 dark:text-red-400" />
         </div>
         <div>
-          <h2 className="font-serif text-xl font-bold">Plagiarism Policy</h2>
+          <h2 className="font-serif text-xl font-semibold">Plagiarism Policy</h2>
           <p className="text-xs text-muted-foreground">Maximum 15% similarity threshold</p>
         </div>
       </div>
@@ -267,7 +267,7 @@ function ConflictOfInterestPolicy() {
           <AlertTriangle className="h-5 w-5 text-orange-600 dark:text-orange-400" />
         </div>
         <div>
-          <h2 className="font-serif text-xl font-bold">Conflict of Interest Policy</h2>
+          <h2 className="font-serif text-xl font-semibold">Conflict of Interest Policy</h2>
           <p className="text-xs text-muted-foreground">Disclosure required at submission</p>
         </div>
       </div>
@@ -336,7 +336,7 @@ function DataSharingPolicy() {
           <Database className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
         </div>
         <div>
-          <h2 className="font-serif text-xl font-bold">Data Sharing Policy</h2>
+          <h2 className="font-serif text-xl font-semibold">Data Sharing Policy</h2>
           <p className="text-xs text-muted-foreground">Transparency & reproducibility</p>
         </div>
       </div>
@@ -403,7 +403,7 @@ function DigitalPreservationPolicy() {
           <HardDrive className="h-5 w-5 text-slate-600 dark:text-slate-400" />
         </div>
         <div>
-          <h2 className="font-serif text-xl font-bold">Digital Preservation</h2>
+          <h2 className="font-serif text-xl font-semibold">Digital Preservation</h2>
           <p className="text-xs text-muted-foreground">Long-term archival planning</p>
         </div>
       </div>
@@ -478,7 +478,7 @@ function GenerativeAIPolicy() {
           <Bot className="h-5 w-5 text-purple-600 dark:text-purple-400" />
         </div>
         <div>
-          <h2 className="font-serif text-xl font-bold">Generative AI Policy</h2>
+          <h2 className="font-serif text-xl font-semibold">Generative AI Policy</h2>
           <p className="text-xs text-muted-foreground">DOAJ/Scopus 2025 compliant</p>
         </div>
       </div>
@@ -567,7 +567,7 @@ export default function Policies() {
               <Badge className="bg-white/20 text-white border-white/30 mb-3 hover:bg-white/25">
                 Journal Policies
               </Badge>
-              <h1 className="font-serif text-3xl sm:text-4xl font-bold mb-3 text-white">
+              <h1 className="font-serif text-3xl sm:text-4xl font-semibold mb-3 text-white">
                 Policies & Guidelines
               </h1>
               <p className="text-white/80 text-sm sm:text-base max-w-2xl leading-relaxed">
@@ -612,7 +612,7 @@ export default function Policies() {
 
         {/* Hub cards — link to dedicated pages */}
         <section>
-          <h2 className="font-serif text-xl font-bold mb-5">Core Policy Documents</h2>
+          <h2 className="font-serif text-xl font-semibold mb-5">Core Policy Documents</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             {hubCards.map((card) => {
               const Icon = card.icon;

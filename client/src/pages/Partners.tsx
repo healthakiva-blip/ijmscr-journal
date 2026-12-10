@@ -234,7 +234,7 @@ export default function Partners() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center gap-3 mb-3">
             <Handshake className="h-8 w-8 text-white/80" />
-            <h1 className="font-serif text-3xl font-bold text-white">Partners & Affiliations</h1>
+            <h1 className="font-serif text-3xl font-semibold text-white">Partners & Affiliations</h1>
           </div>
           <p className="text-white/80 max-w-2xl">
             Institutional partnerships, advisory committees, organizational memberships, and collaborative networks that strengthen Project Medicine's mission.
@@ -268,7 +268,7 @@ export default function Partners() {
           <div className="rounded-2xl border border-dashed p-8 sm:p-10 pm-grid-light grid lg:grid-cols-3 gap-6 items-center">
             <div className="lg:col-span-2">
               <div className="pm-eyebrow text-primary mb-2">Founding partners</div>
-              <h2 className="font-serif text-2xl font-bold mb-2">Founding partner places are open</h2>
+              <h2 className="font-serif text-2xl font-semibold mb-2">Founding partner places are open</h2>
               <p className="text-sm text-muted-foreground">
                 We are inviting medical colleges, hospitals, universities and professional societies worldwide to become
                 founding partners. Partners are listed here only after a written agreement is in place.
@@ -286,7 +286,7 @@ export default function Partners() {
 
         {/* ── Partnership Tiers ────────────────── */}
         <section id="partnership-tiers" className="mb-14">
-          <h2 className="font-serif text-xl font-bold mb-2 flex items-center gap-2">
+          <h2 className="font-serif text-xl font-semibold mb-2 flex items-center gap-2">
             <Award className="h-5 w-5 text-primary" />
             Partnership Tiers
           </h2>
@@ -324,7 +324,7 @@ export default function Partners() {
 
         {/* ── Committees & Groups ──────────────── */}
         <section id="committees" className="mb-14">
-          <h2 className="font-serif text-xl font-bold mb-2 flex items-center gap-2">
+          <h2 className="font-serif text-xl font-semibold mb-2 flex items-center gap-2">
             <Users className="h-5 w-5 text-primary" />
             Committees & Advisory Groups
           </h2>
@@ -379,7 +379,7 @@ export default function Partners() {
 
         {/* ── Organizational Memberships ────────── */}
         <section id="memberships" className="mb-14">
-          <h2 className="font-serif text-xl font-bold mb-2 flex items-center gap-2">
+          <h2 className="font-serif text-xl font-semibold mb-2 flex items-center gap-2">
             <Globe className="h-5 w-5 text-primary" />
             Organizational Memberships & Affiliations
           </h2>
@@ -415,7 +415,7 @@ export default function Partners() {
           <div className="grid lg:grid-cols-5 gap-8">
             {/* Info Column */}
             <div className="lg:col-span-2 space-y-5">
-              <h2 className="font-serif text-xl font-bold flex items-center gap-2">
+              <h2 className="font-serif text-xl font-semibold flex items-center gap-2">
                 <Handshake className="h-5 w-5 text-primary" />
                 Become a Partner
               </h2>
@@ -476,7 +476,7 @@ export default function Partners() {
                     <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 mb-4">
                       <CheckCircle className="h-8 w-8" />
                     </div>
-                    <h2 className="font-serif text-xl font-bold mb-2">Inquiry Received</h2>
+                    <h2 className="font-serif text-xl font-semibold mb-2">Inquiry Received</h2>
                     <p className="text-muted-foreground text-sm mb-4">
                       Thank you for your interest in partnering with Project Medicine. Our team will review your inquiry and respond within 3–5 business days.
                     </p>
@@ -577,7 +577,7 @@ export default function Partners() {
           <Card className="bg-muted/30 border-dashed">
             <CardContent className="p-8 text-center">
               <Heart className="h-8 w-8 text-primary/40 mx-auto mb-3" />
-              <h2 className="font-serif text-lg font-bold mb-2">Join a Committee or Network</h2>
+              <h2 className="font-serif text-lg font-semibold mb-2">Join a Committee or Network</h2>
               <p className="text-sm text-muted-foreground max-w-lg mx-auto mb-4">
                 Project Medicine is building its advisory committees, reviewer panels, and international ambassador network.
                 If you are an experienced medical professional, educator, or researcher and would like to contribute, we'd love to hear from you.

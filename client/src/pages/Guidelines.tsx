@@ -16,7 +16,7 @@ export default function Guidelines() {
     <Layout>
       <section className="journal-gradient dark:journal-gradient-dark text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h1 className="font-serif text-3xl font-bold mb-2 text-white">Author Guidelines</h1>
+          <h1 className="font-serif text-3xl font-semibold mb-2 text-white">Author Guidelines</h1>
           <p className="text-white/80">Instructions for preparing and submitting your manuscript</p>
         </div>
       </section>

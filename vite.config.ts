@@ -22,12 +22,13 @@ export default defineConfig({
           if (id.includes("node_modules/react") || id.includes("node_modules/scheduler")) return "react";
           if (id.includes("node_modules/@radix-ui")) return "radix";
           if (id.includes("node_modules/lucide-react")) return "icons";
+          if (id.includes("node_modules/gsap") || id.includes("node_modules/@gsap")) return "motion";
         },
       },
     },
   },
   ssr: {
-    noExternal: ["wouter", "lucide-react"],
+    noExternal: ["wouter", "lucide-react", "gsap", "@gsap/react"],
   },
   server: {
     fs: { strict: true, deny: ["**/.*"] },

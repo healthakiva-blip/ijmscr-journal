@@ -38,7 +38,7 @@ export default function Contact() {
     <Layout>
       <section className="journal-gradient dark:journal-gradient-dark text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h1 className="font-serif text-3xl font-bold mb-2 text-white">Contact Us</h1>
+          <h1 className="font-serif text-3xl font-semibold mb-2 text-white">Contact Us</h1>
           <p className="text-white/80">Get in touch with the Project Medicine editorial office</p>
         </div>
       </section>
@@ -134,7 +134,7 @@ export default function Contact() {
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 mb-4">
                     <CheckCircle className="h-8 w-8" />
                   </div>
-                  <h2 className="font-serif text-xl font-bold mb-2">Message Sent</h2>
+                  <h2 className="font-serif text-xl font-semibold mb-2">Message Sent</h2>
                   <p className="text-muted-foreground text-sm mb-4">
                     Thank you for contacting Project Medicine. We will respond within 48 hours.
                   </p>

@@ -689,7 +689,7 @@ export default function Ethics() {
               <Badge className="bg-white/20 text-white border-white/30 mb-3 hover:bg-white/25">
                 COPE Compliant
               </Badge>
-              <h1 className="font-serif text-3xl sm:text-4xl font-bold mb-3 text-white">
+              <h1 className="font-serif text-3xl sm:text-4xl font-semibold mb-3 text-white">
                 Publication Ethics & Malpractice Statement
               </h1>
               <p className="text-white/80 text-sm sm:text-base max-w-2xl leading-relaxed">

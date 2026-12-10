@@ -28,7 +28,7 @@ function EditorCard({ e }: { e: Editor }) {
       )}
       <div className="min-w-0">
         <div className="pm-eyebrow text-primary">{e.role}{e.section && e.section !== "All sections" ? ` · ${e.section}` : ""}</div>
-        <h3 className="font-serif text-lg font-bold">{e.name}</h3>
+        <h3 className="font-serif text-lg font-semibold">{e.name}</h3>
         {e.degrees && <p className="text-sm text-muted-foreground">{e.degrees}</p>}
         <p className="text-sm text-muted-foreground">{[e.institution, e.city, e.country].filter(Boolean).join(", ")}</p>
         <div className="flex gap-3 mt-1.5 text-xs">
@@ -57,7 +57,7 @@ function ApplyForm() {
     }
   };
   if (done) {
-    return <div className="rounded-2xl border p-8 text-center"><CheckCircle2 className="h-8 w-8 text-primary mx-auto mb-3" /><h3 className="font-serif text-xl font-bold">Application received</h3><p className="text-sm text-muted-foreground mt-1">The editorial office will verify your details and reply by email.</p></div>;
+    return <div className="rounded-2xl border p-8 text-center"><CheckCircle2 className="h-8 w-8 text-primary mx-auto mb-3" /><h3 className="font-serif text-xl font-semibold">Application received</h3><p className="text-sm text-muted-foreground mt-1">The editorial office will verify your details and reply by email.</p></div>;
   }
   return (
     <form onSubmit={onSubmit} className="rounded-2xl border p-6 grid sm:grid-cols-2 gap-4">
@@ -103,14 +103,14 @@ export default function EditorialBoard() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-14">
         {roles.map((r) => (
           <section key={r}>
-            <h2 className="font-serif text-2xl font-bold mb-5">{r}{list.filter((e) => e.role === r).length > 1 ? "s" : ""}</h2>
+            <h2 className="font-serif text-2xl font-semibold mb-5">{r}{list.filter((e) => e.role === r).length > 1 ? "s" : ""}</h2>
             <div className="grid md:grid-cols-2 gap-4">{list.filter((e) => e.role === r).map((e) => <EditorCard key={e.name} e={e} />)}</div>
           </section>
         ))}
 
         <section className="rounded-2xl border border-dashed p-8 pm-grid-light">
           <div className="pm-eyebrow text-primary mb-2">Founding board</div>
-          <h2 className="font-serif text-2xl font-bold mb-2">Section editors are being appointed</h2>
+          <h2 className="font-serif text-2xl font-semibold mb-2">Section editors are being appointed</h2>
           <p className="text-muted-foreground max-w-3xl">
             We are building an international board with section editors for internal medicine, surgery and its subspecialties,
             obstetrics and gynaecology, paediatrics, global and public health, and statistics. New members are listed here once
@@ -119,7 +119,7 @@ export default function EditorialBoard() {
         </section>
 
         <section id="apply">
-          <h2 className="font-serif text-2xl font-bold mb-2">Join as an editor or reviewer</h2>
+          <h2 className="font-serif text-2xl font-semibold mb-2">Join as an editor or reviewer</h2>
           <p className="text-muted-foreground mb-6 max-w-3xl">
             Requirements: a postgraduate qualification (MD, MS, DNB, PhD or equivalent), an ORCID iD, and at least two
             publications in PubMed- or Scopus-indexed journals. Reviewers receive a certificate and recognition on the annual reviewer list.

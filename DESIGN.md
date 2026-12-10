@@ -1,0 +1,68 @@
+# Project Medicine — design system
+
+The site should read like a serious medical journal first and a modern web product second. Readers are
+clinicians, researchers, editors and indexers. Credibility comes from typography, restraint and accurate
+information; the technology shows in what the site does (search, full text, machine access), not in
+decoration.
+
+## Principles
+
+1. **Editorial, not promotional.** Serif headlines, plain language, real facts. No hype words, no
+   gradient text, no glows, no fake terminals or code snippets aimed at readers.
+2. **Reading comes first.** Article pages use a serif body at 18px with a 68-character measure, a sticky
+   contents panel and quiet chrome.
+3. **One accent, used for action.** Journal blue marks links and primary buttons. Amber marks open access
+   only. Everything else is ink and paper.
+4. **Identifiers in mono, nothing else.** DOIs, manuscript IDs, citations and dates in tables use the mono
+   face. Labels and eyebrows use the sans.
+5. **Motion explains, never decorates.** Short fades on scroll, page transitions, no idle animation.
+   All content is visible without JavaScript and with reduced motion.
+6. **Honest by construction.** No invented articles, editors, partners, metrics or indexing claims.
+
+## Type
+
+| Role | Family | Use |
+| --- | --- | --- |
+| Display and reading | Source Serif 4 (variable, optical size) | Headings, article full text, pull figures |
+| Interface | IBM Plex Sans | Navigation, body copy on non-article pages, forms, labels |
+| Identifiers | IBM Plex Mono | DOI, manuscript IDs, article numbers, code |
+
+Scale (rem): 0.8125 label · 0.875 small · 1 body · 1.125 article body · 1.5 h3 · 2 h2 · 2.75–3.75 h1.
+Headings tracking −0.01em; labels +0.02em, never all-caps with wide tracking.
+
+## Colour (HSL tokens in `client/src/index.css`)
+
+| Token | Light | Dark | Role |
+| --- | --- | --- | --- |
+| background | 40 33% 98% (paper) | 222 30% 8% | Page |
+| card | 0 0% 100% | 222 26% 11% | Panels |
+| foreground | 222 40% 12% (ink) | 40 20% 92% | Text |
+| muted-foreground | 220 12% 38% | 220 10% 66% | Secondary text |
+| border | 35 14% 86% | 222 18% 20% | Hairlines |
+| primary | 212 72% 32% (journal blue) | 205 85% 72% | Links, primary buttons |
+| accent | 28 80% 34% (open-access amber) | 35 85% 62% | Open-access marks only |
+| ink surface | 222 42% 12% | same | Page banners, footer, join band |
+
+All text pairs meet WCAG 2.1 AA (4.5:1) in both modes; verified with axe on every page.
+
+## Layout
+
+- Container 1200px (`max-w-7xl`), 12-column grid, gutters 24px.
+- Section rhythm 80px desktop / 56px mobile. Hairline rules between sections instead of tinted bands.
+- Radius 8px for panels and inputs; pills only for tags.
+- Shadows: none on cards at rest; `shadow-sm` on hover only.
+
+## Components
+
+- **Page banner:** solid ink surface, serif title, one-line lead. No grid pattern or radial glow.
+- **Article header:** paper background, serif title, author line, affiliations, citation line in mono.
+- **Article card:** type label, serif title, authors, one-line abstract, citation line.
+- **Facts panel:** definition list of verifiable journal facts (fees, review model, licence).
+
+## Motion
+
+- Library: GSAP with ScrollTrigger, registered once on the client.
+- Reveal: opacity 0→1, y 12px→0, 350ms, `power1.out`, start at `top 88%`, once.
+- Elements are only hidden by JavaScript after mount, so server-rendered HTML is always visible.
+- `prefers-reduced-motion: reduce` disables all reveals and transitions.
+- Page transitions: the browser View Transitions API where supported, 200ms cross-fade.

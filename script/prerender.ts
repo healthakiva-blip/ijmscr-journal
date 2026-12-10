@@ -53,7 +53,18 @@ function copyDir(src: string, dst: string, skip: (f: string) => boolean = () => 
 }
 
 export async function prerender() {
-  const template = readFileSync(path.join(OUT, "index.html"), "utf8");
+  // Put the render-blocking stylesheet ahead of the module preloads so it is not starved of bandwidth
+  // on slow connections (the scripts are deferred and only needed for interactivity).
+  const rawTemplate = readFileSync(path.join(OUT, "index.html"), "utf8");
+  const cssLink = rawTemplate.match(/<link rel="stylesheet" crossorigin href="\/assets\/[^"]+\.css">/)?.[0];
+  const template = cssLink
+    ? rawTemplate.replace(cssLink, "").replace('<link rel="preconnect" href="https://fonts.googleapis.com">', `${cssLink}\n    <link rel="preconnect" href="https://fonts.googleapis.com">`)
+    : rawTemplate;
+  // Scripts only add interactivity to server-rendered HTML, so let text and styles win the bandwidth race.
+  const tunedTemplate = template
+    .replace(/<link rel="modulepreload" crossorigin/g, '<link rel="modulepreload" fetchpriority="low" crossorigin')
+    .replace('<script type="module" crossorigin', '<script type="module" fetchpriority="low" crossorigin')
+    .replace(/<link rel="stylesheet" crossorigin href="\/assets/, '<link rel="stylesheet" fetchpriority="high" crossorigin href="/assets');
   const { render } = (await import(pathToFileURL(path.resolve("dist/server/entry-server.js")).href)) as {
     render: (url: string, article?: ArticlePage | null) => string;
   };
@@ -65,7 +76,7 @@ export async function prerender() {
   };
 
   const pageHtml = (o: { canonical?: string; title: string; description: string; head?: string; app: string; tail?: string; image?: string }) => {
-    let html = template
+    let html = tunedTemplate
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${e(o.title)}</title>`)
       .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${e(o.description)}" />`)
       .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${e(o.title)}" />`)

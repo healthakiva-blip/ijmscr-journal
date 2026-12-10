@@ -24,7 +24,7 @@ export default function Fees() {
           ].map(([k, v, d]) => (
             <div key={k} className="rounded-xl border p-5">
               <div className="pm-eyebrow text-muted-foreground">{k}</div>
-              <div className="font-serif text-3xl font-bold mt-1">{v}</div>
+              <div className="font-serif text-3xl font-semibold mt-1">{v}</div>
               <div className="text-sm text-muted-foreground mt-1">{d}</div>
             </div>
           ))}

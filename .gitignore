@@ -13,3 +13,4 @@ qa-screenshots
 
 # generated at build time
 netlify/functions/oai-records.mjs
+__pycache__/

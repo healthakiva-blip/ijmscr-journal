@@ -118,7 +118,7 @@ export default function PeerReview() {
               <Badge className="bg-white/20 text-white border-white/30 mb-3 hover:bg-white/25">
                 Double-Blind Review
               </Badge>
-              <h1 className="font-serif text-3xl sm:text-4xl font-bold mb-3 text-white">
+              <h1 className="font-serif text-3xl sm:text-4xl font-semibold mb-3 text-white">
                 Peer Review Process
               </h1>
               <p className="text-white/80 text-sm sm:text-base max-w-2xl leading-relaxed">
@@ -146,7 +146,7 @@ export default function PeerReview() {
 
         {/* Overview */}
         <section>
-          <h2 className="font-serif text-xl font-bold mb-4">Overview</h2>
+          <h2 className="font-serif text-xl font-semibold mb-4">Overview</h2>
           <Card>
             <CardContent className="p-5 text-sm text-muted-foreground leading-relaxed space-y-3">
               <p>
@@ -188,7 +188,7 @@ export default function PeerReview() {
 
         {/* Timeline */}
         <section data-testid="peer-review-timeline">
-          <h2 className="font-serif text-xl font-bold mb-6">Review Timeline</h2>
+          <h2 className="font-serif text-xl font-semibold mb-6">Review Timeline</h2>
 
           {/* Desktop timeline */}
           <div className="hidden sm:block relative">
@@ -240,7 +240,7 @@ export default function PeerReview() {
 
         {/* Possible Decisions */}
         <section>
-          <h2 className="font-serif text-xl font-bold mb-4">Possible Editorial Decisions</h2>
+          <h2 className="font-serif text-xl font-semibold mb-4">Possible Editorial Decisions</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {decisions.map((d) => (
               <Card key={d.label} className={`border ${d.color}`} data-testid={`decision-card-${d.label.toLowerCase().replace(/\s/g, '-')}`}>
@@ -255,7 +255,7 @@ export default function PeerReview() {
 
         {/* Accordion: detailed sections */}
         <section>
-          <h2 className="font-serif text-xl font-bold mb-4">Detailed Guidelines</h2>
+          <h2 className="font-serif text-xl font-semibold mb-4">Detailed Guidelines</h2>
           <Accordion type="multiple" defaultValue={["selection", "guidelines"]} className="space-y-3" data-testid="peer-review-accordion">
 
             <AccordionItem value="selection" className="border rounded-lg bg-card px-1" data-testid="accordion-reviewer-selection">

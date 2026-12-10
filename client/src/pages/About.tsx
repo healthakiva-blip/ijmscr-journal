@@ -32,8 +32,8 @@ export default function About() {
     <Layout>
       <section className="pm-ink text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
-          <div className="pm-eyebrow text-cyan-300/90 mb-3">About</div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">{JOURNAL.title}</h1>
+          <div className="pm-eyebrow text-sky-200 mb-3">About</div>
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-3">{JOURNAL.title}</h1>
           <p className="text-white/70 max-w-3xl">{JOURNAL.scope}</p>
         </div>
       </section>
@@ -41,7 +41,7 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2 space-y-12">
           <section>
-            <h2 className="font-serif text-2xl font-bold mb-3">About the journal</h2>
+            <h2 className="font-serif text-2xl font-semibold mb-3">About the journal</h2>
             <div className="space-y-3 text-muted-foreground">
               <p>
                 {JOURNAL.shortName} is a peer-reviewed, open-access journal published by {JOURNAL.publisher}. It accepts
@@ -57,7 +57,7 @@ export default function About() {
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl font-bold mb-4">Scope</h2>
+            <h2 className="font-serif text-2xl font-semibold mb-4">Scope</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {SPECIALTIES.map((s) => (
                 <div key={s.name} className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm">
@@ -88,7 +88,7 @@ export default function About() {
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl font-bold mb-4">Article types</h2>
+            <h2 className="font-serif text-2xl font-semibold mb-4">Article types</h2>
             <div className="flex flex-wrap gap-2">
               {Object.values(ARTICLE_TYPES).map((t) => <span key={t} className="rounded-full border px-3 py-1 text-sm">{t}</span>)}
             </div>
@@ -98,7 +98,7 @@ export default function About() {
           </section>
 
           <section id="indexing">
-            <h2 className="font-serif text-2xl font-bold mb-2">Indexing status</h2>
+            <h2 className="font-serif text-2xl font-semibold mb-2">Indexing status</h2>
             <p className="text-sm text-muted-foreground mb-4">
               {JOURNAL.shortName} is a new journal and is not yet indexed in any database. This list shows our
               roadmap honestly; an entry changes only when that database has accepted the journal.

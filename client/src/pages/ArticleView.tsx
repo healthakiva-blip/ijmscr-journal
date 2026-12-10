@@ -117,7 +117,7 @@ function NotFound() {
     <Layout>
       <div className="max-w-xl mx-auto px-4 py-24 text-center">
         <FileQuestion className="h-10 w-10 text-muted-foreground mx-auto mb-4" />
-        <h1 className="font-serif text-2xl font-bold mb-2">Article not found</h1>
+        <h1 className="font-serif text-2xl font-semibold mb-2">Article not found</h1>
         <p className="text-muted-foreground mb-6">This link may be mistyped, or the article may not be published yet.</p>
         <Link href="/articles"><Button>Browse articles</Button></Link>
       </div>
@@ -128,7 +128,7 @@ function NotFound() {
 function Loading() {
   return (
     <Layout>
-      <div className="pm-ink h-64" />
+      <div className="h-64 border-b bg-card" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-4 animate-pulse" aria-busy="true" aria-label="Loading article">
         {[80, 95, 70, 90, 60].map((w, i) => <div key={i} className="h-4 rounded bg-muted" style={{ width: `${w}%` }} />)}
       </div>
@@ -151,6 +151,20 @@ function ArticleBody({ article }: { article: ArticlePage }) {
   const [zoom, setZoom] = useState<{ src: string; caption: string } | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const metrics = useMetrics(article.slug);
+  const [activeId, setActiveId] = useState("abstract");
+
+  // Highlight the section being read in the contents panel
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const ids = ["abstract", ...article.sections.map((x) => x.id), "supplementary", "declarations", "references", "history"];
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver((entries) => {
+      const vis = entries.filter((e) => e.isIntersecting).sort((x, y) => x.boundingClientRect.top - y.boundingClientRect.top);
+      if (vis[0]) setActiveId(vis[0].target.id);
+    }, { rootMargin: "-80px 0px -70% 0px" });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [article]);
 
   useEffect(() => {
     document.title = `${article.title} | ${JOURNAL.shortName}`;
@@ -208,37 +222,37 @@ function ArticleBody({ article }: { article: ArticlePage }) {
         </DialogContent>
       </Dialog>
 
-      <section className="pm-ink text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12">
-          <Link href="/articles" className="pm-mono text-xs text-white/60 hover:text-white inline-flex items-center gap-1.5 mb-6">
-            <ArrowLeft className="h-3.5 w-3.5" /> articles / {article.slug}
+      <section className="border-b">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-10">
+          <Link href="/articles" className="text-sm text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 mb-6">
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> All articles
           </Link>
           <div className="flex items-center gap-3 mb-4 flex-wrap">
             <TypePill type={article.articleType} />
-            <span className="pm-mono text-xs text-white/65">{article.specialty}</span>
-            {article.bodyHtml && <span className="pm-mono text-xs text-white/65">· Full text</span>}
+            <span className="text-sm text-muted-foreground">{article.specialty}</span>
+            {article.bodyHtml && <span className="text-sm text-muted-foreground">· Full text</span>}
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold leading-tight text-white max-w-4xl" data-testid="title-article-view">
+          <h1 className="font-serif text-3xl sm:text-[2.6rem] font-semibold leading-[1.15] text-foreground max-w-4xl" data-testid="title-article-view">
             {article.title}
           </h1>
-          <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm" data-testid="authors-list-view">
+          <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[15px]" data-testid="authors-list-view">
             {article.authors.map((au, i) => (
               <span key={i} className="inline-flex items-center gap-1.5">
-                <span className="text-white">{fullName(au)}</span>
-                <sup className="text-white/60 text-[11px]">{au.affiliations.join(",")}</sup>
-                {au.corresponding && <span className="text-cyan-300 text-xs" title="Corresponding author" aria-label="Corresponding author">✉</span>}
+                <span className="font-medium">{fullName(au)}</span>
+                <sup className="text-muted-foreground text-[11px]">{au.affiliations.join(",")}</sup>
+                {au.corresponding && <span className="text-primary text-xs" title="Corresponding author" aria-label="Corresponding author">✉</span>}
                 {au.orcid && (
                   <a href={`https://orcid.org/${au.orcid}`} target="_blank" rel="noopener noreferrer" title={`ORCID ${au.orcid}`}><OrcidIcon /></a>
                 )}
               </span>
             ))}
           </div>
-          <ol className="mt-3 space-y-0.5 text-xs text-white/60">
+          <ol className="mt-3 space-y-0.5 text-sm text-muted-foreground">
             {article.affiliations.map((aff, i) => <li key={i}><sup>{i + 1}</sup> {affName(aff)}</li>)}
           </ol>
-          <div className="pm-mono text-xs text-white/70 mt-6 flex flex-wrap gap-x-5 gap-y-1.5">
+          <div className="pm-mono text-xs text-muted-foreground mt-6 pt-4 border-t flex flex-wrap gap-x-5 gap-y-1.5">
             <span>{JOURNAL.abbreviation}. {publishedYear(article)};{article.volume}{article.issue ? `(${article.issue})` : ""}:{article.elocator}</span>
-            {article.doi && <a href={doiUrl(article)} className="text-cyan-300 hover:underline">doi:{article.doi}</a>}
+            {article.doi && <a href={doiUrl(article)} className="text-primary hover:underline">doi:{article.doi}</a>}
             <span>Published {fmtDate(article.dates.published)}</span>
           </div>
         </div>
@@ -258,7 +272,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
         </div>
       )}
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid lg:grid-cols-[1fr_300px] gap-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid lg:grid-cols-[minmax(0,1fr)_280px] gap-12 xl:gap-16">
         <article className="min-w-0 space-y-12">
           {kp && (kp.known?.length || kp.adds?.length || kp.implications?.length) ? (
             <section className="rounded-2xl border bg-primary/[0.04] p-6 grid sm:grid-cols-2 gap-6" aria-label="Key points">
@@ -281,8 +295,8 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           )}
 
           <section id="abstract" className="scroll-mt-24">
-            <h2 className="font-serif text-2xl font-bold mb-5">Abstract</h2>
-            <div className="space-y-4 text-[15.5px] leading-relaxed text-foreground/90" data-testid="abstract-body">
+            <h2 className="font-serif text-[1.625rem] font-semibold mb-5">Abstract</h2>
+            <div className="space-y-4 font-serif text-[1.0625rem] leading-[1.7] text-foreground/90 max-w-[68ch] rounded-lg bg-card border p-6" data-testid="abstract-body">
               {splitAbstract(article.abstract).map((s, i) => (
                 <p key={i}>{s.heading && <span className="font-semibold text-foreground">{s.heading}: </span>}{s.body}</p>
               ))}
@@ -300,7 +314,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
 
           {article.supplementary?.length ? (
             <section id="supplementary" className="scroll-mt-24">
-              <h2 className="font-serif text-2xl font-bold mb-4">Supplementary material</h2>
+              <h2 className="font-serif text-2xl font-semibold mb-4">Supplementary material</h2>
               <ul className="space-y-2">
                 {article.supplementary.map((s) => (
                   <li key={s.file}>
@@ -315,7 +329,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
 
           {hasDeclarations && (
             <section id="declarations" className="scroll-mt-24">
-              <h2 className="font-serif text-2xl font-bold mb-5">Declarations</h2>
+              <h2 className="font-serif text-2xl font-semibold mb-5">Declarations</h2>
               <dl className="space-y-4 text-sm">
                 {([
                   ["Ethics approval and consent", article.ethicsStatement],
@@ -336,7 +350,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
 
           {article.references && article.references.length > 0 && (
             <section id="references" className="scroll-mt-24">
-              <h2 className="font-serif text-2xl font-bold mb-5">References</h2>
+              <h2 className="font-serif text-2xl font-semibold mb-5">References</h2>
               <ol className="space-y-3 text-sm text-foreground/85">
                 {article.references.map((r, i) => {
                   const l = referenceLinks(r);
@@ -359,7 +373,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           )}
 
           <section id="history" className="scroll-mt-24">
-            <h2 className="font-serif text-2xl font-bold mb-5 flex items-center gap-2"><History className="h-5 w-5 text-primary" /> Article history</h2>
+            <h2 className="font-serif text-2xl font-semibold mb-5 flex items-center gap-2"><History className="h-5 w-5 text-primary" /> Article history</h2>
             <ol className="relative border-l ml-2 space-y-4">
               {[
                 ["Received", article.dates.received], ["Accepted", article.dates.accepted], ["Published", article.dates.published],
@@ -381,13 +395,13 @@ function ArticleBody({ article }: { article: ArticlePage }) {
 
           {related.length > 0 && (
             <section className="pm-no-print">
-              <h2 className="font-serif text-xl font-bold mb-4">Related articles</h2>
+              <h2 className="font-serif text-xl font-semibold mb-4">Related articles</h2>
               <div className="grid md:grid-cols-3 gap-4">{related.map((a) => <ArticleCard key={a.slug} article={a} compact />)}</div>
             </section>
           )}
         </article>
 
-        <aside className="lg:sticky lg:top-24 self-start space-y-4 pm-no-print">
+        <aside className="space-y-4 pm-no-print lg:h-full">
           {article.hasPdf !== false && (
             <Button className="w-full gap-2" asChild data-testid="button-download-pdf-view">
               <a href={pdfPath(article)} onClick={() => recordMetric(article.slug, "download")}><Download className="h-4 w-4" /> Download PDF</a>
@@ -398,28 +412,22 @@ function ArticleBody({ article }: { article: ArticlePage }) {
             <Button variant="outline" className="gap-1.5" onClick={() => window.print()}><Printer className="h-4 w-4" /> Print</Button>
           </div>
 
-          <div className="rounded-xl border p-4">
+          <div className="rounded-lg border bg-card p-4">
             <div className="pm-eyebrow text-muted-foreground mb-3">Metrics</div>
             <div className="grid grid-cols-2 gap-3 text-center">
-              <div><div className="font-serif text-xl font-bold">{metrics ? metrics.views.toLocaleString() : "—"}</div><div className="text-xs text-muted-foreground flex items-center justify-center gap-1"><Eye className="h-3 w-3" /> Views</div></div>
-              <div><div className="font-serif text-xl font-bold">{metrics ? metrics.downloads.toLocaleString() : "—"}</div><div className="text-xs text-muted-foreground flex items-center justify-center gap-1"><Download className="h-3 w-3" /> Downloads</div></div>
+              <div><div className="font-serif text-xl font-semibold">{metrics ? metrics.views.toLocaleString() : "—"}</div><div className="text-xs text-muted-foreground flex items-center justify-center gap-1"><Eye className="h-3 w-3" /> Views</div></div>
+              <div><div className="font-serif text-xl font-semibold">{metrics ? metrics.downloads.toLocaleString() : "—"}</div><div className="text-xs text-muted-foreground flex items-center justify-center gap-1"><Download className="h-3 w-3" /> Downloads</div></div>
             </div>
             {article.doi && <div className="mt-4 pt-4 border-t"><AttentionBadges doi={article.doi} /></div>}
           </div>
 
-          <div className="rounded-xl border p-4">
+          <div className="rounded-lg border bg-card p-4">
             <div className="pm-eyebrow text-muted-foreground mb-2">Share</div>
             <ShareRow article={article} />
           </div>
 
-          <nav className="rounded-xl border p-4 hidden lg:block" aria-label="On this page">
-            <div className="pm-eyebrow text-muted-foreground mb-2">On this page</div>
-            <ul className="space-y-1 text-sm">
-              {toc.map(([id, label]) => <li key={id}><a href={`#${id}`} className="text-muted-foreground hover:text-primary line-clamp-1">{label}</a></li>)}
-            </ul>
-          </nav>
 
-          <dl className="rounded-xl border p-4 text-sm space-y-2.5" data-testid="card-article-details">
+          <dl className="rounded-lg border bg-card p-4 text-sm space-y-2.5" data-testid="card-article-details">
             {[
               ["Volume", `${article.volume}${issue}`],
               ["Article number", article.elocator],
@@ -439,13 +447,26 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           </dl>
 
           {corresponding.length > 0 && (
-            <div className="rounded-xl border p-4 text-sm">
+            <div className="rounded-lg border bg-card p-4 text-sm">
               <div className="pm-eyebrow text-muted-foreground mb-2">Correspondence</div>
               {corresponding.map((au) => (
                 <div key={au.email}>{fullName(au)}<br /><a href={`mailto:${au.email}`} className="text-primary text-xs break-all">{au.email}</a></div>
               ))}
             </div>
           )}
+          <nav className="hidden lg:block lg:sticky lg:top-24 border-t pt-4" aria-label="On this page">
+            <div className="pm-eyebrow text-muted-foreground mb-2">On this page</div>
+            <ul className="pm-toc space-y-0.5 text-sm border-l">
+              {toc.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`} aria-current={activeId === id ? "location" : undefined}
+                    className={`block -ml-px border-l-2 pl-3 py-1 line-clamp-1 transition-colors ${activeId === id ? "border-primary text-foreground font-medium" : "border-transparent text-muted-foreground hover:text-primary"}`}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </aside>
       </div>
     </Layout>

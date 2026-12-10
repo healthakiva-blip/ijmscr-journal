@@ -6,6 +6,7 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { JOURNAL } from "@shared/journal";
+import { useScrollReveal } from "@/lib/motion";
 
 type NavLink = { label: string; href: string; desc?: string };
 type NavGroup = { label: string; items: NavLink[] };
@@ -49,14 +50,15 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
 function Wordmark() {
   return (
     <div className="leading-none">
-      <div className="font-serif text-[17px] font-bold tracking-tight text-foreground">{JOURNAL.shortName}</div>
-      <div className="pm-eyebrow text-[10px] text-muted-foreground mt-1 hidden sm:block">{JOURNAL.subtitle}</div>
+      <div className="font-serif text-[18px] font-semibold tracking-tight text-foreground">{JOURNAL.shortName}</div>
+      <div className="text-[11px] font-medium tracking-wide text-muted-foreground mt-1 hidden sm:block">{JOURNAL.subtitle}</div>
     </div>
   );
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location, navigate] = useLocation();
+  const revealScope = useScrollReveal<HTMLElement>(location);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
 
@@ -153,7 +155,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      <main id="main" className="flex-1">{children}</main>
+      <main id="main" ref={revealScope} className="flex-1">{children}</main>
 
       <footer className="pm-ink text-white/80 mt-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
@@ -161,7 +163,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-2.5">
               <LogoMark />
               <div>
-                <div className="font-serif font-bold text-white">{JOURNAL.shortName}</div>
+                <div className="font-serif font-semibold text-white">{JOURNAL.shortName}</div>
                 <div className="pm-eyebrow text-[10px] text-white/60">{JOURNAL.subtitle}</div>
               </div>
             </div>

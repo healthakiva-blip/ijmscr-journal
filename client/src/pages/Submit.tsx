@@ -1736,7 +1736,7 @@ function SuccessScreen({
         <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 mb-6">
           <CheckCircle className="h-10 w-10" />
         </div>
-        <h1 className="font-serif text-2xl font-bold mb-3" data-testid="text-submission-success">
+        <h1 className="font-serif text-2xl font-semibold mb-3" data-testid="text-submission-success">
           Manuscript Submitted Successfully
         </h1>
         <p className="text-muted-foreground mb-3">Your Manuscript ID is:</p>
@@ -1979,7 +1979,7 @@ export default function Submit() {
       {/* Hero / Header */}
       <section className="journal-gradient dark:journal-gradient-dark text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h1 className="font-serif text-3xl font-bold mb-2 text-white">Submit Manuscript</h1>
+          <h1 className="font-serif text-3xl font-semibold mb-2 text-white">Submit Manuscript</h1>
           <p className="text-white/80">
             Complete all steps below to submit your manuscript for peer review at Project Medicine.
           </p>

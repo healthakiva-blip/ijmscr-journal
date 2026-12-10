@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { withViewTransition } from "@/lib/motion";
 import { Switch, Route, Router, Redirect, type BaseLocationHook } from "wouter";
 import { useBrowserLocation } from "wouter/use-browser-location";
 import { queryClient } from "./lib/queryClient";
@@ -27,7 +29,8 @@ import Track from "@/pages/Track";
  * (prerendered pages are served from folders, so crawlers see trailing slashes). */
 const useCleanLocation: BaseLocationHook = (router?: any) => {
   const [location, navigate] = useBrowserLocation(router);
-  return [location.length > 1 ? location.replace(/\/+$/, "") : location, navigate];
+  const smoothNavigate = useMemo(() => withViewTransition(navigate), [navigate]);
+  return [location.length > 1 ? location.replace(/\/+$/, "") : location, smoothNavigate];
 };
 
 function AppRouter() {

@@ -4,8 +4,8 @@ export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: str
   return (
     <section className="pm-ink text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
-        <div className="pm-eyebrow text-cyan-300/90 mb-3">{eyebrow}</div>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">{title}</h1>
+        <div className="pm-eyebrow text-sky-200 mb-3">{eyebrow}</div>
+        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-3">{title}</h1>
         {lead && <p className="text-white/75 max-w-3xl">{lead}</p>}
       </div>
     </section>
@@ -31,7 +31,7 @@ export default function PageShell({
           {sections && (
             <nav className="sticky top-24 text-sm" aria-label="Sections">
               <div className="pm-eyebrow text-muted-foreground mb-3">On this page</div>
-              <ul className="space-y-1.5">
+              <ul className="pm-toc space-y-1.5">
                 {sections.map(([id, label]) => (
                   <li key={id}><a href={`#${id}`} className="text-muted-foreground hover:text-primary">{label}</a></li>
                 ))}
@@ -51,7 +51,7 @@ export default function PageShell({
 export function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-24 mb-12">
-      <h2 className="font-serif text-2xl font-bold mb-4">{title}</h2>
+      <h2 className="font-serif text-2xl font-semibold mb-4">{title}</h2>
       <div className="space-y-4 text-[15px] leading-relaxed text-foreground/85">{children}</div>
     </section>
   );

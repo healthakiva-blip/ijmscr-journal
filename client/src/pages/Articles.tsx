@@ -73,10 +73,10 @@ export default function Articles() {
     <Layout>
       <section className="pm-ink text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-          <div className="pm-eyebrow text-cyan-300/90 mb-3">Articles</div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white mb-6">Browse published research</h1>
+          <div className="pm-eyebrow text-sky-200 mb-3">Articles</div>
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-6">Browse published research</h1>
           <form
-            className="flex items-center gap-2 rounded-xl bg-white/[0.06] ring-1 ring-white/15 p-1.5 max-w-2xl focus-within:ring-cyan-300/60"
+            className="flex items-center gap-2 rounded-xl bg-white/[0.06] ring-1 ring-white/15 p-1.5 max-w-2xl focus-within:ring-sky-200/60"
             onSubmit={(e) => { e.preventDefault(); setParam("q", q.trim()); }}
           >
             <Search className="h-4 w-4 text-white/50 ml-3" />
@@ -144,7 +144,7 @@ export default function Articles() {
           ) : ARTICLES.length === 0 ? (
             <div className="rounded-2xl border border-dashed p-12 text-center pm-grid-light">
               <FileSearch className="h-8 w-8 text-primary mx-auto mb-4" />
-              <h2 className="font-serif text-2xl font-bold mb-2">Volume 1 is in production</h2>
+              <h2 className="font-serif text-2xl font-semibold mb-2">Volume 1 is in production</h2>
               <p className="text-muted-foreground max-w-lg mx-auto mb-6">
                 The first peer-reviewed articles will appear here as soon as they are published. Submissions remain open in every specialty.
               </p>

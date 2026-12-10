@@ -53,7 +53,7 @@ export default function Track() {
             {result.ok ? (
               <>
                 <div className="pm-eyebrow text-muted-foreground">{id.toUpperCase()}</div>
-                <h2 className="font-serif text-xl font-bold mt-1 mb-1">{result.title}</h2>
+                <h2 className="font-serif text-xl font-semibold mt-1 mb-1">{result.title}</h2>
                 <p className="text-sm text-muted-foreground mb-6">Current status: <strong className="text-foreground">{result.status}</strong>{result.updated && <> · updated {result.updated}</>}</p>
                 <ol className="space-y-3">
                   {STAGES.map((s, i) => (

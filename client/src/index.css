@@ -2,9 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Project Medicine — tech-forward journal art direction
-   Ink navy surfaces, deep cyan primary, emerald accent,
-   Space Grotesk display type, JetBrains Mono for metadata */
+/* Project Medicine — editorial art direction (see DESIGN.md)
+   Paper and ink, journal-blue actions, amber for open access,
+   Source Serif 4 display and reading type, IBM Plex Sans interface, Plex Mono identifiers */
 
 /* LIGHT MODE */
 :root {
@@ -13,12 +13,12 @@
   --opaque-button-border-intensity: -8;
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
-  --background: 0 0% 100%;
-  --foreground: 222 47% 11%;
-  --border: 214 20% 89%;
+  --background: 40 33% 98%;
+  --foreground: 222 40% 12%;
+  --border: 35 14% 86%;
   --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  --card-border: 214 24% 92%;
+  --card-foreground: 222 40% 12%;
+  --card-border: 35 14% 88%;
   --sidebar: 215 30% 14%;
   --sidebar-foreground: 210 15% 92%;
   --sidebar-border: 215 25% 20%;
@@ -28,29 +28,29 @@
   --sidebar-accent-foreground: 210 15% 92%;
   --sidebar-ring: 210 85% 55%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
+  --popover-foreground: 222 40% 12%;
   --popover-border: 210 12% 88%;
-  --primary: 199 89% 33%;
+  --primary: 212 72% 32%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 210 30% 95%;
-  --secondary-foreground: 220 25% 12%;
-  --muted: 210 30% 96%;
-  --muted-foreground: 215 16% 40%;
-  --accent: 166 72% 32%;
+  --secondary: 38 25% 94%;
+  --secondary-foreground: 222 40% 12%;
+  --muted: 38 25% 94%;
+  --muted-foreground: 220 12% 38%;
+  --accent: 28 80% 34%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 72% 42%;
   --destructive-foreground: 0 0% 98%;
-  --input: 210 12% 78%;
-  --ring: 199 89% 33%;
-  --chart-1: 215 65% 35%;
-  --chart-2: 170 60% 32%;
-  --chart-3: 35 75% 50%;
+  --input: 35 10% 74%;
+  --ring: 212 72% 32%;
+  --chart-1: 212 72% 32%;
+  --chart-2: 172 50% 30%;
+  --chart-3: 28 80% 40%;
   --chart-4: 262 50% 48%;
   --chart-5: 0 65% 45%;
-  --font-sans: 'DM Sans', 'Inter', sans-serif;
-  --font-serif: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', Menlo, monospace;
-  --radius: .625rem;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --radius: .5rem;
   --shadow-2xs: 0px 1px 2px 0px hsl(215 30% 20% / 0.04);
   --shadow-xs: 0px 1px 3px 0px hsl(215 30% 20% / 0.06);
   --shadow-sm: 0px 2px 4px -1px hsl(215 30% 20% / 0.06), 0px 1px 2px -1px hsl(215 30% 20% / 0.04);
@@ -84,12 +84,12 @@
   --opaque-button-border-intensity: 9;
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
-  --background: 222 47% 6%;
-  --foreground: 210 15% 92%;
-  --border: 217 25% 16%;
-  --card: 222 40% 9%;
-  --card-foreground: 210 15% 92%;
-  --card-border: 217 25% 15%;
+  --background: 222 30% 8%;
+  --foreground: 40 20% 92%;
+  --border: 222 18% 20%;
+  --card: 222 26% 11%;
+  --card-foreground: 40 20% 92%;
+  --card-border: 222 18% 18%;
   --sidebar: 220 20% 6%;
   --sidebar-foreground: 210 15% 88%;
   --sidebar-border: 215 15% 14%;
@@ -98,21 +98,21 @@
   --sidebar-accent: 215 20% 14%;
   --sidebar-accent-foreground: 210 15% 88%;
   --sidebar-ring: 210 75% 55%;
-  --popover: 222 40% 10%;
-  --popover-foreground: 210 15% 92%;
+  --popover: 222 26% 12%;
+  --popover-foreground: 40 20% 92%;
   --popover-border: 215 12% 18%;
-  --primary: 192 90% 50%;
-  --primary-foreground: 222 47% 8%;
-  --secondary: 217 25% 15%;
-  --secondary-foreground: 210 15% 92%;
-  --muted: 217 25% 14%;
-  --muted-foreground: 210 8% 58%;
-  --accent: 166 70% 45%;
-  --accent-foreground: 0 0% 100%;
+  --primary: 205 85% 72%;
+  --primary-foreground: 222 40% 10%;
+  --secondary: 222 20% 16%;
+  --secondary-foreground: 40 20% 92%;
+  --muted: 222 20% 14%;
+  --muted-foreground: 220 10% 66%;
+  --accent: 35 85% 62%;
+  --accent-foreground: 222 40% 10%;
   --destructive: 0 72% 50%;
   --destructive-foreground: 0 0% 98%;
-  --input: 215 10% 28%;
-  --ring: 192 90% 50%;
+  --input: 222 12% 30%;
+  --ring: 205 85% 72%;
   --chart-1: 210 70% 60%;
   --chart-2: 170 55% 48%;
   --chart-3: 35 70% 58%;
@@ -231,36 +231,27 @@
 .journal-gradient,
 .journal-gradient-dark,
 .pm-ink {
-  background-color: hsl(222 47% 7%);
-  background-image:
-    radial-gradient(60rem 30rem at 85% -10%, hsl(192 90% 45% / .28), transparent 60%),
-    radial-gradient(40rem 24rem at 0% 110%, hsl(166 70% 40% / .22), transparent 60%),
-    linear-gradient(hsl(0 0% 100% / .045) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(0 0% 100% / .045) 1px, transparent 1px);
-  background-size: auto, auto, 32px 32px, 32px 32px;
+  background-color: hsl(222 42% 12%);
+  background-image: linear-gradient(180deg, hsl(222 42% 14%), hsl(222 42% 11%));
 }
 
-.pm-grid-light {
-  background-image:
-    linear-gradient(hsl(var(--border) / .6) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(var(--border) / .6) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
+.pm-grid-light { background-color: hsl(var(--muted) / .5); }
 
 .pm-mono { font-family: var(--font-mono); letter-spacing: -0.01em; }
 .pm-eyebrow {
-  font-family: var(--font-mono);
-  font-size: .75rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .02em;
 }
-.pm-glow { box-shadow: 0 0 0 1px hsl(192 90% 50% / .35), 0 8px 30px -8px hsl(192 90% 50% / .45); }
+.pm-glow {}
 
-h1, h2, h3, .font-serif { letter-spacing: -0.02em; }
+h1, h2, h3, .font-serif { letter-spacing: -0.01em; }
+.font-serif { font-optical-sizing: auto; }
 
 /* ── Full-text article typography ─────────────────────────── */
-.pm-fulltext { font-size: 16px; line-height: 1.75; color: hsl(var(--foreground) / .9); }
-.pm-fulltext h2 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; margin: 2.75rem 0 1rem; scroll-margin-top: 6rem; color: hsl(var(--foreground)); }
+.pm-fulltext { font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.7; color: hsl(var(--foreground) / .92); max-width: 68ch; font-optical-sizing: auto; }
+.pm-fulltext h2 { font-family: var(--font-serif); font-size: 1.625rem; font-weight: 600; margin: 2.75rem 0 1rem; scroll-margin-top: 6rem; color: hsl(var(--foreground)); }
 .pm-fulltext h3 { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; margin: 2rem 0 .75rem; color: hsl(var(--foreground)); }
 .pm-fulltext h4 { font-weight: 600; margin: 1.5rem 0 .5rem; }
 .pm-fulltext p { margin: 0 0 1.1rem; }
@@ -271,11 +262,11 @@ h1, h2, h3, .font-serif { letter-spacing: -0.02em; }
 .pm-fulltext a.pm-cite { text-decoration: none; font-size: .85em; font-weight: 500; }
 .pm-fulltext a.pm-cite:hover { text-decoration: underline; }
 .pm-fulltext blockquote { border-left: 3px solid hsl(var(--primary)); padding-left: 1rem; color: hsl(var(--muted-foreground)); }
-.pm-fulltext figure { margin: 2rem 0; padding: 1rem; border: 1px solid hsl(var(--border)); border-radius: .75rem; background: hsl(var(--card)); }
+.pm-fulltext figure { margin: 2rem 0; padding: 1rem; border: 1px solid hsl(var(--border)); border-radius: .5rem; background: hsl(var(--card)); }
 .pm-fulltext figure img { width: 100%; height: auto; border-radius: .5rem; cursor: zoom-in; }
-.pm-fulltext figcaption { font-size: .875rem; color: hsl(var(--muted-foreground)); margin-top: .75rem; line-height: 1.5; }
-.pm-fulltext .pm-table { overflow-x: auto; margin: 2rem 0; border: 1px solid hsl(var(--border)); border-radius: .75rem; }
-.pm-fulltext table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.45; }
+.pm-fulltext figcaption { font-family: var(--font-sans); font-size: .875rem; color: hsl(var(--muted-foreground)); margin-top: .75rem; line-height: 1.5; }
+.pm-fulltext .pm-table { overflow-x: auto; margin: 2rem 0; border: 1px solid hsl(var(--border)); border-radius: .5rem; }
+.pm-fulltext table { font-family: var(--font-sans); width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.45; }
 .pm-fulltext caption { caption-side: top; text-align: left; padding: .75rem 1rem; font-weight: 600; border-bottom: 1px solid hsl(var(--border)); }
 .pm-fulltext th, .pm-fulltext td { padding: .55rem .9rem; border-bottom: 1px solid hsl(var(--border)); text-align: left; vertical-align: top; }
 .pm-fulltext thead th { background: hsl(var(--muted)); font-weight: 600; }
@@ -286,6 +277,7 @@ h1, h2, h3, .font-serif { letter-spacing: -0.02em; }
 main :is(p, dd, li, section, span, label, td) > a.text-primary,
 main :is(p, dd, li, section, span, label, td) > a[class*="text-primary"],
 .pm-prose a { text-decoration: underline; text-underline-offset: 2px; }
+main .pm-toc li > a { text-decoration: none; }
 .pm-skip { position: absolute; left: -9999px; top: .5rem; z-index: 100; }
 .pm-skip:focus { left: .5rem; background: hsl(var(--primary)); color: white; padding: .5rem 1rem; border-radius: .5rem; }
 :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
@@ -293,6 +285,9 @@ main :is(p, dd, li, section, span, label, td) > a[class*="text-primary"],
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 html { scroll-behavior: smooth; }
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 
 @media print {
   .pm-ink { background: none !important; color: black !important; }
