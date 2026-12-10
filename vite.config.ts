@@ -23,7 +23,7 @@ export default defineConfig({
           if (id.includes("node_modules/@radix-ui")) return "radix";
           if (id.includes("node_modules/lucide-react")) return "icons";
           // The whole motion runtime ships as its own chunk so its size can be held to the budget (MOTION.md)
-          if (/client\/src\/(lib\/motion|components\/motion\/|components\/vfx\/useCanvasLoop)/.test(id)) return "motion";
+          if (/client\/src\/(lib\/motion|components\/motion\/)/.test(id)) return "motion";
         },
       },
     },

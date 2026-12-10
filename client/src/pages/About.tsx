@@ -1,6 +1,5 @@
-import Seam from "@/components/motion/Seam";
 import { Link } from "wouter";
-import Ecg from "@/components/vfx/Ecg";
+import { PageHero } from "@/components/PageShell";
 import Layout from "@/components/Layout";
 import { SPECIALTIES } from "@/lib/content";
 import { JOURNAL, ARTICLE_TYPES } from "@shared/journal";
@@ -32,16 +31,7 @@ export default function About() {
 
   return (
     <Layout>
-      <section className="pm-ink pm-grain text-white overflow-hidden isolate">
-        <div className="pm-mesh" aria-hidden="true" />
-        <Ecg className="absolute bottom-0 left-0 w-full h-8 opacity-60 pointer-events-none" beats={12} />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
-          <div className="pm-eyebrow text-sky-200 mb-3">About</div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-3">{JOURNAL.title}</h1>
-          <p className="text-white/70 max-w-3xl">{JOURNAL.scope}</p>
-        </div>
-      </section>
-      <Seam from="inkBottom" to="page" />
+      <PageHero eyebrow="About" title={JOURNAL.title} lead={JOURNAL.scope} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2 space-y-12">
@@ -75,7 +65,7 @@ export default function About() {
 
           <section className="grid sm:grid-cols-2 gap-4">
             <div className="rounded-xl border p-5">
-              <Target className="h-5 w-5 text-primary mb-2" />
+              <Target className="h-5 w-5 text-muted-foreground mb-2" />
               <h3 className="font-semibold mb-1">Mission</h3>
               <p className="text-sm text-muted-foreground">
                 Publish sound clinical and surgical evidence quickly and openly, with rigorous peer review and the
@@ -83,7 +73,7 @@ export default function About() {
               </p>
             </div>
             <div className="rounded-xl border p-5">
-              <Eye className="h-5 w-5 text-primary mb-2" />
+              <Eye className="h-5 w-5 text-muted-foreground mb-2" />
               <h3 className="font-semibold mb-1">Vision</h3>
               <p className="text-sm text-muted-foreground">
                 Become a trusted, indexed home for practice-changing research from every region, including

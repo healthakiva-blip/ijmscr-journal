@@ -124,7 +124,7 @@ export function StepManuscript({ d, set }: StepProps) {
         </div>
       )}
       {!NO_ABSTRACT_TYPES.includes(d.articleType) && (
-        <section className="space-y-4 rounded-xl border p-4 sm:p-5 bg-primary/[0.03]" aria-labelledby="kp-h">
+        <section className="space-y-4 rounded-xl border p-4 sm:p-5 bg-muted/40" aria-labelledby="kp-h">
           <div>
             <h3 id="kp-h" className="font-semibold">Key Points{isResearch(d) ? "" : " (optional)"}</h3>
             <p className="text-sm text-muted-foreground mt-1">
@@ -224,7 +224,7 @@ export function StepAuthors({ d, set }: StepProps) {
               {CREDIT_ROLES.map((r) => {
                 const on = a.credit.includes(r);
                 return (
-                  <label key={r} className={`text-xs rounded-full border px-3 py-1.5 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring ${on ? "border-primary bg-primary/10 text-foreground" : "text-muted-foreground"}`}>
+                  <label key={r} className={`text-xs rounded-full border px-3 py-1.5 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring ${on ? "border-primary bg-muted text-foreground" : "text-muted-foreground"}`}>
                     <input type="checkbox" className="sr-only" checked={on} onChange={() => update(i, { credit: on ? a.credit.filter((x) => x !== r) : [...a.credit, r] })} />
                     {r}
                   </label>

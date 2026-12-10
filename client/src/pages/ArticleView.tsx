@@ -13,8 +13,7 @@ import {
   articleUrl, splitAbstract, publishedYear, affName, referenceLinks,
 } from "@shared/articles";
 import {
-  Download, Quote, Share2, Copy, Check, Mail, Linkedin, MessageCircle, Twitter,
-  FileQuestion, ArrowLeft, AlertTriangle, Printer, Eye, Info, Paperclip, Lightbulb, History, ExternalLink,
+  Download, Quote, Share2, Copy, Check, Mail, Linkedin, MessageCircle, Twitter, FileQuestion, ArrowLeft, AlertTriangle, Printer, Eye, Info, Paperclip, History, ExternalLink,
 } from "lucide-react";
 
 function OrcidIcon({ size = 14 }: { size?: number }) {
@@ -242,7 +241,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
                 <span className="font-medium">{fullName(au)}</span>
                 <sup className="text-muted-foreground text-[11px]">{au.affiliations.join(",")}</sup>
                 {au.corresponding && (
-                  <a href="#correspondence" className="inline-grid place-items-center h-6 w-6 -m-1 rounded-full text-primary hover:bg-primary/10" title="Corresponding author">
+                  <a href="#correspondence" className="inline-grid place-items-center h-6 w-6 -m-1 rounded-full text-primary hover:bg-muted" title="Corresponding author">
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" /><span className="sr-only">Corresponding author</span>
                   </a>
                 )}
@@ -345,7 +344,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
                 {article.references.map((r, i) => {
                   const l = referenceLinks(r);
                   return (
-                    <li key={i} id={`ref-${i + 1}`} className="flex gap-3 scroll-mt-24 rounded -mx-2 px-2 py-1 transition-colors duration-med target:bg-primary/10">
+                    <li key={i} id={`ref-${i + 1}`} className="flex gap-3 scroll-mt-24 rounded -mx-2 px-2 py-1 transition-colors duration-med target:bg-muted">
                       <span className="pm-mono text-xs text-muted-foreground w-6 shrink-0 text-right pt-0.5">{i + 1}.</span>
                       <span className="pm-break min-w-0">
                         {r}
@@ -356,7 +355,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
                             ["Google Scholar", l.scholar],
                           ].filter((x): x is string[] => !!x).map(([label, href]) => (
                             <a key={label} href={href} target="_blank" rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-primary !no-underline transition-colors duration-fast hover:bg-primary/5 hover:border-primary/40">
+                              className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-primary !no-underline transition-colors duration-fast hover:bg-muted/60 hover:border-foreground/40">
                               {label}<ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
                               <span className="sr-only"> for reference {i + 1} (opens in a new tab)</span>
                             </a>
@@ -371,7 +370,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           )}
 
           <section id="history" className="scroll-mt-24">
-            <h2 className="font-serif text-2xl font-semibold mb-5 flex items-center gap-2"><History className="h-5 w-5 text-primary" /> Article history</h2>
+            <h2 className="font-serif text-2xl font-semibold mb-5 flex items-center gap-2"><History className="h-5 w-5 text-muted-foreground" /> Article history</h2>
             <ol className="relative border-l ml-2 space-y-4">
               {[
                 ["Received", article.dates.received], ["Accepted", article.dates.accepted], ["Published", article.dates.published],
@@ -445,7 +444,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           </dl>
 
           {corresponding.length > 0 && (
-            <div id="correspondence" className="rounded-lg border bg-card p-4 text-sm scroll-mt-24 target:ring-2 target:ring-primary/30">
+            <div id="correspondence" className="rounded-lg border bg-card p-4 text-sm scroll-mt-24 target:ring-2 target:ring-foreground/20">
               <div className="pm-eyebrow text-muted-foreground mb-2">Correspondence</div>
               {corresponding.map((au) => (
                 <div key={au.email}>{fullName(au)}<br /><a href={`mailto:${au.email}`} className="text-primary text-xs break-all">{au.email}</a></div>

@@ -17,7 +17,7 @@ CLS 0.003.
 | `--stagger` | 120ms | Sibling delay; index capped at 5 (600 ms max) |
 | `--seam` | 120px | Gradient between differently coloured sections |
 
-Exceptions: the specialty ribbon (constant `linear`, pausable) and loading spinners (`animate-spin`).
+Exception: loading spinners (`animate-spin`). The kinetic specialty ribbon and the hero canvases were retired in the December 2026 unslop pass.
 Only `transform` and `opacity` animate. Colour may transition on hover. Never: height, width, top/left, margin,
 box-shadow, clip-path, filter. Shadows change by fading a pre-drawn `::after` layer.
 
@@ -26,14 +26,13 @@ box-shadow, clip-path, filter. Shadows change by fading a pre-drawn `::after` la
 | Element | Hook | Motion | Reduced motion |
 | --- | --- | --- | --- |
 | Fee/waiver stat cards (home, fees) | `[data-stats]` + `<Count>` | Cards rise 12px, 120 ms stagger; numbers count 800 ms | Final values, no movement |
-| Submission pipeline | `[data-draw]`, `.pm-connector`, `.pm-node`, `.pm-step` | SVG line scales 0→1 over 1.2 s; nodes and steps settle in order | Drawn, static |
+| Submission pipeline | `[data-draw]`, `.pm-connector`, `.pm-node`, `.pm-step` | Ink hairline scales 0→1 over 1.2 s; nodes and steps settle in order | Drawn, static |
 | Article cards, specialty tiles | `.pm-lift` | 4 px rise, shadow layer fades in (250 ms) | No rise |
 | Machine-access endpoints | `<CopyEndpoint>` / `.pm-copy` | Copy icon morphs to tick; "copied" announced politely | Instant swap |
 | Indexing roadmap statuses | `[data-wipe]`, `.pm-wipe` | Left-to-right wipe (cover scales away), 120 ms stagger | Shown |
 | Other below-fold blocks | `[data-reveal]` | Opacity + 12 px rise on entering view | Shown |
 | Page change | View Transitions | 250 ms cross-fade | None |
-| Specialty ribbon | `.pm-ribbon-wrap` | 90 s linear loop; pauses on hover, focus and Pause button | Static, button hidden |
-| Section boundaries | `<Seam>` | Static 120 px gradient with smoothstep stops mixed in OKLab (no hard edge, no muddy grey) | Same |
+| Section boundaries | `<Seam>` | Static 120 px gradient into the colophon (the only change of paper tone), smoothstep stops mixed in OKLab | Same |
 | Pipeline on phones | `.pm-connector-v` | Same line, drawn top to bottom through the step icons | Drawn |
 | Buttons | `.pm-press` (in `Button`) | Pressed: scale .98 for the length of the press | None |
 | Theme switch | `withViewTransition` | Whole page cross-fades once (250 ms) instead of per-element colour transitions | Instant |
@@ -47,7 +46,6 @@ Starting states for counters, the connector and wipes are set before first paint
 | --- | --- | --- |
 | WebGL globe (cobe) | After paint, idle, within one screen of view | Idle turn until first touch; then only when dragged |
 | MRI viewer (NiiVue) | Only when "Open the 3D scan" is pressed | Auto-spin until first touch of the canvas |
-| Hero cells and ultrasound canvases | After paint, idle | Until the reader's first pointer, key or wheel input; then the last frame holds |
 
 All three are a single static frame under `prefers-reduced-motion`, pause off screen and in hidden tabs.
 

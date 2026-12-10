@@ -1,5 +1,5 @@
-import Seam from "@/components/motion/Seam";
 import { useEffect, useRef, useState } from "react";
+import { PageHero } from "@/components/PageShell";
 import { Link } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import Layout from "@/components/Layout";
@@ -8,7 +8,6 @@ import { useToast } from "@/hooks/use-toast";
 import { encodeFiles, submitManuscript } from "@/lib/api";
 import { AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle, ClipboardList, FileSignature, Loader2, Paperclip, PenLine, RotateCcw, Send, ShieldCheck, UserCheck, Users } from "lucide-react";
 import MediGlyph from "@/components/MediGlyph";
-import Ecg from "@/components/vfx/Ecg";
 
 const STEP_GLYPHS = [
   { icon: ClipboardList, hue: 205 }, { icon: PenLine, hue: 175 }, { icon: Users, hue: 265 }, { icon: ShieldCheck, hue: 150 },
@@ -162,18 +161,8 @@ export default function Submit() {
 
   return (
     <Layout>
-      <section className="pm-ink pm-grain text-white overflow-hidden isolate">
-        <div className="pm-mesh" aria-hidden="true" />
-        <Ecg className="absolute bottom-0 left-0 w-full h-8 opacity-60 pointer-events-none" beats={12} />
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-          <p className="pm-eyebrow text-sky-200 mb-2">Free to submit · Double-blind review</p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-white">Submit a manuscript</h1>
-          <p className="mt-3 text-white/75 max-w-2xl">
-            Eight short steps. Your answers are saved in this browser as you go. Read the <Link href="/guidelines" className="text-sky-200 underline">author guidelines</Link> first.
-          </p>
-        </div>
-      </section>
-      <Seam from="inkBottom" to="page" />
+      <PageHero eyebrow="Free to submit · Double-blind review" title="Submit a manuscript"
+        lead={<>Eight short steps. Your answers are saved in this browser as you go. Read the <Link href="/guidelines" className="text-foreground underline underline-offset-4 hover:text-primary">author guidelines</Link> first.</>} />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-10" ref={formTopRef}>
         <nav aria-label="Submission steps" className="min-w-0 lg:sticky lg:top-24 self-start">
@@ -184,7 +173,7 @@ export default function Submit() {
               return (
                 <li key={s.key} className="shrink-0 snap-start">
                   <button type="button" disabled={!reachable} onClick={() => goTo(i)} aria-current={i === step ? "step" : undefined}
-                    className={`w-full flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-left transition-colors ${i === step ? "bg-primary/10 text-foreground font-medium" : reachable ? "text-muted-foreground hover:bg-muted" : "text-muted-foreground/60 cursor-not-allowed"}`}>
+                    className={`w-full flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-left transition-colors ${i === step ? "bg-muted text-foreground font-medium" : reachable ? "text-muted-foreground hover:bg-muted" : "text-muted-foreground/60 cursor-not-allowed"}`}>
                     <span className={`grid place-items-center h-6 w-6 rounded-full border text-xs shrink-0 ${i === step ? "border-primary text-primary" : done ? "bg-primary border-primary text-primary-foreground" : ""}`} aria-hidden="true">
                       {done ? <Check className="h-3.5 w-3.5" /> : i + 1}
                     </span>
@@ -208,7 +197,7 @@ export default function Submit() {
           <div className="flex items-center gap-3 text-sm text-muted-foreground">
             <span>Step {step + 1} of {STEPS.length}</span>
             <span className="h-1 flex-1 max-w-48 rounded-full bg-muted overflow-hidden" aria-hidden="true">
-              <span className="block h-full w-full origin-left rounded-full bg-gradient-to-r from-sky-400 via-primary to-violet-500 transition-transform duration-slow" style={{ transform: `scaleX(${(step + 1) / STEPS.length})` }} />
+              <span className="block h-full w-full origin-left rounded-full bg-foreground transition-transform duration-slow" style={{ transform: `scaleX(${(step + 1) / STEPS.length})` }} />
             </span>
             <span aria-hidden="true" className="pm-mono text-xs tabular-nums">
               {Math.round(((step + 1) / STEPS.length) * 100)}%

@@ -1,50 +1,52 @@
-import Seam from "@/components/motion/Seam";
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import Layout from "@/components/Layout";
-import ArticleCard from "@/components/ArticleCard";
+import ArticleCard, { authorLine, fmtDate, TypePill } from "@/components/ArticleCard";
 import AlertsSignup from "@/components/AlertsSignup";
 import { Button } from "@/components/ui/button";
 import { ARTICLES, SPECIALTIES } from "@/lib/content";
 import { JOURNAL, ARTICLE_TYPES } from "@shared/journal";
-import CellField from "@/components/vfx/CellField";
-import ImagingViewport from "@/components/vfx/ImagingViewport";
-import Ecg from "@/components/vfx/Ecg";
-import MediGlyph, { SPECIALTY_HUES } from "@/components/MediGlyph";
 import GlobeScene from "@/components/vfx/GlobeScene";
 import ImagingLab from "@/components/ImagingLab";
-import SpecialtyRibbon from "@/components/art/SpecialtyRibbon";
 import VolumeCover from "@/components/art/VolumeCover";
-import Bojagi from "@/components/art/Bojagi";
 import Count from "@/components/motion/Count";
 import CopyEndpoint from "@/components/motion/CopyEndpoint";
-import {
-  Search, Send, ArrowRight, ScanSearch, Scale, BookOpenCheck, FileCode2, Fingerprint,
-  Network, FileText, Globe2, CircleDashed, CheckCircle2, Users, MapPin, BadgePercent,
-} from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
+
+/*
+ * Home, set like the opening pages of a bound journal: masthead and cover, the facts in a ruled table,
+ * a contents list, an index of specialties. Two moments carry colour: the Volume cover and the MRI
+ * instrument. Everything else is ink, paper and hairlines (DESIGN.md).
+ */
 
 const PIPELINE = [
-  { step: "01", label: "Submission", note: "Online form; a manuscript ID is issued at once", icon: Send, hue: 205 },
-  { step: "02", label: "Editorial screening", note: "Scope, ethics, similarity check", icon: ScanSearch, hue: 175 },
-  { step: "03", label: "Double-blind peer review", note: "Minimum two independent reviewers", icon: Users, hue: 265 },
-  { step: "04", label: "Decision", note: "Accept · revise · reject, with reports", icon: Scale, hue: 35 },
-  { step: "05", label: "Publication", note: "Full text and PDF, free to read from day one", icon: BookOpenCheck, hue: 150 },
+  { step: "01", label: "Submission", note: "Online form; a manuscript ID is issued at once" },
+  { step: "02", label: "Editorial screening", note: "Scope, ethics, similarity check" },
+  { step: "03", label: "Double-blind peer review", note: "Minimum two independent reviewers" },
+  { step: "04", label: "Decision", note: "Accept · revise · reject, with reports" },
+  { step: "05", label: "Publication", note: "Full text and PDF, free to read from day one" },
 ];
 
 const usd = (n: number) => `US$${n.toLocaleString("en-US")}`;
-const FACTS: Array<{ term: string; value: string; amount?: number; note?: string }> = [
+const FACTS: Array<{ term: string; value: string; amount?: number }> = [
   { term: "To submit", value: usd(JOURNAL.fees.submissionFee), amount: JOURNAL.fees.submissionFee },
-  { term: "Publication fee", value: usd(JOURNAL.fees.standard), amount: JOURNAL.fees.standard, note: "Charged only after acceptance. Waivers by World Bank income group." },
-  { term: "Partner institutions", value: usd(JOURNAL.fees.partnerInstitution), amount: JOURNAL.fees.partnerInstitution, note: "Flat fee for authors from partnered medical colleges." },
+  { term: "Publication fee", value: usd(JOURNAL.fees.standard), amount: JOURNAL.fees.standard },
+  { term: "Partner institutions", value: usd(JOURNAL.fees.partnerInstitution), amount: JOURNAL.fees.partnerInstitution },
   { term: "Peer review", value: "Double-blind" },
   { term: "Licence", value: JOURNAL.license.name },
 ];
 
+const REACH = [
+  { term: "Open to authors worldwide", body: "Submissions are accepted from every country and every specialty." },
+  { term: "Fair fees", body: "Waivers follow the World Bank income classification.", link: { href: "/fees", label: "See fees" } },
+  { term: "Publisher", body: `${JOURNAL.publisher}, ${JOURNAL.publisherLocation}, the one point marked in red on the globe.` },
+];
+
 const DISCOVERY = [
-  { icon: FileCode2, hue: 205, title: "Scholar-ready pages", body: "Every article has its own permanent URL, pre-rendered HTML and Highwire citation tags that Google Scholar reads directly." },
-  { icon: Fingerprint, hue: 265, title: "Persistent identifiers", body: "Crossref DOIs for every article once registration is live, and ORCID iDs linked for every author who has one." },
-  { icon: Network, hue: 160, title: "Open harvesting", body: "An OAI-PMH endpoint, sitemap, RSS feed and schema.org JSON-LD let BASE, OpenAlex and other aggregators pick up new work automatically." },
-  { icon: FileText, hue: 30, title: "Full text, two formats", body: "Readable HTML abstracts plus a typeset PDF for each article, freely downloadable with no login or paywall." },
+  { title: "Scholar-ready pages", body: "Every article has its own permanent URL, pre-rendered HTML and Highwire citation tags that Google Scholar reads directly." },
+  { title: "Persistent identifiers", body: "Crossref DOIs for every article once registration is live, and ORCID iDs linked for every author who has one." },
+  { title: "Open harvesting", body: "An OAI-PMH endpoint, sitemap, RSS feed and schema.org JSON-LD let BASE, OpenAlex and other aggregators pick up new work automatically." },
+  { title: "Full text, two formats", body: "Readable HTML abstracts plus a typeset PDF for each article, freely downloadable with no login or paywall." },
 ];
 
 const MACHINE = [
@@ -63,11 +65,22 @@ const ROADMAP: Array<{ name: string; status: "live" | "next" | "planned"; when: 
   { name: "Scopus · Embase", status: "planned", when: "After a sustained publishing record" },
 ];
 
-const STATUS_STYLE = {
-  live: { label: "Live", cls: "text-emerald-600 dark:text-emerald-400", Icon: CheckCircle2 },
-  next: { label: "Next", cls: "text-primary", Icon: CircleDashed },
-  planned: { label: "Planned", cls: "text-muted-foreground", Icon: CircleDashed },
+const STATUS = {
+  live: { label: "Live", dot: "bg-foreground", text: "text-foreground" },
+  next: { label: "Next", dot: "bg-foreground", text: "text-foreground" },
+  planned: { label: "Planned", dot: "border border-muted-foreground", text: "text-muted-foreground" },
 };
+
+/** Section opening: a muted label with a hairline to the margin, then the heading */
+function Opening({ label, title, id, children }: { label: string; title: string; id?: string; children?: React.ReactNode }) {
+  return (
+    <div className="mb-10">
+      <p className="pm-eyebrow pm-rule-label mb-5">{label}</p>
+      <h2 id={id} className="font-serif text-[2rem] sm:text-[2.5rem] leading-[1.1] tracking-[-0.018em] max-w-3xl">{title}</h2>
+      {children && <div className="mt-4 text-muted-foreground text-lg leading-relaxed max-w-2xl">{children}</div>}
+    </div>
+  );
+}
 
 export default function Home() {
   const [, navigate] = useLocation();
@@ -79,30 +92,27 @@ export default function Home() {
 
   return (
     <Layout>
-      {/* ── Hero: cinematic imaging scene ─────────────────── */}
-      <section className="relative overflow-hidden pm-ink pm-grain text-white isolate">
-        <CellField className="opacity-80 -z-10" />
-        <div className="absolute inset-0 -z-10 pm-hero-glow" aria-hidden="true" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-10 lg:pt-24 grid lg:grid-cols-12 gap-12 items-center">
+      {/* ── Masthead and cover ───────────────────────────────── */}
+      <section>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 lg:pt-24 pb-14 grid lg:grid-cols-12 gap-x-12 gap-y-14 items-center">
           <div className="lg:col-span-7">
-            <p className="pm-eyebrow text-sky-200 mb-5 inline-flex items-center gap-2 max-w-[18rem] sm:max-w-none [text-wrap:balance]">
-              <span className="h-1.5 w-1.5 rounded-full bg-sky-300 shadow-[0_0_10px_2px_hsl(195_90%_70%/.7)]" aria-hidden="true" />
-              Open access · Double-blind peer review · All specialties
+            <p className="pm-mono text-xs text-muted-foreground mb-8">
+              Volume {currentVolume} · {JOURNAL.firstYear + currentVolume - 1} · Open access · Double-blind peer review
             </p>
-            <h1 className="font-serif text-[2.6rem] sm:text-5xl lg:text-[3.9rem] font-semibold leading-[1.04] text-white" data-testid="text-hero-title">
-              Clinical evidence from every bedside, <em className="pm-hero-em not-italic">open to the world.</em>
+            <h1 className="pm-display text-[2.75rem] sm:text-6xl lg:text-[4.5rem]" data-testid="text-hero-title">
+              Clinical evidence from every bedside, open to the world
             </h1>
-            <p className="mt-6 text-lg text-white/75 max-w-2xl leading-relaxed">
+            <p className="mt-8 text-lg text-muted-foreground max-w-xl leading-relaxed">
               {JOURNAL.title} publishes peer-reviewed research, case reports and reviews across medicine and surgery,
               with a global health lens. Every article is free to read, cite and reuse.
             </p>
 
             <form
               role="search"
-              className="mt-8 flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] backdrop-blur-md p-1.5 max-w-xl shadow-[0_10px_40px_-20px_rgb(0_0_0/.6)] focus-within:ring-2 focus-within:ring-sky-300/60"
+              className="mt-10 flex items-center gap-2 rounded-[10px] border bg-card p-1.5 max-w-xl transition-colors duration-fast focus-within:border-foreground/40"
               onSubmit={(e) => { e.preventDefault(); navigate(`/articles${q ? `?q=${encodeURIComponent(q)}` : ""}`); }}
             >
-              <Search className="h-4 w-4 text-white/60 ml-3" aria-hidden="true" />
+              <Search className="h-4 w-4 text-muted-foreground ml-3" aria-hidden="true" />
               <label htmlFor="hero-search" className="sr-only">Search articles</label>
               <input
                 id="hero-search"
@@ -110,78 +120,69 @@ export default function Home() {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search articles, authors, keywords"
-                className="flex-1 bg-transparent text-[15px] text-white outline-none py-2 placeholder:text-white/60"
+                className="flex-1 min-w-0 bg-transparent text-[15px] outline-none py-2 placeholder:text-muted-foreground"
                 data-testid="input-hero-search"
               />
-              <Button type="submit" size="sm" className="bg-white text-[hsl(222_42%_12%)] hover:bg-white/90">Search</Button>
+              <Button type="submit" size="sm" variant="secondary">Search</Button>
             </form>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="gap-2 bg-white text-[hsl(222_42%_12%)] hover:bg-white/90 pm-shine focus-visible:ring-sky-300 focus-visible:ring-offset-[hsl(222_42%_11%)]" data-testid="button-submit-hero">
-                <Link href="/submit"><Send className="h-4 w-4" aria-hidden="true" /> Submit a manuscript</Link>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Button asChild size="lg" className="h-12 px-6 text-[15px]" data-testid="button-submit-hero">
+                <Link href="/submit">Submit a manuscript</Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="group gap-2 bg-transparent [border-color:hsl(0_0%_100%/.32)] text-white hover:bg-white/10 hover:text-white focus-visible:ring-sky-300 focus-visible:ring-offset-[hsl(222_42%_11%)]">
-                <Link href="/guidelines">Author guidelines <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" aria-hidden="true" /></Link>
-              </Button>
+              <Link href="/guidelines" className="group inline-flex items-center gap-2 py-2 text-[15px] text-foreground underline-offset-4 hover:underline">
+                Author guidelines <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5 hidden sm:block">
-            <ImagingViewport className="aspect-[5/4] w-full" />
+          <div className="lg:col-span-5 lg:justify-self-end w-full max-w-[400px] mx-auto lg:mx-0">
+            <Link href="/articles" className="block" aria-label={`Volume ${currentVolume}: browse its articles`}>
+              <VolumeCover volume={currentVolume} year={JOURNAL.firstYear + currentVolume - 1} />
+            </Link>
+            <p className="mt-5 text-sm text-muted-foreground">
+              Volume {currentVolume} is published continuously: each article goes online as soon as it is ready.
+              {ARTICLES.length > 0 && <> {volumeCount} {volumeCount === 1 ? "article" : "articles"} so far.</>}
+            </p>
           </div>
         </div>
 
-        {/* Journal at a glance */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+        {/* The journal at a glance, set as a ruled table */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
           <h2 className="sr-only">The journal at a glance</h2>
-          <dl data-stats className="grid grid-cols-2 md:grid-cols-5 rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-md md:divide-x divide-white/10 overflow-hidden">
+          <dl data-stats className="grid grid-cols-2 md:grid-cols-5 border-y md:divide-x">
             {FACTS.map((f, i) => (
-              <div key={f.term} className={`p-4 sm:p-5 border-white/10 max-md:[&:nth-child(even)]:border-l ${i < FACTS.length - 1 ? "max-md:border-b" : ""} ${i === FACTS.length - 1 && FACTS.length % 2 === 1 ? "max-md:col-span-2" : ""}`}>
-                <dt className="text-xs text-white/60">{f.term}</dt>
-                <dd className="font-serif text-xl sm:text-2xl font-semibold mt-1 text-white">
+              <div key={f.term} className={`py-5 md:px-6 md:first:pl-0 ${i % 2 === 1 ? "max-md:pl-5 max-md:border-l" : ""} ${i < FACTS.length - 1 ? "max-md:border-b" : ""} ${i === FACTS.length - 1 && FACTS.length % 2 === 1 ? "max-md:col-span-2" : ""}`}>
+                <dt className="text-[13px] text-muted-foreground">{f.term}</dt>
+                <dd className="font-serif text-[1.75rem] leading-tight mt-1.5 tabular-nums">
                   {f.amount !== undefined ? <Count value={f.amount} prefix="US$" /> : f.value}
                 </dd>
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-xs text-white/60">
+          <p className="mt-4 text-sm text-muted-foreground">
             The publication fee is charged only after acceptance; waivers follow the World Bank income classification.{" "}
-            <Link href="/fees" className="text-sky-200 underline underline-offset-4">Fees and waivers</Link>
+            <Link href="/fees" className="text-foreground underline underline-offset-4 hover:text-primary">Fees and waivers</Link>
           </p>
         </div>
-        <Ecg className="absolute bottom-0 left-0 w-full h-10 opacity-70 pointer-events-none" beats={14} />
       </section>
 
-      <Seam from="inkBottom" to="page" />
-
-      {/* ── Specialty ribbon (kinetic type) ─────────────────── */}
-      <SpecialtyRibbon className="py-5" />
-
       {/* ── How publication works ───────────────────────────── */}
-      <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-12 pm-indexed" data-index="01">
-          <h2 className="pm-eyebrow text-muted-foreground mb-6 pm-rule-label">From submission to publication</h2>
+      <section className="pb-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <h2 className="pm-eyebrow pm-rule-label mb-10">From submission to publication</h2>
           <div data-draw className="relative">
-            {/* The connector: one SVG line drawn left to right (transform: scaleX), nodes settle onto it in order */}
-            <svg className="pm-connector hidden lg:block absolute left-0 right-0 top-[15px] h-[2px] w-full" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="pm-pipe" gradientUnits="userSpaceOnUse" x1="0" x2="100" y1="0" y2="0">
-                  <stop offset="0" style={{ stopColor: "hsl(205 80% 55%)" }} /><stop offset="0.5" style={{ stopColor: "hsl(var(--primary))" }} /><stop offset="1" style={{ stopColor: "hsl(150 55% 45%)" }} />
-                </linearGradient>
-              </defs>
-              <line x1="0" y1="1" x2="100" y2="1" stroke="url(#pm-pipe)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-            </svg>
-            <span aria-hidden="true" className="pm-connector-v sm:hidden absolute left-[15px] top-4 bottom-8 w-[2px] rounded-full bg-gradient-to-b from-[hsl(205_80%_55%)] via-primary to-[hsl(150_55%_45%)]" />
-            <ol className="relative grid sm:grid-cols-2 lg:grid-cols-5 gap-7 sm:gap-6 lg:gap-0">
+            {/* The connector: one ink line drawn left to right (transform: scaleX); steps settle onto it in order */}
+            <span aria-hidden="true" className="pm-connector hidden lg:block absolute left-0 right-0 top-[5px] h-px bg-foreground/35" />
+            <span aria-hidden="true" className="pm-connector-v sm:hidden absolute left-[5px] top-2 bottom-10 w-px bg-foreground/35" />
+            <ol className="relative grid sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-0">
               {PIPELINE.map((p, i) => (
-                <li key={p.step} className={`flex gap-4 sm:block lg:px-6 ${i === 0 ? "lg:pl-0" : ""}`}>
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="pm-node relative z-10 rounded-[10px] ring-4 ring-background"><MediGlyph icon={p.icon} hue={p.hue} size="sm" /></span>
-                    <span className="hidden sm:inline pm-mono text-xs text-primary bg-background pr-2">{p.step}</span>
-                  </div>
-                  <div className="pm-step min-w-0">
-                    <div className="font-serif text-lg font-semibold leading-snug sm:mt-3"><span className="sm:hidden pm-mono text-xs font-normal text-primary mr-2 align-[2px]">{p.step}</span>{p.label}</div>
-                    <p className="text-sm text-muted-foreground mt-1">{p.note}</p>
+                <li key={p.step} className={`flex gap-5 sm:block lg:pr-8 ${i === 0 ? "" : ""}`}>
+                  <span className="pm-node relative z-10 mt-0.5 sm:mt-0 block h-[11px] w-[11px] shrink-0 rounded-full bg-foreground ring-4 ring-background" aria-hidden="true" />
+                  <div className="pm-step min-w-0 sm:mt-6">
+                    <div className="pm-mono text-xs text-muted-foreground">{p.step}</div>
+                    <div className="font-serif text-xl leading-snug mt-1.5">{p.label}</div>
+                    <p className="text-sm text-muted-foreground mt-1.5 max-w-[16rem]">{p.note}</p>
                   </div>
                 </li>
               ))}
@@ -192,133 +193,122 @@ export default function Home() {
 
       {/* ── Editor's picks ──────────────────────────────────── */}
       {featured.length > 0 && (
-        <section className="pt-20">
+        <section className="pb-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="pm-eyebrow text-primary mb-2">Editor's picks</div>
-            <h2 className="font-serif text-3xl font-semibold mb-8">Highlighted research</h2>
-            <div className="grid md:grid-cols-3 gap-5">{featured.map((a) => <ArticleCard key={a.slug} article={a} />)}</div>
+            <Opening label="Editor's picks" title="Highlighted research" />
+            <div className="grid md:grid-cols-3 gap-6">{featured.map((a) => <ArticleCard key={a.slug} article={a} />)}</div>
           </div>
         </section>
       )}
 
-      {/* ── Latest articles ─────────────────────────────────── */}
-      <section className="py-20">
+      {/* ── Contents: latest articles ───────────────────────── */}
+      <section className="pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-end justify-between mb-8 gap-4">
-            <div>
-              <div className="pm-eyebrow text-primary mb-2">Latest</div>
-              <h2 className="font-serif text-3xl font-semibold">New articles</h2>
-            </div>
+          <div className="flex items-end justify-between gap-6 [&>div:first-child]:flex-1">
+            <Opening label="Latest" title={ARTICLES.length > 0 ? "New articles" : "The first articles are in peer review now"} />
             {ARTICLES.length > 0 && (
-              <Link href="/articles" className="group text-sm text-primary flex items-center gap-1 py-1.5">
-                See all <span className="sr-only">articles</span><ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" aria-hidden="true" />
+              <Link href="/articles" className="group mb-10 shrink-0 text-sm flex items-center gap-1.5 py-1.5 hover:underline underline-offset-4">
+                All articles <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
             )}
           </div>
 
           {ARTICLES.length > 0 ? (
-            <div className="grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 items-start">
-              <div className="lg:sticky lg:top-24">
-                <VolumeCover volume={currentVolume} year={JOURNAL.firstYear + currentVolume - 1} className="max-w-[340px] w-full" />
-                <p className="mt-4 text-sm text-muted-foreground max-w-[340px]">
-                  Volume {currentVolume} is published continuously: each article goes online as soon as it is ready.{" "}
-                  {volumeCount} {volumeCount === 1 ? "article" : "articles"} so far.
-                </p>
-              </div>
-              <div className="grid md:grid-cols-2 gap-5">
-                {latest.map((a) => <ArticleCard key={a.slug} article={a} />)}
-              </div>
-            </div>
+            <ol className="border-y pm-ruled">
+              {latest.map((a) => (
+                <li key={a.slug} data-reveal>
+                  <Link href={`/articles/${a.slug}`} className="group grid grid-cols-[minmax(0,1fr)_auto] gap-x-8 gap-y-2 py-7 sm:grid-cols-[minmax(0,1fr)_200px]" data-testid={`card-article-${a.slug}`}>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-x-2 text-[13px] text-muted-foreground">
+                        <TypePill type={a.articleType} /><span aria-hidden="true">·</span><span>{a.specialty}</span><span aria-hidden="true">·</span><span>{fmtDate(a.published)}</span>
+                      </div>
+                      <h3 className="font-serif text-[1.5rem] leading-snug mt-2 max-w-3xl decoration-1 underline-offset-[5px] group-hover:underline">{a.title}</h3>
+                      <p className="text-sm text-muted-foreground mt-2">{authorLine(a)}</p>
+                      <p className="pm-mono text-xs text-muted-foreground mt-3">{JOURNAL.abbreviation}. {a.volume}:{a.elocator}</p>
+                    </div>
+                    {a.thumb && (
+                      <img src={import.meta.env.VITE_PREVIEW === "1" ? a.thumb.replace(/^\//, "") : a.thumb} alt="" width={1200} height={630} loading="lazy" decoding="async"
+                        className="hidden sm:block w-[200px] aspect-[1200/630] object-cover border bg-muted self-start" />
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ol>
           ) : (
-            <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-center">
-              <VolumeCover className="max-w-[420px] w-full mx-auto md:mx-0" />
-              <div>
-                <div className="pm-eyebrow text-primary mb-3">Volume 1 · {JOURNAL.firstYear}</div>
-                <h3 className="font-serif text-3xl sm:text-4xl font-semibold leading-tight mb-4">The first articles are in peer review now</h3>
-                <p className="text-muted-foreground text-lg leading-relaxed max-w-xl mb-6">
-                  Submissions are open across all medical and surgical specialties. Authors of the inaugural articles
-                  become the founding contributors of the journal's permanent record.
-                </p>
-                <Button asChild className="gap-2"><Link href="/submit"><Send className="h-4 w-4" aria-hidden="true" /> Submit to Volume 1</Link></Button>
+            <div className="border-t pt-8 grid md:grid-cols-12 gap-8">
+              <p className="md:col-span-7 text-muted-foreground text-lg leading-relaxed">
+                Submissions are open across all medical and surgical specialties. Authors of the inaugural articles
+                become the founding contributors of the journal's permanent record.
+              </p>
+              <div className="md:col-span-5 md:justify-self-end">
+                <Button asChild><Link href="/submit">Submit to Volume 1</Link></Button>
               </div>
             </div>
           )}
         </div>
       </section>
 
-      {/* ── Specialties ─────────────────────────────────────── */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pm-indexed" data-index="02">
-          <div className="pm-eyebrow text-primary mb-2">Scope</div>
-          <h2 className="font-serif text-3xl font-semibold mb-2">Every specialty, one journal</h2>
-          <p className="text-muted-foreground mb-10 max-w-2xl">From primary care to super-specialty surgery. Browse by field or submit work from any discipline not listed here.</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+      {/* ── Index of specialties ────────────────────────────── */}
+      <section className="pb-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <Opening label="Scope" title="Every specialty, one journal">
+            From primary care to super-specialty surgery. Browse by field or submit work from any discipline not listed here.
+          </Opening>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 border-t">
             {SPECIALTIES.map((s) => {
               const n = ARTICLES.filter((a) => a.specialty === s.name).length;
               return (
-                <Link key={s.name} href={`/articles?specialty=${encodeURIComponent(s.name)}`} data-reveal
-                  className="group pm-lift flex items-center gap-3 rounded-xl border bg-background px-4 py-3.5">
-                  <MediGlyph icon={s.icon} hue={SPECIALTY_HUES[s.name] ?? 205} />
-                  <span className="text-sm font-medium leading-tight flex-1">{s.name}</span>
-                  {n > 0 && <span className="pm-mono text-[11px] leading-none rounded-full bg-muted px-1.5 py-1 text-muted-foreground">{n}<span className="sr-only"> {n === 1 ? "article" : "articles"}</span></span>}
-                </Link>
+                <li key={s.name} className="border-b">
+                  <Link href={`/articles?specialty=${encodeURIComponent(s.name)}`}
+                    className="group flex items-baseline gap-3 py-3.5 text-[15px] !no-underline">
+                    <span className="underline-offset-4 decoration-1 group-hover:underline">{s.name}</span>
+                    {n > 0 && <>
+                      <span className="pm-leader" aria-hidden="true" />
+                      <span className="pm-mono text-xs text-muted-foreground tabular-nums">{n}<span className="sr-only"> {n === 1 ? "article" : "articles"}</span></span>
+                    </>}
+                  </Link>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </section>
 
-
-      {/* ── Global reach: dotted WebGL globe that unrolls into a map ── */}
-      <Seam from="page" to="inkTop" />
-      <section className="relative pm-ink pm-grain text-white overflow-hidden isolate" aria-labelledby="global-title">
-        <div className="pm-mesh" aria-hidden="true" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
+      {/* ── Global reach: the globe drawn in ink ────────────── */}
+      <section className="pb-24" aria-labelledby="global-title">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <div className="pm-eyebrow text-sky-200 mb-3">Global health</div>
-            <h2 id="global-title" className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-5 leading-tight">
-              Written anywhere. Read everywhere.
-            </h2>
-            <p className="text-white/70 max-w-xl mb-8 leading-relaxed">
+            <Opening label="Global health" title="Written anywhere, read everywhere" id="global-title">
               Clinicians in any country can submit, and every published article is free to read, download and reuse
               under {JOURNAL.license.name}, with no login and no paywall.
-            </p>
-            <ul className="space-y-4 text-sm">
-              <li className="flex gap-3" data-reveal>
-                <MediGlyph icon={Globe2} hue={200} size="sm" />
-                <span className="text-white/80"><strong className="text-white font-semibold">Open to authors worldwide.</strong> Submissions are accepted from every country and every specialty.</span>
-              </li>
-              <li className="flex gap-3" data-reveal>
-                <MediGlyph icon={BadgePercent} hue={150} size="sm" />
-                <span className="text-white/80"><strong className="text-white font-semibold">Fair fees.</strong> Waivers follow the World Bank income classification. <Link href="/fees" className="text-sky-200 underline underline-offset-4">See fees</Link></span>
-              </li>
-              <li className="flex gap-3" data-reveal>
-                <MediGlyph icon={MapPin} hue={265} size="sm" />
-                <span className="text-white/80"><strong className="text-white font-semibold">Publisher.</strong> {JOURNAL.publisher}, {JOURNAL.publisherLocation}, the one point marked on the globe.</span>
-              </li>
-            </ul>
+            </Opening>
+            <dl className="border-t pm-ruled max-w-xl">
+              {REACH.map((r) => (
+                <div key={r.term} className="py-4 grid sm:grid-cols-[12rem_minmax(0,1fr)] gap-x-6 gap-y-1" data-reveal>
+                  <dt className="text-sm font-medium">{r.term}</dt>
+                  <dd className="text-sm text-muted-foreground">
+                    {r.body}{r.link && <> <Link href={r.link.href} className="text-foreground underline underline-offset-4 hover:text-primary">{r.link.label}</Link></>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="relative mx-auto w-full max-w-[560px]">
-            <div className="pm-orbit" aria-hidden="true" />
+          <figure className="mx-auto w-full max-w-[520px]">
             <GlobeScene className="w-full" />
-            <p className="mt-2 text-center text-xs text-white/55">Drag to turn the globe.</p>
-          </div>
+            <figcaption className="mt-3 text-center text-xs text-muted-foreground">Drag to turn the globe</figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* ── Imaging lab: a real MRI volume, loaded on request ───── */}
-      <section className="relative pm-ink pm-grain text-white overflow-hidden isolate" aria-labelledby="imaging-title">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
+      {/* ── Imaging: the one dark instrument ────────────────── */}
+      <section className="pb-24" aria-labelledby="imaging-title">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4">
-            <div className="pm-eyebrow text-sky-200 mb-3">Imaging, in the browser</div>
-            <h2 id="imaging-title" className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-5 leading-tight">
-              Figures you can turn over in your hands.
-            </h2>
-            <p className="text-white/70 leading-relaxed mb-4">
+            <Opening label="Imaging, in the browser" title="Figures you can turn over in your hands" id="imaging-title">
               Imaging deserves more than a flat thumbnail. This viewer renders a real MRI volume on your graphics card:
               spin it, slice through it and change the colour map.
-            </p>
-            <p className="text-xs text-white/55 leading-relaxed">
+            </Opening>
+            <p className="text-xs text-muted-foreground leading-relaxed -mt-4">
               Volume: MNI ICBM152 2009 template, an average of 152 healthy adult brains (© 1993–2009 Louis Collins,
               McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University). Viewer: NiiVue, BSD-2-Clause.
             </p>
@@ -328,60 +318,56 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <Seam from="inkBottom" to="page" />
 
-      {/* ── Discoverability stack ───────────────────────────── */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center pm-indexed" data-index="03">
-          <div>
-            <div className="pm-eyebrow text-primary mb-2">Infrastructure</div>
-            <h2 className="font-serif text-3xl font-semibold mb-4">Built so your work gets found</h2>
-            <p className="text-muted-foreground mb-8">
+      {/* ── Infrastructure ──────────────────────────────────── */}
+      <section className="pb-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-7">
+            <Opening label="Infrastructure" title="Built so your work gets found">
               Publishing is only half the job. Each article ships with the machine-readable metadata that search engines,
               citation databases and indexers rely on.
-            </p>
-            <div className="grid sm:grid-cols-2 gap-5">
+            </Opening>
+            <div className="grid sm:grid-cols-2 gap-x-10">
               {DISCOVERY.map((d) => (
-                <div key={d.title} data-reveal>
-                  <MediGlyph icon={d.icon} hue={d.hue} size="sm" className="mb-3" />
-                  <div className="font-semibold text-sm mb-1">{d.title}</div>
-                  <p className="text-sm text-muted-foreground">{d.body}</p>
+                <div key={d.title} className="border-t py-5" data-reveal>
+                  <h3 className="text-[15px] font-medium mb-1.5">{d.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{d.body}</p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="rounded-lg border bg-card p-6" data-reveal>
-            <h3 className="font-serif text-xl font-semibold mb-1">Machine access</h3>
-            <p className="text-sm text-muted-foreground mb-5">Open endpoints that indexers and reference managers can read directly.</p>
-            <ul className="divide-y text-sm">
-              {MACHINE.map((m) => <CopyEndpoint key={m.href} {...m} />)}
-            </ul>
+          <div className="lg:col-span-5 lg:pt-[6.5rem]" data-reveal>
+            <div className="rounded-xl border bg-card p-6">
+              <h3 className="font-serif text-xl mb-1">Machine access</h3>
+              <p className="text-sm text-muted-foreground mb-4">Open endpoints that indexers and reference managers can read directly.</p>
+              <ul className="divide-y text-sm">
+                {MACHINE.map((m) => <CopyEndpoint key={m.href} {...m} />)}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ── Indexing roadmap ────────────────────────────────── */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-3 gap-10">
-          <div className="pm-indexed" data-index="04" data-index-pos="foot">
-            <div className="pm-eyebrow text-primary mb-2">Transparency</div>
-            <h2 className="font-serif text-3xl font-semibold mb-4">Indexing roadmap</h2>
-            <p className="text-muted-foreground">
+      <section className="pb-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-5">
+            <Opening label="Transparency" title="Indexing roadmap">
               We list exactly where the journal stands with each database. Statuses change here only when an index
               has actually accepted the journal.
-            </p>
+            </Opening>
           </div>
-          <div data-wipe className="lg:col-span-2 rounded-lg border bg-background divide-y">
+          <div data-wipe className="lg:col-span-7 lg:pt-[6.5rem] border-y pm-ruled">
             {ROADMAP.map((r) => {
-              const s = STATUS_STYLE[r.status];
+              const s = STATUS[r.status];
               return (
-                <div key={r.name} data-wipe-item className="flex items-center gap-4 px-5 py-4">
+                <div key={r.name} data-wipe-item className="flex items-baseline gap-4 py-4">
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm font-medium">{r.name}</div>
-                    <div className="text-xs text-muted-foreground">{r.when}</div>
+                    <div className="text-[15px]">{r.name}</div>
+                    <div className="text-sm text-muted-foreground mt-0.5">{r.when}</div>
                   </div>
-                  <span className={`pm-wipe items-center gap-1.5 text-xs font-semibold ${s.cls}`}>
-                    <s.Icon className="h-4 w-4 shrink-0" aria-hidden="true" /> {s.label}
+                  <span className={`pm-wipe items-center gap-2 text-sm ${s.text}`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} aria-hidden="true" /> {s.label}
                   </span>
                 </div>
               );
@@ -391,14 +377,14 @@ export default function Home() {
       </section>
 
       {/* ── Article types ───────────────────────────────────── */}
-      <section className="py-16">
+      <section className="pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="pm-eyebrow text-primary mb-4 text-center">We publish</h2>
-          <ul className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
-            {Object.entries(ARTICLE_TYPES).map(([key, t]) => (
-              <li key={key}>
-                <Link href={`/articles?type=${key}`}
-                  className="inline-block rounded-full border px-4 py-1.5 text-sm bg-card !no-underline transition-colors duration-fast hover:border-primary/50 hover:text-primary">{t}</Link>
+          <h2 className="pm-eyebrow pm-rule-label mb-6">We publish</h2>
+          <ul className="flex flex-wrap gap-x-2 gap-y-2 font-serif text-xl sm:text-2xl leading-relaxed max-w-5xl">
+            {Object.entries(ARTICLE_TYPES).map(([key, t], i, all) => (
+              <li key={key} className="inline-flex items-baseline gap-2">
+                <Link href={`/articles?type=${key}`} className="underline-offset-[5px] decoration-1 no-underline hover:underline">{t}</Link>
+                {i < all.length - 1 && <span className="text-muted-foreground/60" aria-hidden="true">·</span>}
               </li>
             ))}
           </ul>
@@ -411,26 +397,19 @@ export default function Home() {
       </section>
 
       {/* ── Join ────────────────────────────────────────────── */}
-      <section className="pb-20">
+      <section className="pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="pm-ink pm-grain relative rounded-2xl text-white p-8 sm:p-12 pt-12 sm:pt-16 grid lg:grid-cols-3 gap-8 items-center overflow-hidden isolate">
-            <div className="pm-mesh" aria-hidden="true" />
-            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 12 }} aria-hidden="true">
-              <Bojagi className="block w-full h-full" width={1200} height={12} seed={21} minSize={14} stitches={false} />
-            </div>
-            <div className="lg:col-span-2">
-              <Globe2 className="h-6 w-6 text-sky-200 mb-4" aria-hidden="true" />
-              <h2 className="font-serif text-3xl font-semibold text-white mb-3">Help build a journal the world can rely on</h2>
-              <p className="text-white/65 max-w-2xl">
+          <div className="rounded-2xl border bg-card p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8">
+              <h2 className="font-serif text-[2rem] sm:text-[2.5rem] leading-[1.1] tracking-[-0.018em] mb-4">Help build a journal the world can rely on</h2>
+              <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl">
                 We are recruiting section editors and peer reviewers in every specialty and region. Experienced
                 clinicians and researchers with an indexed publication record are invited to apply.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
-              <Button asChild size="lg" className="gap-2 bg-white text-[hsl(222_42%_12%)] hover:bg-white/90 border-white focus-visible:ring-sky-300 focus-visible:ring-offset-[hsl(222_42%_11%)]"><Link href="/submit"><Send className="h-4 w-4" aria-hidden="true" /> Submit a manuscript</Link></Button>
-              <Button asChild size="lg" variant="ghost" className="gap-2 text-white ring-1 ring-white/20 hover:bg-white/10 hover:text-white focus-visible:ring-sky-300 focus-visible:ring-offset-[hsl(222_42%_11%)]">
-                <Link href="/editorial-board"><Users className="h-4 w-4" aria-hidden="true" /> Join as editor or reviewer</Link>
-              </Button>
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-stretch">
+              <Button asChild size="lg" className="h-12 bg-foreground text-background border-foreground hover:bg-foreground/90"><Link href="/editorial-board">Join as editor or reviewer</Link></Button>
+              <Button asChild size="lg" variant="outline" className="h-12"><Link href="/submit">Submit a manuscript</Link></Button>
             </div>
           </div>
         </div>

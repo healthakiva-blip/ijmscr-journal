@@ -1,56 +1,46 @@
 /*
- * A volume "cover" in the Milanese poster tradition (Olivetti, Vignelli, Pirelli):
- * a strict grid, one giant numeral, a few primary forms, and type set like a masthead.
- * The forms take their colours from Korean obangsaek and sit on hanji-toned paper,
- * with a bojagi seam along the foot. Every word on it is true: the volume number,
- * the year, the licence and that submissions are open.
+ * The volume cover: the one printed object on the site, in the Italian paperback tradition
+ * (Einaudi, Olivetti, Vignelli). A strict six-column grid, one giant numeral, two forms in ink and
+ * red, the masthead set like a book jacket. Every word on it is true: the volume number, the year,
+ * the licence and that submissions are open.
  */
-import Bojagi, { OBANGSAEK } from "./Bojagi";
 import { JOURNAL } from "@shared/journal";
 
+const INK = "#1f1b16";
+const RED = "#b3261e";
+const PAPER = "#fbf8f2";
+const OCHRE = "#c9962e";
+
 export default function VolumeCover({ volume = 1, year = JOURNAL.firstYear, className = "" }: { volume?: number; year?: number; className?: string }) {
-  const W = 480, H = 600;
-  const cols = Array.from({ length: 7 }, (_, i) => 32 + i * ((W - 64) / 6));
+  const W = 480, H = 600, M = 32;
+  const cols = Array.from({ length: 7 }, (_, i) => M + i * ((W - 2 * M) / 6));
   return (
     <figure className={`pm-cover group relative ${className}`}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full h-auto rounded-[6px] shadow-[0_30px_60px_-25px_rgb(20_25_40/.45),0_2px_0_rgb(0_0_0/.04)]"
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full h-auto shadow-[0_28px_48px_-28px_rgb(31_27_22/.45),0_1px_0_rgb(31_27_22/.06)]"
         role="img" aria-label={`Cover of ${JOURNAL.shortName}, Volume ${volume}, ${year}`}>
-        <defs>
-          <filter id="pm-hanji" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9 0.06" numOctaves="2" seed="4" result="f" />
-            <feColorMatrix in="f" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.40  0 0 0 0 0.32  0 0 0 0.09 0" />
-            <feComposite in2="SourceGraphic" operator="in" />
-          </filter>
-          <clipPath id="pm-cover-clip"><rect width={W} height={H} rx="6" /></clipPath>
-        </defs>
-        <g clipPath="url(#pm-cover-clip)">
-          <rect width={W} height={H} fill="#f4efe4" />
-          <rect width={W} height={H} filter="url(#pm-hanji)" />
-          {/* Vignelli grid */}
-          {cols.map((x) => <line key={x} x1={x} x2={x} y1="0" y2={H} stroke={OBANGSAEK.black} strokeOpacity="0.07" />)}
-          <line x1="32" x2={W - 32} y1="66" y2="66" stroke={OBANGSAEK.black} strokeWidth="1.2" />
-          {/* Primary forms */}
-          <g className="pm-cover-forms">
-            <circle cx={W - 118} cy="190" r="92" fill={OBANGSAEK.red} />
-            <path d={`M ${W - 32} 300 A 150 150 0 0 0 ${W - 182} 450 L ${W - 32} 450 Z`} fill={OBANGSAEK.blue} />
-            <rect x={W - 210} y="118" width="42" height="42" fill={OBANGSAEK.yellow} />
-            <rect x="32" y="452" width={W - 64} height="3" fill={OBANGSAEK.black} />
-          </g>
-          {/* Giant numeral */}
-          <text x="22" y="452" fontWeight="600" fontSize="400" letterSpacing="-20" fill={OBANGSAEK.black}
-            style={{ fontFamily: "var(--font-serif)", fontVariationSettings: "'opsz' 60" }}>{volume}</text>
-          {/* Masthead */}
-          <text x="32" y="50" style={{ fontFamily: "var(--font-sans)" }} fontSize="13" fontWeight="700" letterSpacing="3.2" fill={OBANGSAEK.black}>PROJECT MEDICINE</text>
-          <text x={W - 32} y="50" textAnchor="end" style={{ fontFamily: "var(--font-sans)" }} fontSize="11" fontWeight="500" letterSpacing="2" fill={OBANGSAEK.black} fillOpacity="0.7">GLOBAL HEALTH &amp; SURGERY</text>
-          {/* Colophon */}
-          <text x="32" y="492" style={{ fontFamily: "var(--font-serif)" }} fontSize="26" fontWeight="600" fill={OBANGSAEK.black}>Volume {volume} · {year}</text>
-          <text x="32" y="520" style={{ fontFamily: "var(--font-sans)" }} fontSize="13" fill={OBANGSAEK.black} fillOpacity="0.75">Open for submissions · all specialties</text>
-          <text x={W - 32} y="520" textAnchor="end" style={{ fontFamily: "var(--font-mono)" }} fontSize="11" fill={OBANGSAEK.black} fillOpacity="0.6">{JOURNAL.license.name}</text>
+        <rect width={W} height={H} fill={PAPER} />
+        {/* The grid the cover is built on, left faintly visible as on a proof */}
+        {cols.map((x) => <line key={x} x1={x} x2={x} y1="0" y2={H} stroke={INK} strokeOpacity="0.05" />)}
+        {/* Masthead */}
+        <text x={M} y="58" style={{ fontFamily: "var(--font-serif)" }} fontSize="30" fontWeight="500" letterSpacing="-0.4" fill={INK}>Project Medicine</text>
+        <text x={M} y="82" style={{ fontFamily: "var(--font-sans)" }} fontSize="13" fill={INK} fillOpacity="0.72">Global Health &amp; Surgery</text>
+        <line x1={M} x2={W - M} y1="102" y2="102" stroke={INK} strokeWidth="1" />
+        {/* Forms */}
+        <g className="pm-cover-forms">
+          <circle cx={W - M - 96} cy="214" r="96" fill={RED} />
+          <path d={`M ${W - M} 318 A 152 152 0 0 0 ${W - M - 152} 470 L ${W - M} 470 Z`} fill={INK} />
+          <rect x={cols[3] - 22} y="148" width="22" height="22" fill={OCHRE} />
         </g>
+        {/* The volume numeral */}
+        <text x={M - 10} y="470" fontWeight="400" fontSize="380" letterSpacing="-18" fill={INK}
+          style={{ fontFamily: "var(--font-serif)", fontVariationSettings: "'opsz' 60" }}>{volume}</text>
+        <line x1={M} x2={W - M} y1="486" y2="486" stroke={INK} strokeWidth="1" />
+        {/* Colophon */}
+        <text x={M} y="522" style={{ fontFamily: "var(--font-serif)" }} fontSize="24" fill={INK}>Volume {volume}, {year}</text>
+        <text x={M} y="548" style={{ fontFamily: "var(--font-sans)" }} fontSize="13" fill={INK} fillOpacity="0.72">Open for submissions in every specialty</text>
+        <text x={W - M} y="548" textAnchor="end" style={{ fontFamily: "var(--font-mono)" }} fontSize="11" fill={INK} fillOpacity="0.6">{JOURNAL.license.name}</text>
+        <rect x={M} y={H - 26} width="18" height="6" fill={RED} />
       </svg>
-      <div className="absolute left-0 right-0 bottom-0 h-[34px] overflow-hidden rounded-b-[6px]" aria-hidden="true">
-        <Bojagi width={480} height={34} seed={volume * 31 + 3} minSize={22} className="w-full h-full" />
-      </div>
     </figure>
   );
 }

@@ -11,6 +11,13 @@ import { afterPaint, prefersReducedMotion } from "@/lib/motion";
  * - One marker: the publisher in Hyderabad. No invented reach data.
  */
 
+/* Ink on paper: dark dots on the page colour, no glow; the publisher is the one red point (the site's signature).
+   In dark mode the same drawing is inverted: light ink on the dark page. */
+const isDark = () => document.documentElement.classList.contains("dark");
+const inkFor = (dark: boolean) => dark
+  ? { dark: 1, diffuse: 1.1, baseColor: [0.16, 0.15, 0.14] as [number, number, number], glowColor: [0.086, 0.082, 0.075] as [number, number, number], markerColor: [0.91, 0.44, 0.37] as [number, number, number], mapBrightness: 3.2, opacity: 0.9 }
+  : { dark: 0, baseColor: [0.92, 0.9, 0.86] as [number, number, number], glowColor: [0.969, 0.957, 0.933] as [number, number, number], markerColor: [0.70, 0.15, 0.12] as [number, number, number], mapBrightness: 10, opacity: 0.95, diffuse: 0.3 };
+
 const HYDERABAD: [number, number] = [17.385, 78.4867];
 const facing = (lon: number) => Math.PI - ((lon * Math.PI) / 180 - Math.PI / 2);
 
@@ -51,9 +58,8 @@ function mount(canvas: HTMLCanvasElement, createGlobe: typeof createGlobeFn): ((
   try {
     globe = createGlobe(canvas, {
       devicePixelRatio: dpr, width: size * dpr, height: size * dpr, phi: state.phi, theta: state.theta,
-      dark: 1, diffuse: 1.25, mapSamples: 16000, mapBrightness: 5.2, mapBaseBrightness: 0.02,
-      baseColor: [0.16, 0.22, 0.34], markerColor: [0.45, 0.88, 1], glowColor: [0.2, 0.42, 0.7],
-      markers: [{ location: HYDERABAD, size: 0.07, id: "hyd" }], markerElevation: 0.02, opacity: 0.92,
+      mapSamples: 14000, mapBaseBrightness: 0, markers: [{ location: HYDERABAD, size: 0.06, id: "hyd" }],
+      markerElevation: 0.01, ...inkFor(isDark()),
     });
   } catch {
     return; // no WebGL: the caption carries the same information
@@ -101,10 +107,12 @@ function mount(canvas: HTMLCanvasElement, createGlobe: typeof createGlobeFn): ((
   io.observe(canvas);
   const onVis = () => play();
   document.addEventListener("visibilitychange", onVis);
+  const themeWatch = new MutationObserver(() => { globe.update(inkFor(isDark())); if (!raf) draw(); });
+  themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   draw();
   play();
   return () => {
-    cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
+    cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); themeWatch.disconnect();
     document.removeEventListener("visibilitychange", onVis);
     canvas.removeEventListener("pointerdown", onDown); canvas.removeEventListener("pointermove", onMove);
     canvas.removeEventListener("pointerup", onUp); canvas.removeEventListener("pointercancel", onUp);

@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import { PageHero } from "@/components/PageShell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -8,20 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
-  Eye,
-  Send,
-  ClipboardCheck,
-  UserPlus,
-  MessageSquare,
-  CheckCircle2,
-  RefreshCcw,
-  Award,
-  ShieldCheck,
-  Clock,
-  Users,
-  ArrowRight,
-  Scale,
-  AlertCircle,
+  Eye, Send, ClipboardCheck, UserPlus, MessageSquare, CheckCircle2, RefreshCcw, Award, ArrowRight, Scale, AlertCircle,
 } from "lucide-react";
 
 const timelineSteps = [
@@ -29,56 +17,56 @@ const timelineSteps = [
     icon: Send,
     label: "Submission",
     duration: "Day 0",
-    color: "bg-blue-500",
-    lightColor: "bg-blue-50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-800",
+    color: "bg-foreground",
+    lightColor: "bg-card border-border",
     description: "Manuscript submitted via online submission system. Authors receive automated acknowledgement with a unique manuscript ID.",
   },
   {
     icon: ClipboardCheck,
     label: "Initial screening",
     duration: "1–3 days",
-    color: "bg-indigo-500",
-    lightColor: "bg-indigo-50 dark:bg-indigo-950/20 border-indigo-200 dark:border-indigo-800",
+    color: "bg-foreground",
+    lightColor: "bg-card border-border",
     description: "Editorial office checks for completeness, scope fit, formatting compliance, and plagiarism (iThenticate/Turnitin). Manuscripts failing screening are returned without review.",
   },
   {
     icon: UserPlus,
     label: "Reviewer assignment",
     duration: "~1 week",
-    color: "bg-violet-500",
-    lightColor: "bg-violet-50 dark:bg-violet-950/20 border-violet-200 dark:border-violet-800",
+    color: "bg-foreground",
+    lightColor: "bg-card border-border",
     description: "Editor identifies and invites at least two independent expert reviewers with relevant expertise. Reviewers with conflicts of interest are excluded.",
   },
   {
     icon: Eye,
     label: "Peer review",
     duration: "3–4 weeks",
-    color: "bg-purple-500",
-    lightColor: "bg-purple-50 dark:bg-purple-950/20 border-purple-200 dark:border-purple-800",
+    color: "bg-foreground",
+    lightColor: "bg-card border-border",
     description: "Double-blind review: reviewers assess scientific validity, methodology, novelty, clarity, and ethical compliance. Structured review forms guide the evaluation.",
   },
   {
     icon: Scale,
     label: "Editorial decision",
     duration: "~1 week",
-    color: "bg-orange-500",
-    lightColor: "bg-orange-50 dark:bg-orange-950/20 border-orange-200 dark:border-orange-800",
+    color: "bg-foreground",
+    lightColor: "bg-card border-border",
     description: "Editor evaluates reviewer comments and makes one of four decisions: Accept, Minor Revision, Major Revision, or Reject. Decision communicated to authors with full reviewer comments.",
   },
   {
     icon: RefreshCcw,
     label: "Revision",
     duration: "2–4 weeks",
-    color: "bg-amber-500",
-    lightColor: "bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800",
+    color: "bg-foreground",
+    lightColor: "bg-card border-border",
     description: "Authors address reviewer comments and submit a revised manuscript along with a point-by-point response letter. Major revisions may be re-reviewed by the original reviewers.",
   },
   {
     icon: CheckCircle2,
     label: "Final decision",
     duration: "1–2 weeks",
-    color: "bg-emerald-500",
-    lightColor: "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800",
+    color: "bg-foreground",
+    lightColor: "bg-card border-border",
     description: "Editor makes final accept/reject decision after evaluating the revised manuscript. Accepted manuscripts proceed to production (copyediting, typesetting, proofing, and publication).",
   },
 ];
@@ -86,22 +74,22 @@ const timelineSteps = [
 const decisions = [
   {
     label: "Accept",
-    color: "bg-emerald-100 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700",
+    color: "bg-muted text-foreground border-border",
     desc: "Manuscript is accepted as submitted with no or only minor editorial corrections required.",
   },
   {
     label: "Minor Revision",
-    color: "bg-blue-100 dark:bg-blue-950/30 text-blue-800 dark:text-blue-200 border-blue-300 dark:border-blue-700",
+    color: "bg-muted text-foreground border-border",
     desc: "Small changes needed — typically clarifications, additional references, or minor textual edits. Usually not re-reviewed.",
   },
   {
     label: "Major Revision",
-    color: "bg-amber-100 dark:bg-amber-950/30 text-amber-800 dark:text-amber-200 border-amber-300 dark:border-amber-700",
+    color: "bg-muted text-foreground border-border",
     desc: "Substantial changes required — additional data, restructuring, or expanded discussion. Revised manuscript sent back to reviewers.",
   },
   {
     label: "Reject",
-    color: "bg-red-100 dark:bg-red-950/30 text-red-800 dark:text-red-200 border-red-300 dark:border-red-700",
+    color: "bg-muted text-foreground border-border",
     desc: "Manuscript does not meet the journal's standards of scientific quality, scope, or originality. Authors may be invited to resubmit if fundamental issues can be addressed.",
   },
 ];
@@ -110,37 +98,13 @@ export default function PeerReview() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="journal-gradient dark:journal-gradient-dark text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-start gap-4">
-            <Eye className="h-10 w-10 text-white/80 shrink-0 mt-1" />
-            <div>
-              <Badge className="bg-white/20 text-white border-white/30 mb-3 hover:bg-white/25">
-                Double-blind review
-              </Badge>
-              <h1 className="font-serif text-3xl sm:text-4xl font-semibold mb-3 text-white">
-                Peer review process
-              </h1>
-              <p className="text-white/80 text-sm sm:text-base max-w-2xl leading-relaxed">
-                Project Medicine employs a rigorous double-blind peer review process to ensure the scientific
-                integrity, validity, and significance of all published research.
-              </p>
-              <div className="flex flex-wrap gap-3 mt-5">
-                {[
-                  { icon: Clock, text: "~6–8 weeks total" },
-                  { icon: Users, text: "≥2 independent reviewers" },
-                  { icon: ShieldCheck, text: "Double-blind" },
-                ].map((item) => (
-                  <div key={item.text} className="flex items-center gap-1.5 bg-white/15 rounded-full px-3 py-1 text-xs text-white">
-                    <item.icon className="h-3.5 w-3.5" />
-                    {item.text}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero eyebrow="Double-blind review" title="Peer review process" lead="Project Medicine employs a rigorous double-blind peer review process to ensure the scientific integrity, validity, and significance of all published research.">
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            <li>~6–8 weeks total</li>
+            <li>≥2 independent reviewers</li>
+            <li>Double-blind</li>
+          </ul>
+      </PageHero>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-10">
 
@@ -193,15 +157,15 @@ export default function PeerReview() {
           {/* Desktop timeline */}
           <div className="hidden sm:block relative">
             {/* Connecting line */}
-            <div className="absolute top-8 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 mx-[calc(100%/14)] z-0" />
+            <div className="absolute top-8 left-0 right-0 h-0.5 mx-[calc(100%/14)] z-0" />
 
             <div className="grid grid-cols-7 gap-2 relative z-10">
               {timelineSteps.map((step, i) => {
                 const Icon = step.icon;
                 return (
                   <div key={i} className="flex flex-col items-center text-center">
-                    <div className={`w-14 h-14 rounded-full ${step.color} flex items-center justify-center shadow-lg mb-3`}>
-                      <Icon className="h-6 w-6 text-white" />
+                    <div className="w-14 h-14 rounded-full border bg-card flex items-center justify-center mb-3">
+                      <Icon className="h-6 w-6 text-foreground" strokeWidth={1.5} />
                     </div>
                     <div className="font-semibold text-xs leading-tight mb-1">{step.label}</div>
                     <Badge variant="outline" className="text-[11px] px-1.5 py-0 mb-2 whitespace-nowrap">
@@ -219,8 +183,8 @@ export default function PeerReview() {
               const Icon = step.icon;
               return (
                 <div key={i} className={`flex gap-4 rounded-lg border p-4 ${step.lightColor}`} data-testid={`timeline-step-${i}`}>
-                  <div className={`w-10 h-10 rounded-full ${step.color} flex items-center justify-center shrink-0`}>
-                    <Icon className="h-5 w-5 text-white" />
+                  <div className="w-10 h-10 rounded-full border bg-card flex items-center justify-center shrink-0">
+                    <Icon className="h-5 w-5 text-foreground" strokeWidth={1.5} />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 mb-1">
@@ -261,8 +225,8 @@ export default function PeerReview() {
             <AccordionItem value="selection" className="border rounded-lg bg-card px-1" data-testid="accordion-reviewer-selection">
               <AccordionTrigger className="px-4 py-4 hover:no-underline">
                 <div className="flex items-center gap-3">
-                  <div className="p-1.5 rounded-md bg-primary/10">
-                    <Award className="h-4 w-4 text-primary" />
+                  <div className="p-1.5 rounded-md bg-muted">
+                    <Award className="h-4 w-4 text-muted-foreground" />
                   </div>
                   <span className="font-semibold text-sm sm:text-base">Reviewer selection criteria</span>
                 </div>
@@ -286,7 +250,7 @@ export default function PeerReview() {
                         "Have no direct connection to the submitted work (e.g., collaborator on the reported study)",
                       ].map((item, i) => (
                         <li key={i} className="flex gap-2.5">
-                          <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -316,8 +280,8 @@ export default function PeerReview() {
             <AccordionItem value="guidelines" className="border rounded-lg bg-card px-1" data-testid="accordion-reviewer-guidelines">
               <AccordionTrigger className="px-4 py-4 hover:no-underline">
                 <div className="flex items-center gap-3">
-                  <div className="p-1.5 rounded-md bg-primary/10">
-                    <ClipboardCheck className="h-4 w-4 text-primary" />
+                  <div className="p-1.5 rounded-md bg-muted">
+                    <ClipboardCheck className="h-4 w-4 text-muted-foreground" />
                   </div>
                   <span className="font-semibold text-sm sm:text-base">Reviewer guidelines</span>
                 </div>
@@ -355,7 +319,7 @@ export default function PeerReview() {
                       <li>Any concerns about <strong>ethical issues</strong> or data integrity</li>
                     </ul>
                   </div>
-                  <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
+                  <div className="bg-muted/60 border border-border rounded-lg p-4">
                     <p className="font-semibold text-foreground text-sm mb-1">Confidentiality reminder</p>
                     <p>
                       The contents of a manuscript under review are strictly confidential. Reviewers
@@ -371,8 +335,8 @@ export default function PeerReview() {
             <AccordionItem value="editor-role" className="border rounded-lg bg-card px-1" data-testid="accordion-editor-role">
               <AccordionTrigger className="px-4 py-4 hover:no-underline">
                 <div className="flex items-center gap-3">
-                  <div className="p-1.5 rounded-md bg-primary/10">
-                    <Scale className="h-4 w-4 text-primary" />
+                  <div className="p-1.5 rounded-md bg-muted">
+                    <Scale className="h-4 w-4 text-muted-foreground" />
                   </div>
                   <span className="font-semibold text-sm sm:text-base">The Editor's Role</span>
                 </div>
@@ -398,7 +362,7 @@ export default function PeerReview() {
                         "Escalate ethical concerns to the Editor-in-Chief",
                       ].map((item, i) => (
                         <li key={i} className="flex gap-2.5">
-                          <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -416,8 +380,8 @@ export default function PeerReview() {
             <AccordionItem value="appeal" className="border rounded-lg bg-card px-1" data-testid="accordion-appeal">
               <AccordionTrigger className="px-4 py-4 hover:no-underline">
                 <div className="flex items-center gap-3">
-                  <div className="p-1.5 rounded-md bg-primary/10">
-                    <MessageSquare className="h-4 w-4 text-primary" />
+                  <div className="p-1.5 rounded-md bg-muted">
+                    <MessageSquare className="h-4 w-4 text-muted-foreground" />
                   </div>
                   <span className="font-semibold text-sm sm:text-base">Appeal process</span>
                 </div>
@@ -441,7 +405,7 @@ export default function PeerReview() {
                         { num: "5", text: "Do not include new data or significant revisions in the appeal — these should form a new submission." },
                       ].map((item) => (
                         <li key={item.num} className="flex gap-3">
-                          <span className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center shrink-0">
+                          <span className="w-6 h-6 rounded-full bg-muted text-primary text-xs font-bold flex items-center justify-center shrink-0">
                             {item.num}
                           </span>
                           <span>{item.text}</span>
@@ -468,7 +432,7 @@ export default function PeerReview() {
         </section>
 
         {/* CTA */}
-        <Card className="bg-primary/5 border-primary/20">
+        <Card className="bg-muted/60 border-border">
           <CardContent className="p-5">
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
               <div>

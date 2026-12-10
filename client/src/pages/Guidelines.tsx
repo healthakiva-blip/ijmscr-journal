@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import { PageHero } from "@/components/PageShell";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
@@ -14,21 +15,16 @@ import {
 export default function Guidelines() {
   return (
     <Layout>
-      <section className="journal-gradient dark:journal-gradient-dark text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h1 className="font-serif text-3xl font-semibold mb-2 text-white">Author guidelines</h1>
-          <p className="text-white/80">Instructions for preparing and submitting your manuscript</p>
-        </div>
-      </section>
+      <PageHero eyebrow="For authors" title="Author guidelines" lead="Instructions for preparing and submitting your manuscript" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
         <div className="space-y-8">
 
           {/* Quick reference */}
-          <Card className="bg-primary/5 border-primary/20">
+          <Card className="bg-muted/60 border-border">
             <CardContent className="p-5">
               <h2 className="font-semibold text-sm mb-3 flex items-center gap-2">
-                <FileText className="h-4 w-4 text-primary" />
+                <FileText className="h-4 w-4 text-muted-foreground" />
                 Quick reference
               </h2>
               <div className="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">

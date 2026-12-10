@@ -11,11 +11,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "wouter";
 import {
-  HelpCircle, Microscope, Stethoscope, Lightbulb, ChevronDown, HeartHandshake, Languages, Volume2, Square,
-  Download, Share2, Check, Users2, Search,
+  HelpCircle, Microscope, Stethoscope, ChevronDown, Languages, Volume2, Square, Download, Share2, Check,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import MediGlyph from "@/components/MediGlyph";
 import {
   type ArticlePage, type AbstractTranslation, languageName, TRANSLATION_METHOD_LABEL, hasVisualAbstract,
   articleTypeLabel, publishedYear,
@@ -35,13 +33,13 @@ export function KeyPointsBox({ article }: { article: ArticlePage }) {
     .filter(([, v]) => v?.length);
   if (!qfm.length && !lists.length) return null;
   return (
-    <section aria-labelledby="kp-title" className="rounded-2xl border bg-gradient-to-br from-primary/[0.06] to-transparent p-6 sm:p-7">
-      <h2 id="kp-title" className="pm-eyebrow text-primary mb-5 flex items-center gap-2"><Lightbulb className="h-3.5 w-3.5" aria-hidden="true" /> Key points</h2>
+    <section aria-labelledby="kp-title" className="rounded-2xl border bg-card p-6 sm:p-7">
+      <h2 id="kp-title" className="font-serif text-xl mb-5">Key points</h2>
       {qfm.length > 0 && (
-        <dl className="grid gap-5 sm:grid-cols-3">
+        <dl className="grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x">
           {qfm.map((x) => (
-            <div key={x.k} className="flex flex-col gap-2">
-              <dt className="flex items-center gap-2.5 font-semibold text-sm"><MediGlyph icon={x.icon} hue={x.hue} size="sm" /> {x.k}</dt>
+            <div key={x.k} className="flex flex-col gap-2 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+              <dt className="font-medium text-sm">{x.k}</dt>
               <dd className="text-[15px] leading-relaxed text-foreground/90">{x.v}</dd>
             </div>
           ))}
@@ -51,7 +49,7 @@ export function KeyPointsBox({ article }: { article: ArticlePage }) {
         <div className={`grid sm:grid-cols-2 gap-6 ${qfm.length ? "mt-6 pt-6 border-t" : ""}`}>
           {lists.map(([h, v]) => (
             <div key={h}>
-              <h3 className="text-sm font-semibold mb-2">{h}</h3>
+              <h3 className="text-sm font-medium mb-2">{h}</h3>
               <ul className="space-y-1.5 text-sm list-disc pl-5">{v!.map((x, i) => <li key={i}>{x}</li>)}</ul>
             </div>
           ))}
@@ -67,19 +65,18 @@ export function ResearchInContext({ article }: { article: ArticlePage }) {
   if (!r || !(r.before || r.addedValue || r.implications)) return null;
   const parts = [["Evidence before this study", r.before], ["Added value of this study", r.addedValue], ["Implications of all the available evidence", r.implications]] as const;
   return (
-    <details className="group rounded-2xl border bg-card open:shadow-sm" id="research-in-context">
-      <summary className="cursor-pointer list-none flex items-center gap-3 p-5 sm:px-6 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-        <MediGlyph icon={Search} hue={35} size="sm" />
+    <details className="group rounded-2xl border bg-card" id="research-in-context">
+      <summary className="cursor-pointer list-none flex items-center gap-3 p-5 sm:px-6 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">
         <span className="flex-1">
-          <span className="block font-semibold">Research in context</span>
+          <span className="block font-medium">Research in context</span>
           <span className="block text-sm text-muted-foreground">What was known, what this study adds, and what it means</span>
         </span>
         <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
       <div className="px-5 sm:px-6 pb-6 grid gap-5 md:grid-cols-3">
         {parts.filter(([, v]) => v).map(([h, v]) => (
-          <div key={h} className="border-l-2 border-primary/40 pl-4">
-            <h3 className="text-sm font-semibold mb-1.5">{h}</h3>
+          <div key={h} className="border-l pl-4">
+            <h3 className="text-sm font-medium mb-1.5">{h}</h3>
             <p className="text-sm leading-relaxed text-foreground/85">{v}</p>
           </div>
         ))}
@@ -144,10 +141,9 @@ export function PlainSummary({ article }: { article: ArticlePage }) {
   const speech = useSpeech();
   if (!article.plainLanguageSummary) return null;
   return (
-    <section aria-labelledby="pls-title" className="rounded-2xl border bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-900/60 p-6">
+    <section aria-labelledby="pls-title" className="rounded-2xl border bg-muted/60 p-6">
       <div className="flex items-center gap-3 mb-3">
-        <MediGlyph icon={HeartHandshake} hue={150} size="sm" />
-        <h2 id="pls-title" className="font-semibold flex-1">In plain words</h2>
+        <h2 id="pls-title" className="font-serif text-xl flex-1">In plain words</h2>
         <ListenButton id="pls" text={article.plainLanguageSummary} lang="en" speech={speech} />
       </div>
       <p className="text-[15px] leading-relaxed text-foreground/90 max-w-[68ch]">{article.plainLanguageSummary}</p>
@@ -186,21 +182,21 @@ export function AbstractSection({ article }: { article: ArticlePage }) {
   return (
     <section id="abstract" className="scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
-        <h2 className="font-serif text-[1.625rem] font-semibold">Abstract</h2>
+        <h2 className="font-serif text-[1.625rem] font-medium">Abstract</h2>
         <ListenButton id={`abs-${v.lang}`} text={`${v.title ? `${v.title}. ` : ""}${v.abstract}`} lang={v.lang} speech={speech}
           label={v.lang === "en" ? "Listen" : `Listen in ${languageName(v.lang).english}`} />
       </div>
       {versions.length > 1 && (
         <div className="mb-4 flex items-center gap-2 flex-wrap">
           <Languages className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-          <div role="tablist" aria-label="Abstract language" className="inline-flex flex-wrap gap-1 rounded-full border bg-muted/40 p-1" onKeyDown={onKey}>
+          <div role="tablist" aria-label="Abstract language" className="inline-flex flex-wrap gap-1 rounded-[10px] border bg-card p-1" onKeyDown={onKey}>
             {versions.map((x, i) => {
               const name = languageName(x.lang);
               return (
                 <button key={x.lang} ref={(el) => { tabRefs.current[i] = el; }} type="button" role="tab" id={`${tabsId}-tab-${i}`}
                   aria-selected={i === active} aria-controls={`${tabsId}-panel-${i}`} tabIndex={i === active ? 0 : -1}
                   onClick={() => setActive(i)}
-                  className="rounded-full px-3 py-1 text-xs font-medium text-muted-foreground transition-colors aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  className="rounded-md px-3 py-1 text-xs font-medium text-muted-foreground transition-colors duration-fast aria-selected:bg-muted aria-selected:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
                   <span lang={x.lang}>{name.native}</span>{name.native !== name.english && <span className="sr-only"> ({name.english})</span>}
                 </button>
               );
@@ -214,10 +210,10 @@ export function AbstractSection({ article }: { article: ArticlePage }) {
           <div key={x.lang} role={versions.length > 1 ? "tabpanel" : undefined} id={`${tabsId}-panel-${i}`}
             aria-labelledby={versions.length > 1 ? `${tabsId}-tab-${i}` : undefined} hidden={i !== active}
             lang={x.lang} dir={name.dir ?? "auto"}>
-            {x.title && <p className="font-serif text-lg font-semibold mb-3">{x.title}</p>}
+            {x.title && <p className="font-serif text-lg font-medium mb-3">{x.title}</p>}
             <div className="space-y-4 font-serif text-[1.0625rem] leading-[1.7] text-foreground/90 max-w-[68ch] rounded-lg bg-card border p-6" data-testid={i === 0 ? "abstract-body" : undefined}>
               {splitAny(x.abstract).map((s, j) => (
-                <p key={j}>{s.heading && <span className="font-semibold text-foreground">{s.heading}: </span>}{s.body}</p>
+                <p key={j}>{s.heading && <span className="font-medium text-foreground">{s.heading}: </span>}{s.body}</p>
               ))}
             </div>
             {x.t && (
@@ -230,7 +226,7 @@ export function AbstractSection({ article }: { article: ArticlePage }) {
       })}
       <div className="mt-6 flex flex-wrap gap-2">
         {article.keywords.map((k) => (
-          <Link key={k} href={`/articles?q=${encodeURIComponent(k)}`} className="text-xs rounded-full border px-3 py-1 hover:border-primary hover:text-primary">{k}</Link>
+          <Link key={k} href={`/articles?q=${encodeURIComponent(k)}`} className="text-xs rounded-md border bg-card px-2.5 py-1 transition-colors duration-fast hover:border-foreground/40">{k}</Link>
         ))}
       </div>
     </section>
@@ -255,48 +251,47 @@ export function VisualAbstract({ article }: { article: ArticlePage }) {
     } catch { /* cancelled */ }
   };
   return (
-    <figure aria-labelledby="va-title" className="pm-ink pm-grain relative overflow-hidden isolate rounded-2xl text-white p-6 sm:p-7 shadow-[0_30px_60px_-30px_rgb(0_0_0/.6)]">
-      <div className="pm-mesh" aria-hidden="true" />
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <h2 id="va-title" className="pm-eyebrow text-sky-200">Visual abstract</h2>
-        <span className="text-xs rounded-full border border-white/25 px-3 py-1 text-white/80">{articleTypeLabel(article.articleType)} · {article.specialty}</span>
+    <figure aria-labelledby="va-title" className="relative rounded-2xl border bg-card p-6 sm:p-7">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5 pb-4 border-b border-foreground/80">
+        <h2 id="va-title" className="font-serif text-xl">Visual abstract</h2>
+        <span className="text-sm text-muted-foreground">{articleTypeLabel(article.articleType)} · {article.specialty}</span>
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-white/15 bg-white/[0.06] p-4" data-reveal>
-          <div className="pm-eyebrow text-sky-200 mb-2">Question</div>
-          <p className="text-[15px] leading-relaxed text-white/90">{kp.question}</p>
+      <div className="grid gap-6 md:grid-cols-3 md:gap-0 md:divide-x">
+        <div className="md:pr-6" data-reveal>
+          <div className="text-sm font-medium mb-2">Question</div>
+          <p className="text-[15px] leading-relaxed">{kp.question}</p>
         </div>
         {who.length > 0 && (
-          <div className="rounded-xl border border-white/15 bg-white/[0.06] p-4" data-reveal>
-            <div className="pm-eyebrow text-sky-200 mb-2 flex items-center gap-1.5"><Users2 className="h-3.5 w-3.5" aria-hidden="true" /> Who and how</div>
+          <div className="md:px-6" data-reveal>
+            <div className="text-sm font-medium mb-2">Who and how</div>
             <dl className="space-y-2">
-              {who.map(([k, x]) => <div key={k}><dt className="text-xs text-white/60">{k}</dt><dd className="text-sm text-white/90">{x}</dd></div>)}
+              {who.map(([k, x]) => <div key={k}><dt className="text-xs text-muted-foreground">{k}</dt><dd className="text-sm">{x}</dd></div>)}
             </dl>
           </div>
         )}
-        <div className={`rounded-xl border border-white/15 bg-white/[0.06] p-4 ${who.length ? "" : "md:col-span-2"}`} data-reveal>
-          <div className="pm-eyebrow text-sky-200 mb-2">Findings</div>
+        <div className={`md:pl-6 ${who.length ? "" : "md:col-span-2"}`} data-reveal>
+          <div className="text-sm font-medium mb-2">Findings</div>
           {va.results?.length ? (
             <ul className="space-y-3">
               {va.results.slice(0, 3).map((r) => (
-                <li key={r.label}><span className="block font-serif text-2xl font-semibold text-sky-200 leading-tight">{r.value}</span><span className="block text-sm text-white/80">{r.label}</span></li>
+                <li key={r.label}><span className="block font-serif text-2xl font-medium text-primary leading-tight tabular-nums">{r.value}</span><span className="block text-sm text-muted-foreground">{r.label}</span></li>
               ))}
             </ul>
-          ) : <p className="text-[15px] leading-relaxed text-white/90">{kp.findings}</p>}
+          ) : <p className="text-[15px] leading-relaxed">{kp.findings}</p>}
         </div>
       </div>
-      <div className="mt-4 rounded-xl border border-sky-300/30 bg-gradient-to-r from-sky-400/25 to-[hsl(212_72%_32%/.5)] px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-        <span className="pm-eyebrow text-sky-200 shrink-0">Meaning</span>
-        <p className="font-semibold text-[15px]">{kp.meaning}</p>
+      <div className="mt-6 pt-4 border-t border-foreground/80 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6">
+        <span className="text-sm font-medium shrink-0">Meaning</span>
+        <p className="font-serif text-lg leading-snug">{kp.meaning}</p>
       </div>
-      <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-white/65">
+      <figcaption className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
         <span>{JOURNAL.abbreviation}. {publishedYear(article)};{article.volume}:{article.elocator} · Built from the authors' Key Points</span>
         <span className="flex gap-2">
           <a href={png} download={`${article.slug}-visual-abstract.png`}
-            className="inline-flex items-center gap-1.5 rounded-md bg-white text-[hsl(222_42%_12%)] px-3 py-1.5 font-medium hover:bg-white/90 pm-shine">
+            className="inline-flex items-center gap-1.5 rounded-md border bg-card text-foreground px-3 py-1.5 font-medium transition-colors duration-fast hover:border-foreground/40">
             <Download className="h-3.5 w-3.5" aria-hidden="true" /> Download image
           </a>
-          <button type="button" onClick={share} className="inline-flex items-center gap-1.5 rounded-md border border-white/30 px-3 py-1.5 hover:bg-white/10">
+          <button type="button" onClick={share} className="inline-flex items-center gap-1.5 rounded-md border bg-card text-foreground px-3 py-1.5 transition-colors duration-fast hover:border-foreground/40">
             {shared ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Share2 className="h-3.5 w-3.5" aria-hidden="true" />} {shared ? "Link copied" : "Share"}
           </button>
         </span>

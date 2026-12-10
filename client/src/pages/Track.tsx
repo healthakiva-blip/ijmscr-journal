@@ -58,7 +58,7 @@ export default function Track() {
                 <ol className="space-y-3">
                   {STAGES.map((s, i) => (
                     <li key={s} className="flex items-center gap-3 text-sm">
-                      {i <= stageIndex ? <CheckCircle2 className="h-4 w-4 text-primary" /> : <CircleDashed className="h-4 w-4 text-muted-foreground" />}
+                      {i <= stageIndex ? <CheckCircle2 className="h-4 w-4 text-muted-foreground" /> : <CircleDashed className="h-4 w-4 text-muted-foreground" />}
                       <span className={i <= stageIndex ? "font-medium" : "text-muted-foreground"}>{s}</span>
                     </li>
                   ))}

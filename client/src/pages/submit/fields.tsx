@@ -29,7 +29,7 @@ export function Choice<T extends string>({ name, value, onChange, options, colum
       <div className={`grid gap-2 ${cols}`}>
         {options.map((o) => (
           <label key={o.value}
-            className={`flex gap-3 items-start rounded-lg border p-3 cursor-pointer transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring ${value === o.value ? "border-primary bg-primary/5" : "hover:border-primary/40"}`}>
+            className={`flex gap-3 items-start rounded-lg border p-3 cursor-pointer transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring ${value === o.value ? "border-primary bg-muted/60" : "hover:border-foreground/40"}`}>
             <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="mt-1 accent-[hsl(var(--primary))]" />
             <span>
               <span className="block text-sm font-medium">{o.label}</span>
@@ -73,7 +73,7 @@ export function FileInput({ slot, files, onChange }: { slot: FileSlot; files: Fi
         <ul className="mt-3 space-y-1.5">
           {files.map((f, i) => (
             <li key={`${f.name}-${i}`} className="flex items-center gap-2 text-sm">
-              <FileText className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+              <FileText className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
               <span className="truncate">{f.name}</span>
               <span className="text-xs text-muted-foreground shrink-0">{(f.size / MB).toFixed(1)} MB</span>
               <button type="button" onClick={() => onChange(files.filter((_, j) => j !== i))}

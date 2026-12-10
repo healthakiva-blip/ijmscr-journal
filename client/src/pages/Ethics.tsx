@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import { PageHero } from "@/components/PageShell";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -92,7 +93,7 @@ const sections = [
           fabrication, duplicate submission, authorship disputes, and undisclosed conflicts of
           interest.
         </p>
-        <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mt-2">
+        <div className="bg-muted/60 border border-border rounded-lg p-4 mt-2">
           <p className="font-medium text-foreground text-sm mb-1">COPE Core Practices</p>
           <p>
             Project Medicine follows COPE's Core Practices for editors and publishers (COPE membership
@@ -360,7 +361,7 @@ const sections = [
         </div>
         <div>
           <h4 className="font-semibold text-foreground mb-2">Acceptable Similarity Threshold</h4>
-          <div className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg p-4">
+          <div className="bg-card border border-border rounded-lg p-4">
             <p className="font-semibold text-foreground mb-1">Maximum Similarity Index: 15%</p>
             <p>
               The maximum acceptable overall similarity index is <strong>15%</strong> (excluding
@@ -382,7 +383,7 @@ const sections = [
               { type: "Image Plagiarism", desc: "Using figures, images, or data tables from other publications without permission and attribution." },
             ].map((item) => (
               <li key={item.type} className="flex gap-3">
-                <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
                 <span><strong className="text-foreground">{item.type}:</strong> {item.desc}</span>
               </li>
             ))}
@@ -439,25 +440,25 @@ const sections = [
           {[
             {
               title: "Erratum",
-              color: "border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/20",
+              color: "border-border bg-card",
               badge: "Publisher Error",
               desc: "An erratum is issued to correct an error introduced by the publisher that affects the accuracy of the published content (e.g., typographical errors in figures, tables, or text introduced during production). The original article remains accessible and is linked to the erratum notice.",
             },
             {
               title: "Corrigendum",
-              color: "border-purple-200 dark:border-purple-800 bg-purple-50 dark:bg-purple-950/20",
+              color: "border-border bg-card",
               badge: "Author Error",
               desc: "A corrigendum is issued at the request of the author(s) to correct a significant error originating from the authors — such as errors in data, calculations, or interpretation — that do not invalidate the paper's conclusions. The correction is linked bidirectionally to the original article.",
             },
             {
               title: "Retraction",
-              color: "border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/20",
+              color: "border-border bg-card",
               badge: "Article Invalidated",
               desc: "An article is retracted when there is clear evidence of fabricated or falsified data, plagiarism, duplicate publication, undisclosed major conflicts of interest, or fundamental errors that invalidate the conclusions. A retraction notice is published identifying the reason(s) for retraction, remains linked to the original article, and is indexed by all abstracting services.",
             },
             {
               title: "Expression of Concern",
-              color: "border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/20",
+              color: "border-border bg-card",
               badge: "Under Investigation",
               desc: "An expression of concern is issued when there is inconclusive evidence of research or publication misconduct, when an investigation is ongoing and inconclusive, or when there are unresolved concerns about author conduct that may affect the reliability of published data. It alerts readers to the concern while investigation proceeds.",
             },
@@ -550,7 +551,7 @@ const sections = [
         </p>
         <div>
           <h4 className="font-semibold text-foreground mb-2">Authorship of AI Tools</h4>
-          <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
+          <div className="bg-card border border-border rounded-lg p-4">
             <p>
               <strong className="text-foreground">AI tools and LLMs (e.g., ChatGPT, Claude, Gemini, Copilot, or similar) cannot be listed as authors.</strong>{" "}
               Authorship requires accountability for the integrity of the work, which AI tools
@@ -681,39 +682,16 @@ export default function Ethics() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="journal-gradient dark:journal-gradient-dark text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-start gap-4">
-            <Shield className="h-10 w-10 text-white/80 shrink-0 mt-1" />
-            <div>
-              <Badge className="bg-white/20 text-white border-white/30 mb-3 hover:bg-white/25">
-                COPE Compliant
-              </Badge>
-              <h1 className="font-serif text-3xl sm:text-4xl font-semibold mb-3 text-white">
-                Publication Ethics & Malpractice Statement
-              </h1>
-              <p className="text-white/80 text-sm sm:text-base max-w-2xl leading-relaxed">
-                Project Medicine's comprehensive ethical framework governing the responsibilities of editors,
-                reviewers, and authors — aligned with COPE, ICMJE, WAME, and DOAJ standards.
-              </p>
-              <div className="flex flex-wrap gap-2 mt-4">
-                {["COPE", "ICMJE", "WAME", "DOAJ", "CONSORT"].map((org) => (
-                  <Badge key={org} className="bg-white/15 text-white border-white/25 text-xs hover:bg-white/20">
-                    {org}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero eyebrow="COPE Compliant" title="Publication Ethics & Malpractice Statement" lead="Project Medicine's comprehensive ethical framework governing the responsibilities of editors, reviewers, and authors — aligned with COPE, ICMJE, WAME, and DOAJ standards.">
+          <p className="mt-6 pm-mono text-xs text-muted-foreground">{["COPE", "ICMJE", "WAME", "DOAJ", "CONSORT"].join(" · ")}</p>
+      </PageHero>
 
       {/* Intro card */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-10">
-        <Card className="bg-primary/5 border-primary/20">
+        <Card className="bg-muted/60 border-border">
           <CardContent className="p-5">
             <div className="flex gap-3">
-              <BookOpen className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+              <BookOpen className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
               <div className="text-sm text-muted-foreground leading-relaxed">
                 <p>
                   This statement describes the ethical standards adopted by Project Medicine and applies to
@@ -762,8 +740,8 @@ export default function Ethics() {
                   data-testid={`accordion-trigger-${section.id}`}
                 >
                   <div className="flex items-center gap-3 text-left">
-                    <div className="p-1.5 rounded-md bg-primary/10">
-                      <Icon className="h-4 w-4 text-primary" />
+                    <div className="p-1.5 rounded-md bg-muted">
+                      <Icon className="h-4 w-4 text-muted-foreground" />
                     </div>
                     <span className="font-semibold text-sm sm:text-base">{section.title}</span>
                   </div>
@@ -780,7 +758,7 @@ export default function Ethics() {
         <Card className="mt-8 bg-muted/30">
           <CardContent className="p-5">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <Users className="h-6 w-6 text-primary shrink-0" />
+              <Users className="h-6 w-6 text-muted-foreground shrink-0" />
               <div className="text-sm text-muted-foreground leading-relaxed">
                 <p>
                   Project Medicine adheres to the principles of the{" "}

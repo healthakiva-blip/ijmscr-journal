@@ -45,7 +45,7 @@ export default function Fees() {
             "DOI registration and metadata deposit (once Crossref membership is active)",
             "Permanent hosting, open-access licensing (CC BY 4.0) and long-term archiving",
             "Distribution of metadata to Google Scholar, OAI-PMH harvesters and indexing services",
-          ].map((x) => <li key={x} className="flex gap-2"><Check className="h-4 w-4 text-primary mt-1 shrink-0" />{x}</li>)}
+          ].map((x) => <li key={x} className="flex gap-2"><Check className="h-4 w-4 text-muted-foreground mt-1 shrink-0" />{x}</li>)}
         </ul>
       </Section>
 

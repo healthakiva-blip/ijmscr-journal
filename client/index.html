@@ -9,8 +9,8 @@
     <meta property="og:description" content="Peer-reviewed, open-access research across medicine and surgery, with a global health perspective." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Project Medicine" />
-    <meta name="theme-color" content="#fcfaf8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e121b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)" />
     <meta property="og:image" content="https://projectmedicinejournal.com/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -22,7 +22,7 @@
         var d = t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches);
         if (d) document.documentElement.classList.add("dark");
         // A saved choice overrides the system setting for the browser's toolbar colour too
-        if (t) document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", d ? "#0e121b" : "#fcfaf8"); });
+        if (t) document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", d ? "#161513" : "#f7f4ee"); });
       } catch (e) {}
       try {
         // Motion starting states (counters at zero, connectors undrawn) apply before first paint, and only

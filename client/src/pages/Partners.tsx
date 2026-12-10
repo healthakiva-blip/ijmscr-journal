@@ -1,4 +1,5 @@
 import { JOURNAL } from "@shared/journal";
+import { PageHero } from "@/components/PageShell";
 import { prefersReducedMotion } from "@/lib/motion";
 import { useState } from "react";
 import Layout from "@/components/Layout";
@@ -151,8 +152,8 @@ const partnershipTiers = [
   {
     tier: "Founding Partner",
     icon: Star,
-    color: "text-amber-700 dark:text-amber-300",
-    bg: "bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800",
+    color: "text-foreground",
+    bg: "bg-card border-border",
     benefits: [
       "Logo displayed on homepage and Partners page",
       "Flat US$200 APC for affiliated corresponding authors",
@@ -165,7 +166,7 @@ const partnershipTiers = [
     tier: "Academic Partner",
     icon: GraduationCap,
     color: "text-primary",
-    bg: "bg-primary/5 border-primary/20",
+    bg: "bg-muted/60 border-border",
     benefits: [
       "Listed on Partners page with institution profile",
       "Flat US$200 APC for affiliated corresponding authors",
@@ -178,8 +179,8 @@ const partnershipTiers = [
   {
     tier: "Society Partner",
     icon: Users,
-    color: "text-teal-600 dark:text-teal-400",
-    bg: "bg-teal-50 dark:bg-teal-950/30 border-teal-200 dark:border-teal-800",
+    color: "text-muted-foreground",
+    bg: "bg-card border-border",
     benefits: [
       "Listed on Partners page as affiliated society",
       "Special issue or supplement collaboration",
@@ -232,17 +233,7 @@ export default function Partners() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="journal-gradient dark:journal-gradient-dark text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center gap-3 mb-3">
-            <Handshake className="h-8 w-8 text-white/80" />
-            <h1 className="font-serif text-3xl font-semibold text-white">Partners & affiliations</h1>
-          </div>
-          <p className="text-white/80 max-w-2xl">
-            Institutional partnerships, advisory committees, organizational memberships, and collaborative networks that strengthen Project Medicine's mission.
-          </p>
-        </div>
-      </section>
+      <PageHero eyebrow="About" title="Partners & affiliations" lead="Institutional partnerships, advisory committees, organizational memberships, and collaborative networks that strengthen Project Medicine's mission." />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
 
@@ -279,7 +270,7 @@ export default function Partners() {
         {/* ── Partnership Tiers ────────────────── */}
         <section id="partnership-tiers" className="mb-14">
           <h2 className="font-serif text-xl font-semibold mb-2 flex items-center gap-2">
-            <Award className="h-5 w-5 text-primary" />
+            <Award className="h-5 w-5 text-muted-foreground" />
             Partnership tiers
           </h2>
           <p className="text-sm text-muted-foreground mb-6">
@@ -317,7 +308,7 @@ export default function Partners() {
         {/* ── Committees & Groups ──────────────── */}
         <section id="committees" className="mb-14">
           <h2 className="font-serif text-xl font-semibold mb-2 flex items-center gap-2">
-            <Users className="h-5 w-5 text-primary" />
+            <Users className="h-5 w-5 text-muted-foreground" />
             Committees & advisory groups
           </h2>
           <p className="text-sm text-muted-foreground mb-6">
@@ -334,8 +325,8 @@ export default function Partners() {
                       {/* Info */}
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-2">
-                          <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                            <Icon className="h-4 w-4 text-primary" />
+                          <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center shrink-0">
+                            <Icon className="h-4 w-4 text-muted-foreground" />
                           </div>
                           <h3 className="font-semibold text-base">{committee.name}</h3>
                         </div>
@@ -343,13 +334,13 @@ export default function Partners() {
                       </div>
                       {/* Members */}
                       <div className="lg:w-80 shrink-0">
-                        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Members</p>
+                        <p className="text-xs font-medium text-muted-foreground mb-2">Members</p>
                         <div className="space-y-2">
                           {committee.members.map((m, i) => (
                             <div key={i} className="flex items-start gap-2 text-sm">
-                              <div className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${m.name.includes("Open") || m.name.includes("application") ? "bg-amber-400" : "bg-primary"}`} />
+                              <div className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${m.name.includes("Open") || m.name.includes("application") ? "bg-foreground" : "bg-primary"}`} />
                               <div>
-                                <span className={m.name.includes("Open") || m.name.includes("application") ? "text-amber-800 dark:text-amber-300 italic" : "font-medium"}>
+                                <span className={m.name.includes("Open") || m.name.includes("application") ? "text-foreground italic" : "font-medium"}>
                                   {m.name}
                                 </span>
                                 <span className="text-muted-foreground"> — {m.role}</span>
@@ -372,7 +363,7 @@ export default function Partners() {
         {/* ── Organizational Memberships ────────── */}
         <section id="memberships" className="mb-14">
           <h2 className="font-serif text-xl font-semibold mb-2 flex items-center gap-2">
-            <Globe className="h-5 w-5 text-primary" />
+            <Globe className="h-5 w-5 text-muted-foreground" />
             Organizational memberships & affiliations
           </h2>
           <p className="text-sm text-muted-foreground mb-6">
@@ -381,7 +372,7 @@ export default function Partners() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {organizationMemberships.map((org) => (
-              <Card key={org.name} className="hover:border-primary/30 transition-colors" data-testid={`card-org-${org.name.split("—")[0].trim().toLowerCase().replace(/\s+/g, "-")}`}>
+              <Card key={org.name} className="hover:border-foreground/30 transition-colors" data-testid={`card-org-${org.name.split("—")[0].trim().toLowerCase().replace(/\s+/g, "-")}`}>
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <h3 className="font-semibold text-sm leading-tight">{org.name}</h3>
@@ -408,35 +399,35 @@ export default function Partners() {
             {/* Info Column */}
             <div className="lg:col-span-2 space-y-5">
               <h2 className="font-serif text-xl font-semibold flex items-center gap-2">
-                <Handshake className="h-5 w-5 text-primary" />
+                <Handshake className="h-5 w-5 text-muted-foreground" />
                 Become a partner
               </h2>
               <p className="text-sm text-muted-foreground">
                 We welcome partnership inquiries from medical colleges, hospitals, research institutions, professional societies, and government health bodies.
               </p>
 
-              <Card className="pm-ink text-white border-0">
+              <Card className="bg-muted/60">
                 <CardContent className="p-5">
-                  <h3 className="font-semibold mb-3 text-white">Why partner with Project Medicine?</h3>
-                  <ul className="space-y-2 text-sm text-white/90">
+                  <h3 className="font-medium mb-3">Why partner with Project Medicine?</h3>
+                  <ul className="space-y-2 text-sm">
                     <li className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-white/70" />
+                      <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                       <span>Dedicated publication support for your faculty and PG students</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-white/70" />
+                      <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                       <span>Author workshops on research methods and writing</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-white/70" />
+                      <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                       <span>Discounted or waived publication fees</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-white/70" />
+                      <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                       <span>Co-branded research excellence certificates</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-white/70" />
+                      <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                       <span>Help build a credible, open-access journal from the start</span>
                     </li>
                   </ul>
@@ -448,11 +439,11 @@ export default function Partners() {
                   <h3 className="font-semibold text-sm mb-2">Direct contact</h3>
                   <div className="space-y-2 text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">
-                      <Mail className="h-4 w-4 text-primary shrink-0" />
+                      <Mail className="h-4 w-4 text-muted-foreground shrink-0" />
                       <a href="mailto:support@akivahealth.com" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">support@akivahealth.com</a>
                     </div>
                     <div className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-primary shrink-0" />
+                      <MapPin className="h-4 w-4 text-muted-foreground shrink-0" />
                       <span>{JOURNAL.publisherLegal.name}, {JOURNAL.publisherLegal.address}</span>
                     </div>
                   </div>
@@ -465,7 +456,7 @@ export default function Partners() {
               {formSent ? (
                 <Card>
                   <CardContent className="p-12 text-center">
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 mb-4">
+                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted text-muted-foreground mb-4">
                       <CheckCircle className="h-8 w-8" />
                     </div>
                     <h2 className="font-serif text-xl font-semibold mb-2">Inquiry received</h2>
@@ -568,7 +559,7 @@ export default function Partners() {
         <section className="mb-10">
           <Card className="bg-muted/30 border-dashed">
             <CardContent className="p-8 text-center">
-              <Heart className="h-8 w-8 text-primary/40 mx-auto mb-3" />
+              <Heart className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
               <h2 className="font-serif text-lg font-semibold mb-2">Join a Committee or Network</h2>
               <p className="text-sm text-muted-foreground max-w-lg mx-auto mb-4">
                 Project Medicine is building its advisory committees, reviewer panels, and international ambassador network.

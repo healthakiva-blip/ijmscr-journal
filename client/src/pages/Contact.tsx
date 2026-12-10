@@ -1,4 +1,5 @@
 import { JOURNAL } from "@shared/journal";
+import { PageHero } from "@/components/PageShell";
 import { useState } from "react";
 import Layout from "@/components/Layout";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -37,12 +38,7 @@ export default function Contact() {
 
   return (
     <Layout>
-      <section className="journal-gradient dark:journal-gradient-dark text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h1 className="font-serif text-3xl font-semibold mb-2 text-white">Contact us</h1>
-          <p className="text-white/80">Get in touch with the Project Medicine editorial office</p>
-        </div>
-      </section>
+      <PageHero title="Contact us" lead="Get in touch with the Project Medicine editorial office" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
         <div className="grid lg:grid-cols-3 gap-8">
@@ -51,7 +47,7 @@ export default function Contact() {
             <Card>
               <CardContent className="p-5 space-y-4">
                 <div className="flex items-start gap-3">
-                  <Mail className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                  <Mail className="h-5 w-5 text-muted-foreground mt-0.5 shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">Email</h3>
                     <a href="mailto:support@akivahealth.com" className="inline-block py-0.5 text-sm text-primary hover:underline">
@@ -63,7 +59,7 @@ export default function Contact() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Phone className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                  <Phone className="h-5 w-5 text-muted-foreground mt-0.5 shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">WhatsApp</h3>
                     <a href="https://wa.me/917801009912" className="inline-block py-0.5 text-sm text-primary hover:underline" target="_blank" rel="noopener noreferrer">
@@ -75,7 +71,7 @@ export default function Contact() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                  <MapPin className="h-5 w-5 text-muted-foreground mt-0.5 shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">Publisher</h3>
                     <p className="text-sm text-muted-foreground">
@@ -85,7 +81,7 @@ export default function Contact() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Globe className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                  <Globe className="h-5 w-5 text-muted-foreground mt-0.5 shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">Website</h3>
                     <a href={JOURNAL.publisherUrl} className="inline-block py-0.5 text-sm text-primary hover:underline" target="_blank" rel="noopener noreferrer">
@@ -96,10 +92,10 @@ export default function Contact() {
               </CardContent>
             </Card>
 
-            <Card className="pm-ink text-white border-0">
+            <Card className="bg-muted/60">
               <CardContent className="p-5">
                 <h3 className="font-semibold mb-2">Manuscript status</h3>
-                <p className="text-sm text-white">
+                <p className="text-sm text-muted-foreground">
                   To check the status of your submitted manuscript, email us with your Manuscript ID 
                   (e.g., PM-2027-001) at support@akivahealth.com
                 </p>

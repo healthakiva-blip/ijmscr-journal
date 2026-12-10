@@ -1,23 +1,12 @@
 import { Link } from "wouter";
+import { PageHero } from "@/components/PageShell";
 import { prefersReducedMotion } from "@/lib/motion";
 import Layout from "@/components/Layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
-  Shield,
-  Eye,
-  Unlock,
-  Copyright,
-  FileWarning,
-  AlertTriangle,
-  Database,
-  HardDrive,
-  Bot,
-  ArrowRight,
-  CheckCircle2,
-  ExternalLink,
-  BookOpen,
+  Shield, Eye, Unlock, Copyright, FileWarning, AlertTriangle, Database, HardDrive, Bot, ArrowRight, CheckCircle2, ExternalLink,
 } from "lucide-react";
 
 /* ──────────────────────────────────────────────
@@ -30,9 +19,9 @@ const hubCards = [
     href: "/ethics",
     badge: "COPE Compliant",
     desc: "Comprehensive ethical framework covering duties of editors, reviewers, and authors; plagiarism policy; retraction guidelines; AI policy; and complaint procedures.",
-    color: "border-blue-200 dark:border-blue-800",
-    iconColor: "text-blue-600 dark:text-blue-400",
-    bgColor: "bg-blue-50 dark:bg-blue-950/20",
+    color: "border-border",
+    iconColor: "text-muted-foreground",
+    bgColor: "bg-card",
   },
   {
     icon: Eye,
@@ -40,9 +29,9 @@ const hubCards = [
     href: "/peer-review",
     badge: "Double-Blind",
     desc: "Step-by-step overview of Project Medicine's double-blind peer review workflow, reviewer selection criteria, reviewer guidelines, and the appeal process.",
-    color: "border-violet-200 dark:border-violet-800",
-    iconColor: "text-violet-600 dark:text-violet-400",
-    bgColor: "bg-violet-50 dark:bg-violet-950/20",
+    color: "border-border",
+    iconColor: "text-muted-foreground",
+    bgColor: "bg-card",
   },
 ];
 
@@ -53,8 +42,8 @@ function OpenAccessPolicy() {
   return (
     <section id="open-access" className="scroll-mt-24">
       <div className="flex items-center gap-3 mb-5">
-        <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/20">
-          <Unlock className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+        <div className="p-2 rounded-lg bg-card">
+          <Unlock className="h-5 w-5 text-muted-foreground" />
         </div>
         <div>
           <h2 className="font-serif text-xl font-semibold">Open Access Policy</h2>
@@ -63,7 +52,7 @@ function OpenAccessPolicy() {
       </div>
       <Card>
         <CardContent className="p-5 space-y-4 text-sm text-muted-foreground leading-relaxed">
-          <div className="bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800 rounded-lg p-4">
+          <div className="bg-card border border-border rounded-lg p-4">
             <p className="text-foreground leading-relaxed">
               This is an open access journal which means that all content is freely available
               without charge to the user or his/her institution. Users are allowed to read,
@@ -72,7 +61,7 @@ function OpenAccessPolicy() {
               from the publisher or the author. This is in accordance with the{" "}
               <a
                 href="https://www.budapestopenaccessinitiative.org/read/"
-                className="text-emerald-700 dark:text-emerald-400 underline underline-offset-2"
+                className="text-foreground underline underline-offset-2"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -121,8 +110,8 @@ function CopyrightPolicy() {
   return (
     <section id="copyright" className="scroll-mt-24">
       <div className="flex items-center gap-3 mb-5">
-        <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/20">
-          <Copyright className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+        <div className="p-2 rounded-lg bg-card">
+          <Copyright className="h-5 w-5 text-muted-foreground" />
         </div>
         <div>
           <h2 className="font-serif text-xl font-semibold">Copyright & Licensing</h2>
@@ -142,7 +131,7 @@ function CopyrightPolicy() {
           </div>
           <div>
             <h3 className="font-semibold text-foreground mb-2">Creative Commons Attribution 4.0 International (CC BY 4.0)</h3>
-            <div className="bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+            <div className="bg-card border border-border rounded-lg p-4">
               <p className="mb-3">
                 All articles published in Project Medicine are licensed under the{" "}
                 <a
@@ -161,7 +150,7 @@ function CopyrightPolicy() {
                   { right: "Adapt", desc: "Remix, transform, and build upon the material for any purpose, even commercially." },
                 ].map((item) => (
                   <li key={item.right} className="flex gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
                     <span><strong className="text-foreground">{item.right}:</strong> {item.desc}</span>
                   </li>
                 ))}
@@ -197,8 +186,8 @@ function PlagiarismPolicySummary() {
   return (
     <section id="plagiarism" className="scroll-mt-24">
       <div className="flex items-center gap-3 mb-5">
-        <div className="p-2 rounded-lg bg-red-50 dark:bg-red-950/20">
-          <FileWarning className="h-5 w-5 text-red-600 dark:text-red-400" />
+        <div className="p-2 rounded-lg bg-card">
+          <FileWarning className="h-5 w-5 text-muted-foreground" />
         </div>
         <div>
           <h2 className="font-serif text-xl font-semibold">Plagiarism Policy</h2>
@@ -220,9 +209,9 @@ function PlagiarismPolicySummary() {
             </a>{" "}
             and/or Turnitin before peer review.
           </p>
-          <div className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg p-4">
+          <div className="bg-card border border-border rounded-lg p-4">
             <div className="flex items-center gap-2 mb-2">
-              <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+              <AlertTriangle className="h-4 w-4 text-muted-foreground" />
               <p className="font-semibold text-foreground text-sm">Maximum Similarity: 15%</p>
             </div>
             <p className="text-xs">
@@ -264,8 +253,8 @@ function ConflictOfInterestPolicy() {
   return (
     <section id="conflict-of-interest" className="scroll-mt-24">
       <div className="flex items-center gap-3 mb-5">
-        <div className="p-2 rounded-lg bg-orange-50 dark:bg-orange-950/20">
-          <AlertTriangle className="h-5 w-5 text-orange-600 dark:text-orange-400" />
+        <div className="p-2 rounded-lg bg-card">
+          <AlertTriangle className="h-5 w-5 text-muted-foreground" />
         </div>
         <div>
           <h2 className="font-serif text-xl font-semibold">Conflict of Interest Policy</h2>
@@ -333,8 +322,8 @@ function DataSharingPolicy() {
   return (
     <section id="data-sharing" className="scroll-mt-24">
       <div className="flex items-center gap-3 mb-5">
-        <div className="p-2 rounded-lg bg-cyan-50 dark:bg-cyan-950/20">
-          <Database className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
+        <div className="p-2 rounded-lg bg-card">
+          <Database className="h-5 w-5 text-muted-foreground" />
         </div>
         <div>
           <h2 className="font-serif text-xl font-semibold">Data Sharing Policy</h2>
@@ -424,13 +413,13 @@ function DigitalPreservationPolicy() {
                 "Article metadata is openly available for harvesting through OAI-PMH (Dublin Core), RSS and a public sitemap.",
               ].map((item, i) => (
                 <li key={i} className="flex gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg p-4">
+          <div className="bg-card border border-border rounded-lg p-4">
             <p className="font-semibold text-foreground text-sm mb-2">Planned: Third-Party Archival</p>
             <p className="text-xs leading-relaxed">
               Project Medicine plans to register with recognised digital preservation networks including{" "}
@@ -475,8 +464,8 @@ function GenerativeAIPolicy() {
   return (
     <section id="generative-ai" className="scroll-mt-24">
       <div className="flex items-center gap-3 mb-5">
-        <div className="p-2 rounded-lg bg-purple-50 dark:bg-purple-950/20">
-          <Bot className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+        <div className="p-2 rounded-lg bg-card">
+          <Bot className="h-5 w-5 text-muted-foreground" />
         </div>
         <div>
           <h2 className="font-serif text-xl font-semibold">Generative AI Policy</h2>
@@ -490,7 +479,7 @@ function GenerativeAIPolicy() {
             organisations (2024–2025), Project Medicine has adopted a clear policy on the use of generative
             artificial intelligence (AI) tools in the preparation and review of manuscripts.
           </p>
-          <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
+          <div className="bg-card border border-border rounded-lg p-4">
             <p className="font-semibold text-foreground text-sm mb-2">AI Cannot Be Listed as an Author</p>
             <p className="text-xs">
               AI tools (including but not limited to ChatGPT, Claude, Gemini, Copilot, and similar
@@ -560,47 +549,23 @@ export default function Policies() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="journal-gradient dark:journal-gradient-dark text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-start gap-4">
-            <BookOpen className="h-10 w-10 text-white/80 shrink-0 mt-1" />
-            <div>
-              <Badge className="bg-white/20 text-white border-white/30 mb-3 hover:bg-white/25">
-                Journal Policies
-              </Badge>
-              <h1 className="font-serif text-3xl sm:text-4xl font-semibold mb-3 text-white">
-                Policies & Guidelines
-              </h1>
-              <p className="text-white/80 text-sm sm:text-base max-w-2xl leading-relaxed">
-                Project Medicine's complete policy framework — covering publication ethics, peer review,
-                open access, copyright, plagiarism, data sharing, and digital preservation —
-                meeting COPE, DOAJ, Scopus, PMC, and ISSN requirements.
-              </p>
-              <div className="flex flex-wrap gap-2 mt-4">
-                {["COPE", "DOAJ", "Scopus", "PMC", "ISSN", "ICMJE"].map((org) => (
-                  <Badge key={org} className="bg-white/15 text-white border-white/25 text-xs hover:bg-white/20">
-                    {org}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero eyebrow="Journal Policies" title="Policies & Guidelines" lead="Project Medicine's complete policy framework — covering publication ethics, peer review, open access, copyright, plagiarism, data sharing, and digital preservation — meeting COPE, DOAJ, Scopus, PMC, and ISSN requirements.">
+          <p className="mt-6 pm-mono text-xs text-muted-foreground">{["COPE", "DOAJ", "Scopus", "PMC", "ISSN", "ICMJE"].join(" · ")}</p>
+      </PageHero>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-12">
 
         {/* Quick navigation */}
         <nav aria-label="Policy sections" data-testid="policies-quicknav">
-          <p className="text-xs text-muted-foreground mb-2 font-medium uppercase tracking-wide">
-            Quick Navigation
+          <p className="text-xs text-muted-foreground mb-2 font-medium">
+            Quick navigation
           </p>
           <div className="flex flex-wrap gap-2">
             {quickNavItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollTo(item.id)}
-                className="text-xs px-3 py-1.5 rounded-full border border-border hover:border-primary hover:text-primary hover:bg-primary/5 transition-colors text-muted-foreground"
+                className="text-xs px-3 py-1.5 rounded-full border border-border hover:border-primary hover:text-primary hover:bg-muted/60 transition-colors text-muted-foreground"
                 data-testid={`quicknav-${item.id}`}
               >
                 {item.label}

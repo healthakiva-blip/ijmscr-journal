@@ -24,7 +24,7 @@ function EditorCard({ e }: { e: Editor }) {
       {e.photo ? (
         <img src={e.photo} alt="" width={64} height={64} loading="lazy" decoding="async" className="h-16 w-16 rounded-full object-cover border" />
       ) : (
-        <div className="h-16 w-16 rounded-full bg-primary/10 grid place-items-center shrink-0"><UserRound className="h-7 w-7 text-primary" /></div>
+        <div className="h-16 w-16 rounded-full bg-muted grid place-items-center shrink-0"><UserRound className="h-7 w-7 text-muted-foreground" /></div>
       )}
       <div className="min-w-0">
         <div className="pm-eyebrow text-primary">{e.role}{e.section && e.section !== "All sections" ? ` · ${e.section}` : ""}</div>
@@ -57,7 +57,7 @@ function ApplyForm() {
     }
   };
   if (done) {
-    return <div className="rounded-2xl border p-8 text-center"><CheckCircle2 className="h-8 w-8 text-primary mx-auto mb-3" /><h3 className="font-serif text-xl font-semibold">Application received</h3><p className="text-sm text-muted-foreground mt-1">The editorial office will verify your details and reply by email.</p></div>;
+    return <div className="rounded-2xl border p-8 text-center"><CheckCircle2 className="h-8 w-8 text-muted-foreground mx-auto mb-3" /><h3 className="font-serif text-xl font-semibold">Application received</h3><p className="text-sm text-muted-foreground mt-1">The editorial office will verify your details and reply by email.</p></div>;
   }
   return (
     <form onSubmit={onSubmit} className="rounded-2xl border p-6 grid sm:grid-cols-2 gap-4">

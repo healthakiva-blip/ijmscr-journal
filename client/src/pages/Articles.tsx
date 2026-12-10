@@ -1,6 +1,5 @@
-import Seam from "@/components/motion/Seam";
 import { useMemo, useState, useEffect } from "react";
-import Ecg from "@/components/vfx/Ecg";
+import { PageHero } from "@/components/PageShell";
 import { Link, useSearch, useLocation } from "wouter";
 import Layout from "@/components/Layout";
 import ArticleCard from "@/components/ArticleCard";
@@ -21,7 +20,7 @@ function FilterGroup({
             key={o.value || "all"}
             onClick={() => onChange(o.value)}
             className={`w-full flex items-center justify-between rounded-md px-2.5 py-1.5 text-sm text-left transition-colors ${
-              value === o.value ? "bg-primary/10 text-primary font-medium" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              value === o.value ? "bg-muted text-primary font-medium" : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
             <span className="truncate">{o.label}</span>
@@ -73,29 +72,22 @@ export default function Articles() {
 
   return (
     <Layout>
-      <section className="pm-ink pm-grain text-white overflow-hidden isolate">
-        <div className="pm-mesh" aria-hidden="true" />
-        <Ecg className="absolute bottom-0 left-0 w-full h-8 opacity-60 pointer-events-none" beats={12} />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-          <div className="pm-eyebrow text-sky-200 mb-3">Articles</div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-6">Browse published research</h1>
+      <PageHero eyebrow="Articles" title="Browse published research">
           <form
-            className="flex items-center gap-2 rounded-xl bg-white/[0.06] ring-1 ring-white/15 p-1.5 max-w-2xl focus-within:ring-sky-200/60"
+            role="search" className="mt-8 flex items-center gap-2 rounded-[10px] border bg-card p-1.5 max-w-2xl transition-colors duration-fast focus-within:border-foreground/40"
             onSubmit={(e) => { e.preventDefault(); setParam("q", q.trim()); }}
           >
-            <Search className="h-4 w-4 text-white/50 ml-3" />
+            <Search className="h-4 w-4 text-muted-foreground ml-3" aria-hidden="true" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Title, author, keyword or DOI"
-              className="flex-1 bg-transparent text-sm text-white placeholder:text-white/40 outline-none py-2"
+              aria-label="Search articles" className="flex-1 bg-transparent text-[15px] placeholder:text-muted-foreground outline-none py-2"
               data-testid="input-archive-search"
             />
-            <Button type="submit" size="sm" className="rounded-lg">Search</Button>
+            <Button type="submit" size="sm">Search</Button>
           </form>
-        </div>
-      </section>
-      <Seam from="inkBottom" to="page" />
+        </PageHero>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid lg:grid-cols-[240px_1fr] gap-10">
         <aside className={`${showFilters ? "block" : "hidden"} lg:block space-y-7`}>
@@ -136,7 +128,7 @@ export default function Articles() {
             )}
             {activeFilters.map(([key, label]) => (
               <button key={key} onClick={() => setParam(key, "")}
-                className="text-xs rounded-full bg-primary/10 text-primary px-2.5 py-1 flex items-center gap-1 hover:bg-primary/20">
+                className="text-xs rounded-full bg-muted text-primary px-2.5 py-1 flex items-center gap-1 hover:bg-muted">
                 {label} <X className="h-3 w-3" />
               </button>
             ))}
@@ -148,7 +140,7 @@ export default function Articles() {
             </div>
           ) : ARTICLES.length === 0 ? (
             <div className="rounded-2xl border border-dashed p-12 text-center pm-grid-light">
-              <FileSearch className="h-8 w-8 text-primary mx-auto mb-4" />
+              <FileSearch className="h-8 w-8 text-muted-foreground mx-auto mb-4" />
               <h2 className="font-serif text-2xl font-semibold mb-2">Volume 1 is in production</h2>
               <p className="text-muted-foreground max-w-lg mx-auto mb-6">
                 The first peer-reviewed articles will appear here as soon as they are published. Submissions remain open in every specialty.
