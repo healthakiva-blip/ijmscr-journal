@@ -22,13 +22,14 @@ export default defineConfig({
           if (id.includes("node_modules/react") || id.includes("node_modules/scheduler")) return "react";
           if (id.includes("node_modules/@radix-ui")) return "radix";
           if (id.includes("node_modules/lucide-react")) return "icons";
-          if (id.includes("node_modules/gsap") || id.includes("node_modules/@gsap")) return "motion";
+          // The whole motion runtime ships as its own chunk so its size can be held to the budget (MOTION.md)
+          if (/client\/src\/(lib\/motion|components\/motion\/|components\/vfx\/useCanvasLoop)/.test(id)) return "motion";
         },
       },
     },
   },
   ssr: {
-    noExternal: ["wouter", "lucide-react", "gsap", "@gsap/react"],
+    noExternal: ["wouter", "lucide-react"],
   },
   server: {
     fs: { strict: true, deny: ["**/.*"] },

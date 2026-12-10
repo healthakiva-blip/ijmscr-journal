@@ -1,3 +1,4 @@
+import Count from "@/components/motion/Count";
 import { Link } from "wouter";
 import PageShell, { Section } from "@/components/PageShell";
 import { JOURNAL } from "@shared/journal";
@@ -16,15 +17,15 @@ export default function Fees() {
       updated="December 2026"
     >
       <Section id="apc" title="Article processing charge">
-        <div className="grid sm:grid-cols-3 gap-4 not-prose">
-          {[
-            ["Submission & review", usd(f.submissionFee), "No fee to submit or to be reviewed"],
-            ["Standard APC", usd(f.standard), "Charged only after acceptance"],
-            ["Partner institutions", usd(f.partnerInstitution), "Flat fee for partnered medical colleges"],
-          ].map(([k, v, d]) => (
+        <div data-stats className="grid sm:grid-cols-3 gap-4 not-prose">
+          {([
+            ["Submission & review", f.submissionFee, "No fee to submit or to be reviewed"],
+            ["Standard APC", f.standard, "Charged only after acceptance"],
+            ["Partner institutions", f.partnerInstitution, "Flat fee for partnered medical colleges"],
+          ] as const).map(([k, v, d]) => (
             <div key={k} className="rounded-xl border p-5">
               <div className="pm-eyebrow text-muted-foreground">{k}</div>
-              <div className="font-serif text-3xl font-semibold mt-1">{v}</div>
+              <div className="font-serif text-3xl font-semibold mt-1"><Count value={v} prefix="US$" /></div>
               <div className="text-sm text-muted-foreground mt-1">{d}</div>
             </div>
           ))}

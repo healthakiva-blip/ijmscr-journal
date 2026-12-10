@@ -131,7 +131,7 @@ export default function ImagingLab() {
       <div className="relative aspect-[4/3] sm:aspect-[16/10]">
         <canvas
           ref={canvasRef}
-          className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${state === "ready" ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 h-full w-full transition-opacity duration-slow ${state === "ready" ? "opacity-100" : "opacity-0"}`}
           aria-label="Interactive MRI viewer. Drag to rotate the 3D view or move the crosshair in the slice views."
           onPointerDown={() => setSpin(false)}
         />
@@ -144,7 +144,7 @@ export default function ImagingLab() {
               </figure>
             ))}
             <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-black/70 via-black/20 to-transparent">
-              <Button size="lg" onClick={open} disabled={state === "loading"} className="gap-2 bg-white text-[hsl(222_42%_12%)] hover:bg-white/90 pm-shine" data-magnetic>
+              <Button size="lg" onClick={open} disabled={state === "loading"} className="gap-2 bg-white text-[hsl(222_42%_12%)] hover:bg-white/90 pm-shine">
                 {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
                 {state === "loading" ? "Loading the scan…" : state === "error" ? "Try again" : "Open the 3D scan"}
               </Button>

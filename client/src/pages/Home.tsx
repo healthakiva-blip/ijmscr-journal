@@ -1,3 +1,4 @@
+import Seam from "@/components/motion/Seam";
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import Layout from "@/components/Layout";
@@ -15,6 +16,8 @@ import ImagingLab from "@/components/ImagingLab";
 import SpecialtyRibbon from "@/components/art/SpecialtyRibbon";
 import VolumeCover from "@/components/art/VolumeCover";
 import Bojagi from "@/components/art/Bojagi";
+import Count from "@/components/motion/Count";
+import CopyEndpoint from "@/components/motion/CopyEndpoint";
 import {
   Search, Send, ArrowRight, ScanSearch, Scale, BookOpenCheck, FileCode2, Fingerprint,
   Network, FileText, Globe2, CircleDashed, CheckCircle2, Users, MapPin, BadgePercent,
@@ -29,10 +32,10 @@ const PIPELINE = [
 ];
 
 const usd = (n: number) => `US$${n.toLocaleString("en-US")}`;
-const FACTS: Array<{ term: string; value: string; note?: string }> = [
-  { term: "To submit", value: usd(JOURNAL.fees.submissionFee) },
-  { term: "Publication fee", value: usd(JOURNAL.fees.standard), note: "Charged only after acceptance. Waivers by World Bank income group." },
-  { term: "Partner institutions", value: usd(JOURNAL.fees.partnerInstitution), note: "Flat fee for authors from partnered medical colleges." },
+const FACTS: Array<{ term: string; value: string; amount?: number; note?: string }> = [
+  { term: "To submit", value: usd(JOURNAL.fees.submissionFee), amount: JOURNAL.fees.submissionFee },
+  { term: "Publication fee", value: usd(JOURNAL.fees.standard), amount: JOURNAL.fees.standard, note: "Charged only after acceptance. Waivers by World Bank income group." },
+  { term: "Partner institutions", value: usd(JOURNAL.fees.partnerInstitution), amount: JOURNAL.fees.partnerInstitution, note: "Flat fee for authors from partnered medical colleges." },
   { term: "Peer review", value: "Double-blind" },
   { term: "Licence", value: JOURNAL.license.name },
 ];
@@ -114,10 +117,10 @@ export default function Home() {
             </form>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" className="gap-2 bg-white text-[hsl(222_42%_12%)] hover:bg-white/90 pm-shine" onClick={() => navigate("/submit")} data-testid="button-submit-hero" data-magnetic>
+              <Button size="lg" className="gap-2 bg-white text-[hsl(222_42%_12%)] hover:bg-white/90 pm-shine" onClick={() => navigate("/submit")} data-testid="button-submit-hero">
                 <Send className="h-4 w-4" aria-hidden="true" /> Submit a manuscript
               </Button>
-              <Button size="lg" variant="outline" className="gap-2 bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white" onClick={() => navigate("/guidelines")} data-magnetic>
+              <Button size="lg" variant="outline" className="gap-2 bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white" onClick={() => navigate("/guidelines")}>
                 Author guidelines <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
@@ -131,11 +134,13 @@ export default function Home() {
         {/* Journal at a glance */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
           <h2 className="sr-only">The journal at a glance</h2>
-          <dl className="grid grid-cols-2 md:grid-cols-5 rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-md divide-x divide-white/10 overflow-hidden">
+          <dl data-stats className="grid grid-cols-2 md:grid-cols-5 rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-md divide-x divide-white/10 overflow-hidden">
             {FACTS.map((f) => (
               <div key={f.term} className="p-4 sm:p-5">
                 <dt className="text-xs text-white/60">{f.term}</dt>
-                <dd className="font-serif text-xl sm:text-2xl font-semibold mt-1 text-white">{f.value}</dd>
+                <dd className="font-serif text-xl sm:text-2xl font-semibold mt-1 text-white">
+                  {f.amount !== undefined ? <Count value={f.amount} prefix="US$" /> : f.value}
+                </dd>
               </div>
             ))}
           </dl>
@@ -147,25 +152,40 @@ export default function Home() {
         <Ecg className="absolute bottom-0 left-0 w-full h-10 opacity-70 pointer-events-none" beats={14} />
       </section>
 
+      <Seam from="inkBottom" to="page" />
+
       {/* ── Specialty ribbon (kinetic type) ─────────────────── */}
-      <SpecialtyRibbon className="py-5 border-b" />
+      <SpecialtyRibbon className="py-5" />
 
       {/* ── How publication works ───────────────────────────── */}
-      <section className="border-b bg-card">
+      <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 pm-indexed" data-index="01">
           <h2 className="pm-eyebrow text-muted-foreground mb-6 pm-rule-label">From submission to publication</h2>
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-0">
-            {PIPELINE.map((p, i) => (
-              <li key={p.step} className={`lg:px-6 ${i === 0 ? "lg:pl-0" : "lg:border-l"}`} data-reveal>
-                <div className="flex items-center gap-3">
-                  <MediGlyph icon={p.icon} hue={p.hue} size="sm" />
-                  <span className="pm-mono text-xs text-primary">{p.step}</span>
-                </div>
-                <div className="font-serif text-lg font-semibold mt-3">{p.label}</div>
-                <p className="text-sm text-muted-foreground mt-1">{p.note}</p>
-              </li>
-            ))}
-          </ol>
+          <div data-draw className="relative">
+            {/* The connector: one SVG line drawn left to right (transform: scaleX), nodes settle onto it in order */}
+            <svg className="pm-connector hidden lg:block absolute left-0 right-0 top-[15px] h-[2px] w-full" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="pm-pipe" gradientUnits="userSpaceOnUse" x1="0" x2="100" y1="0" y2="0">
+                  <stop offset="0" style={{ stopColor: "hsl(205 80% 55%)" }} /><stop offset="0.5" style={{ stopColor: "hsl(var(--primary))" }} /><stop offset="1" style={{ stopColor: "hsl(150 55% 45%)" }} />
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="1" x2="100" y2="1" stroke="url(#pm-pipe)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <ol className="relative grid sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-0">
+              {PIPELINE.map((p, i) => (
+                <li key={p.step} className={`lg:px-6 ${i === 0 ? "lg:pl-0" : ""}`}>
+                  <div className="flex items-center gap-3">
+                    <span className="pm-node relative z-10 rounded-[10px] ring-4 ring-background"><MediGlyph icon={p.icon} hue={p.hue} size="sm" /></span>
+                    <span className="pm-mono text-xs text-primary bg-background pr-2">{p.step}</span>
+                  </div>
+                  <div className="pm-step">
+                    <div className="font-serif text-lg font-semibold mt-3">{p.label}</div>
+                    <p className="text-sm text-muted-foreground mt-1">{p.note}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -174,7 +194,7 @@ export default function Home() {
         <section className="pt-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="pm-eyebrow text-primary mb-2">Editor's picks</div>
-            <h2 data-split className="font-serif text-3xl font-semibold mb-8">Highlighted research</h2>
+            <h2 className="font-serif text-3xl font-semibold mb-8">Highlighted research</h2>
             <div className="grid md:grid-cols-3 gap-5">{featured.map((a) => <ArticleCard key={a.slug} article={a} />)}</div>
           </div>
         </section>
@@ -186,7 +206,7 @@ export default function Home() {
           <div className="flex items-end justify-between mb-8 gap-4">
             <div>
               <div className="pm-eyebrow text-primary mb-2">Latest</div>
-              <h2 data-split className="font-serif text-3xl font-semibold">New articles</h2>
+              <h2 className="font-serif text-3xl font-semibold">New articles</h2>
             </div>
             {ARTICLES.length > 0 && (
               <Link href="/articles" className="text-sm text-primary flex items-center gap-1 hover:gap-2 transition-all">
@@ -218,7 +238,7 @@ export default function Home() {
                   Submissions are open across all medical and surgical specialties. Authors of the inaugural articles
                   become the founding contributors of the journal's permanent record.
                 </p>
-                <Button onClick={() => navigate("/submit")} className="gap-2" data-magnetic><Send className="h-4 w-4" /> Submit to Volume 1</Button>
+                <Button onClick={() => navigate("/submit")} className="gap-2"><Send className="h-4 w-4" /> Submit to Volume 1</Button>
               </div>
             </div>
           )}
@@ -226,17 +246,17 @@ export default function Home() {
       </section>
 
       {/* ── Specialties ─────────────────────────────────────── */}
-      <section className="py-20 border-y bg-card">
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pm-indexed" data-index="02">
           <div className="pm-eyebrow text-primary mb-2">Scope</div>
-          <h2 data-split className="font-serif text-3xl font-semibold mb-2">Every specialty, one journal</h2>
+          <h2 className="font-serif text-3xl font-semibold mb-2">Every specialty, one journal</h2>
           <p className="text-muted-foreground mb-10 max-w-2xl">From primary care to super-specialty surgery. Browse by field or submit work from any discipline not listed here.</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {SPECIALTIES.map((s) => {
               const n = ARTICLES.filter((a) => a.specialty === s.name).length;
               return (
                 <Link key={s.name} href={`/articles?specialty=${encodeURIComponent(s.name)}`} data-reveal
-                  className="group pm-lift pm-spot flex items-center gap-3 rounded-xl border bg-background px-4 py-3.5">
+                  className="group pm-lift flex items-center gap-3 rounded-xl border bg-background px-4 py-3.5">
                   <MediGlyph icon={s.icon} hue={SPECIALTY_HUES[s.name] ?? 205} />
                   <span className="text-sm font-medium leading-tight flex-1">{s.name}</span>
                   {n > 0 && <span className="pm-mono text-[11px] text-muted-foreground">{n}</span>}
@@ -249,12 +269,13 @@ export default function Home() {
 
 
       {/* ── Global reach: dotted WebGL globe that unrolls into a map ── */}
+      <Seam from="page" to="inkTop" />
       <section className="relative pm-ink pm-grain text-white overflow-hidden isolate" aria-labelledby="global-title">
         <div className="pm-mesh" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <div className="pm-eyebrow text-sky-200 mb-3">Global health</div>
-            <h2 id="global-title" data-split className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-5 leading-tight">
+            <h2 id="global-title" className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-5 leading-tight">
               Written anywhere. Read everywhere.
             </h2>
             <p className="text-white/70 max-w-xl mb-8 leading-relaxed">
@@ -279,17 +300,17 @@ export default function Home() {
           <div className="relative mx-auto w-full max-w-[560px]">
             <div className="pm-orbit" aria-hidden="true" />
             <GlobeScene className="w-full" />
-            <p className="mt-2 text-center text-xs text-white/55">Drag to spin the globe. It unrolls into a map as you scroll.</p>
+            <p className="mt-2 text-center text-xs text-white/55">Drag to turn the globe.</p>
           </div>
         </div>
       </section>
 
       {/* ── Imaging lab: a real MRI volume, loaded on request ───── */}
-      <section className="relative pm-ink pm-grain text-white overflow-hidden isolate border-t border-white/10" aria-labelledby="imaging-title">
+      <section className="relative pm-ink pm-grain text-white overflow-hidden isolate" aria-labelledby="imaging-title">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-4">
             <div className="pm-eyebrow text-sky-200 mb-3">Imaging, in the browser</div>
-            <h2 id="imaging-title" data-split className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-5 leading-tight">
+            <h2 id="imaging-title" className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-5 leading-tight">
               Figures you can turn over in your hands.
             </h2>
             <p className="text-white/70 leading-relaxed mb-4">
@@ -306,13 +327,14 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <Seam from="inkBottom" to="page" />
 
       {/* ── Discoverability stack ───────────────────────────── */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center pm-indexed" data-index="03">
           <div>
             <div className="pm-eyebrow text-primary mb-2">Infrastructure</div>
-            <h2 data-split className="font-serif text-3xl font-semibold mb-4">Built so your work gets found</h2>
+            <h2 className="font-serif text-3xl font-semibold mb-4">Built so your work gets found</h2>
             <p className="text-muted-foreground mb-8">
               Publishing is only half the job. Each article ships with the machine-readable metadata that search engines,
               citation databases and indexers rely on.
@@ -327,43 +349,39 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <div className="pm-spot rounded-lg border bg-card p-6" data-reveal>
+          <div className="rounded-lg border bg-card p-6" data-reveal>
             <h3 className="font-serif text-xl font-semibold mb-1">Machine access</h3>
             <p className="text-sm text-muted-foreground mb-5">Open endpoints that indexers and reference managers can read directly.</p>
             <ul className="divide-y text-sm">
-              {MACHINE.map((m) => (
-                <li key={m.href} className="py-3 flex items-baseline justify-between gap-4">
-                  <a href={m.href} className="pm-mono text-primary hover:underline underline-offset-4">{m.label}</a>
-                  <span className="text-muted-foreground text-right">{m.note}</span>
-                </li>
-              ))}
+              {MACHINE.map((m) => <CopyEndpoint key={m.href} {...m} />)}
             </ul>
           </div>
         </div>
       </section>
 
       {/* ── Indexing roadmap ────────────────────────────────── */}
-      <section className="py-20 border-y bg-card">
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-3 gap-10 pm-indexed" data-index="04">
           <div>
             <div className="pm-eyebrow text-primary mb-2">Transparency</div>
-            <h2 data-split className="font-serif text-3xl font-semibold mb-4">Indexing roadmap</h2>
+            <h2 className="font-serif text-3xl font-semibold mb-4">Indexing roadmap</h2>
             <p className="text-muted-foreground">
               We list exactly where the journal stands with each database. Statuses change here only when an index
               has actually accepted the journal.
             </p>
           </div>
-          <div className="lg:col-span-2 rounded-lg border bg-background divide-y">
+          <div data-wipe className="lg:col-span-2 rounded-lg border bg-background divide-y">
             {ROADMAP.map((r) => {
               const s = STATUS_STYLE[r.status];
               return (
-                <div key={r.name} className="flex items-center gap-4 px-5 py-4" data-reveal>
-                  <s.Icon className={`h-4 w-4 shrink-0 ${s.cls}`} />
+                <div key={r.name} data-wipe-item className="flex items-center gap-4 px-5 py-4">
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-medium">{r.name}</div>
                     <div className="text-xs text-muted-foreground">{r.when}</div>
                   </div>
-                  <span className={`text-xs font-semibold ${s.cls}`}>{s.label}</span>
+                  <span className={`pm-wipe items-center gap-1.5 text-xs font-semibold ${s.cls}`}>
+                    <s.Icon className="h-4 w-4 shrink-0" aria-hidden="true" /> {s.label}
+                  </span>
                 </div>
               );
             })}
@@ -398,7 +416,7 @@ export default function Home() {
             </div>
             <div className="lg:col-span-2">
               <Globe2 className="h-6 w-6 text-sky-200 mb-4" aria-hidden="true" />
-              <h2 data-split className="font-serif text-3xl font-semibold text-white mb-3">Help build a journal the world can rely on</h2>
+              <h2 className="font-serif text-3xl font-semibold text-white mb-3">Help build a journal the world can rely on</h2>
               <p className="text-white/65 max-w-2xl">
                 We are recruiting section editors and peer reviewers in every specialty and region. Experienced
                 clinicians and researchers with an indexed publication record are invited to apply.

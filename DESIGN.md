@@ -61,11 +61,9 @@ All text pairs meet WCAG 2.1 AA (4.5:1) in both modes; verified with axe on ever
 
 ## Motion
 
-- Library: GSAP with ScrollTrigger, registered once on the client.
-- Reveal: opacity 0→1, y 12px→0, 350ms, `power1.out`, start at `top 88%`, once.
-- Elements are only hidden by JavaScript after mount, so server-rendered HTML is always visible.
-- `prefers-reduced-motion: reduce` disables all reveals and transitions.
-- Page transitions: the browser View Transitions API where supported, 200ms cross-fade.
+Motion is specified in **MOTION.md** (tokens, where each animation is used, spectacles, QA checklist). In short:
+one `--ease-out` curve, durations from `--dur-fast` / `--dur-med` / `--dur-slow` / `--dur-count`, transform and
+opacity only, no animation libraries, and nothing moves for `prefers-reduced-motion`.
 
 ## Cinematic layer (added December 2026 at the publisher's request)
 
@@ -76,23 +74,21 @@ The home hero, page banners, the submission banner and the footer carry a calm c
 - **Atmosphere:** film grain, soft light pools and a slow gradient mesh. Gradient text is used once, in the hero line.
 - **Glyph tiles:** small glossy icon tiles (`MediGlyph`) act as the site's emoji for specialties, workflow steps and
   submission steps. They are SVG, decorative and hidden from screen readers.
-- **Anime-style scene cuts:** page changes pull the old page back and wipe the new one in on a diagonal (View
-  Transitions API). Sections rise in with an expo ease.
+- **Page changes and reveals:** superseded by MOTION.md (a token-timed cross-fade; sections rise 12px on the
+  shared ease-out curve). The ambient drifts, ECG pulse and button light sweep were removed in the motion rebuild.
 - **Limits:** canvases pause off screen and in hidden tabs, draw one still frame under reduced motion, and never sit
   under body text. Light content areas stay plain paper and ink.
 
 ## Premium layer (open-source libraries)
 
+Animation libraries (GSAP, Lenis, NumberFlow) were removed in the motion rebuild; see MOTION.md.
+
 | Feature | Library (licence) | Where | Rules |
 |---|---|---|---|
-| Dotted globe that unrolls into a map on scroll | cobe 2 (MIT) | Home, "Global health" | One marker only (editorial office). Never add markers, arcs or counts that imply readership, authors or partners we cannot prove. Loaded after paint; paused off screen. |
+| Dotted globe | cobe 2 (MIT) | Home, "Global health" | One marker only (the publisher). Never add markers, arcs or counts that imply readership, authors or partners we cannot prove. Loaded after paint near the viewport; turns on its own only until first touched (MOTION.md). |
 | Real MRI volume viewer | NiiVue (BSD-2) + MNI ICBM152 2009 template | Home, "Imaging, in the browser" | Viewer code (~330 kB gz) and volume (0.6 MB) load only on "Open the 3D scan". Always label as a population average, not patient data. Credit line stays visible. |
-| Weighted wheel scrolling | Lenis (MIT) | Every page | Off for reduced motion; touch stays native; dialogs and `[data-lenis-prevent]` scroll natively. |
-| Masked line-by-line headline reveals | GSAP SplitText (free since 3.13) | `[data-split]` headings below the fold | Never on above-the-fold text. |
-| Magnetic buttons | GSAP quickTo | `[data-magnetic]` | Fine pointers only; off for reduced motion. |
 | Cmd/Ctrl+K and "/" search palette | cmdk (MIT) + MiniSearch | Header search button | Code loads on first open or when the browser is idle. |
-| Odometer percentage | NumberFlow (MIT) | Submission wizard progress | Plain text until loaded. |
-| Pointer spotlight, reading progress | CSS only | `.pm-spot` cards, header hairline | Progress uses `animation-timeline: scroll()`; no JavaScript. |
+| Reading progress | CSS only | Header hairline | Uses `animation-timeline: scroll()`; no JavaScript. |
 
 Licence texts are written to `/third-party-notices.txt` at build time (`script/third-party-notices.ts`) and linked from the footer.
 

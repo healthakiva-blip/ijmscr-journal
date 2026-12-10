@@ -1,3 +1,4 @@
+import Seam from "@/components/motion/Seam";
 import { useMemo, useState, useEffect } from "react";
 import Ecg from "@/components/vfx/Ecg";
 import { useSearch, useLocation } from "wouter";
@@ -94,6 +95,7 @@ export default function Articles() {
           </form>
         </div>
       </section>
+      <Seam from="inkBottom" to="page" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid lg:grid-cols-[240px_1fr] gap-10">
         <aside className={`${showFilters ? "block" : "hidden"} lg:block space-y-7`}>

@@ -1,3 +1,4 @@
+import Seam from "@/components/motion/Seam";
 import { Link, useLocation } from "wouter";
 import Ecg from "@/components/vfx/Ecg";
 import { useState, useEffect, type ComponentType } from "react";
@@ -8,7 +9,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { JOURNAL } from "@shared/journal";
 import { useScrollReveal } from "@/lib/motion";
-import { startSmoothScroll, resetScroll } from "@/lib/smooth";
 import Bojagi from "@/components/art/Bojagi";
 
 type NavLink = { label: string; href: string; desc?: string };
@@ -78,28 +78,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, [paletteOpen, Palette]);
   const [isMac, setIsMac] = useState(true);
 
-  // Smooth wheel scrolling, the Cmd/Ctrl+K search palette, and the pointer spotlight on cards
+  // The Cmd/Ctrl+K and / shortcuts for the search palette
   useEffect(() => {
-    const stop = startSmoothScroll();
     setIsMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
     const onKey = (e: KeyboardEvent) => {
       const typing = (e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable=true]");
       if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) { e.preventDefault(); setPaletteOpen((o) => !o); }
       else if (e.key === "/" && !typing) { e.preventDefault(); setPaletteOpen(true); }
     };
-    const onPointer = (e: PointerEvent) => {
-      const card = (e.target as HTMLElement | null)?.closest?.<HTMLElement>(".pm-spot");
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
     window.addEventListener("keydown", onKey);
-    document.addEventListener("pointermove", onPointer, { passive: true });
     return () => {
-      stop();
       window.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointermove", onPointer);
     };
   }, []);
 
@@ -116,7 +105,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMobileOpen(false);
-    resetScroll();
+    window.scrollTo(0, 0);
   }, [location]);
 
   const isActive = (href: string) => location === href || location.startsWith(href + "/");
@@ -172,7 +161,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               className="h-9 gap-2 px-2.5 lg:pr-1.5 lg:border lg:bg-muted/40 text-muted-foreground">
               <Search className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only lg:not-sr-only text-xs">Search</span>
-              <kbd className="hidden lg:inline pm-mono text-[10px] rounded border bg-background px-1.5 py-0.5" aria-hidden="true">{isMac ? "⌘" : "Ctrl"} K</kbd>
+              <kbd className="hidden lg:inline-block w-[3.25rem] text-center pm-mono text-[10px] rounded border bg-background px-1.5 py-0.5" aria-hidden="true">{isMac ? "⌘" : "Ctrl"} K</kbd>
             </Button>
             <Button
               variant="ghost"
@@ -208,7 +197,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <main id="main" ref={revealScope} className="flex-1">{children}</main>
       {Palette && <Palette open={paletteOpen} onOpenChange={setPaletteOpen} isDark={isDark} onToggleTheme={toggleTheme} />}
 
-      <Bojagi className="block w-full h-6 sm:h-8" width={1400} height={32} seed={11} minSize={20} />
+      <Seam from="page" to="inkTop" />
       <footer className="pm-ink pm-grain text-white/80 mt-0 overflow-hidden isolate">
         <Ecg className="absolute top-0 left-0 w-full h-8 opacity-50 pointer-events-none" beats={16} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
@@ -256,6 +245,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </a>
           </div>
         </div>
+        <Bojagi className="block w-full h-2" width={1400} height={8} seed={11} minSize={18} stitches={false} />
       </footer>
     </div>
   );

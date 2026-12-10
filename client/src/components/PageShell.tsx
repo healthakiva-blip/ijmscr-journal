@@ -1,8 +1,10 @@
+import Seam from "@/components/motion/Seam";
 import Ecg from "@/components/vfx/Ecg";
 import Layout from "@/components/Layout";
 
 export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
   return (
+    <>
     <section className="pm-ink pm-grain text-white overflow-hidden isolate">
       <div className="pm-mesh" aria-hidden="true" />
       <Ecg className="absolute bottom-0 left-0 w-full h-8 opacity-60 pointer-events-none" beats={12} />
@@ -12,6 +14,8 @@ export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: str
         {lead && <p className="text-white/75 max-w-3xl">{lead}</p>}
       </div>
     </section>
+      <Seam from="inkBottom" to="page" />
+    </>
   );
 }
 

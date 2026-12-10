@@ -87,19 +87,18 @@ export default {
         serif: ["var(--font-serif)"],
         mono: ["var(--font-mono)"],
       },
+      // Motion tokens (MOTION.md): every Tailwind transition uses the one ease-out curve and token durations
+      transitionTimingFunction: { DEFAULT: "var(--ease-out)", out: "var(--ease-out)" },
+      transitionDuration: { DEFAULT: "var(--dur-fast)", fast: "var(--dur-fast)", med: "var(--dur-med)", slow: "var(--dur-slow)" },
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
+        // Accordions fade their content; height is never animated (it would move layout)
+        "accordion-down": { from: { opacity: "0" }, to: { opacity: "1" } },
+        "accordion-up": { from: { opacity: "1" }, to: { opacity: "0" } },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        "accordion-down": "accordion-down var(--dur-med) var(--ease-out)",
+        "accordion-up": "accordion-up var(--dur-fast) var(--ease-out)",
+        pulse: "pulse calc(var(--dur-count) * 2) var(--ease-out) infinite alternate",
       },
     },
   },

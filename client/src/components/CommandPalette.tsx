@@ -7,7 +7,6 @@ import {
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { ARTICLES, searchArticles } from "@/lib/content";
 import { withViewTransition } from "@/lib/motion";
-import { setSmoothScrollPaused } from "@/lib/smooth";
 
 /*
  * Cmd/Ctrl + K anywhere: one box to jump to any article or page (cmdk, MIT, github.com/pacocoursey/cmdk).
@@ -37,7 +36,7 @@ export default function CommandPalette({ open, onOpenChange, isDark, onToggleThe
   const navigate = useMemo(() => withViewTransition(rawNavigate), [rawNavigate]);
   const [q, setQ] = useState("");
 
-  useEffect(() => { setSmoothScrollPaused(open); if (!open) setQ(""); }, [open]);
+  useEffect(() => { if (!open) setQ(""); }, [open]);
 
   const query = q.trim().toLowerCase();
   const articles = (query ? searchArticles(q) : ARTICLES).slice(0, 6);
@@ -52,7 +51,7 @@ export default function CommandPalette({ open, onOpenChange, isDark, onToggleThe
       <DialogTitle className="sr-only">Search the journal</DialogTitle>
       <DialogDescription className="sr-only">Type to find articles and pages. Use the arrow keys to move and Enter to open.</DialogDescription>
       <CommandInput placeholder="Search articles, authors, pages…" value={q} onValueChange={setQ} />
-      <CommandList className="max-h-[60vh]" data-lenis-prevent>
+      <CommandList className="max-h-[60vh]">
         {!articles.length && !pages.length && !showTheme && <div className="py-6 text-center text-sm">
           No match. <button type="button" className="text-primary underline underline-offset-4" onClick={() => go(`/articles?q=${encodeURIComponent(q)}`)}>Search all articles for “{q}”</button>
         </div>}

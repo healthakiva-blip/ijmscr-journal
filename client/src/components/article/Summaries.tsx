@@ -35,7 +35,7 @@ export function KeyPointsBox({ article }: { article: ArticlePage }) {
     .filter(([, v]) => v?.length);
   if (!qfm.length && !lists.length) return null;
   return (
-    <section aria-labelledby="kp-title" className="pm-spot rounded-2xl border bg-gradient-to-br from-primary/[0.06] to-transparent p-6 sm:p-7">
+    <section aria-labelledby="kp-title" className="rounded-2xl border bg-gradient-to-br from-primary/[0.06] to-transparent p-6 sm:p-7">
       <h2 id="kp-title" className="pm-eyebrow text-primary mb-5 flex items-center gap-2"><Lightbulb className="h-3.5 w-3.5" aria-hidden="true" /> Key points</h2>
       {qfm.length > 0 && (
         <dl className="grid gap-5 sm:grid-cols-3">

@@ -25,7 +25,7 @@ export default function ArticleCard({ article, compact = false }: { article: Art
   return (
     <Link
       href={`/articles/${article.slug}`}
-      className="group pm-spot flex flex-col rounded-lg border bg-card p-5 transition-[border-color,box-shadow] hover:border-primary/50 hover:shadow-sm"
+      className="group pm-lift flex flex-col rounded-lg border bg-card p-5"
       data-testid={`card-article-${article.slug}`}
       data-reveal
     >

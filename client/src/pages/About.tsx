@@ -1,3 +1,4 @@
+import Seam from "@/components/motion/Seam";
 import { Link } from "wouter";
 import Ecg from "@/components/vfx/Ecg";
 import Layout from "@/components/Layout";
@@ -40,6 +41,7 @@ export default function About() {
           <p className="text-white/70 max-w-3xl">{JOURNAL.scope}</p>
         </div>
       </section>
+      <Seam from="inkBottom" to="page" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2 space-y-12">

@@ -1,3 +1,4 @@
+import Seam from "@/components/motion/Seam";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { useMutation } from "@tanstack/react-query";
@@ -157,6 +158,7 @@ export default function Submit() {
           </p>
         </div>
       </section>
+      <Seam from="inkBottom" to="page" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid lg:grid-cols-[220px_minmax(0,1fr)] gap-10">
         <nav aria-label="Submission steps" className="lg:sticky lg:top-24 self-start">
@@ -191,10 +193,10 @@ export default function Submit() {
           <div className="flex items-center gap-3 text-sm text-muted-foreground">
             <span>Step {step + 1} of {STEPS.length}</span>
             <span className="h-1 flex-1 max-w-48 rounded-full bg-muted overflow-hidden" aria-hidden="true">
-              <span className="block h-full rounded-full bg-gradient-to-r from-sky-400 via-primary to-violet-500 transition-[width] duration-700 ease-out" style={{ width: `${Math.round(((step + 1) / STEPS.length) * 100)}%` }} />
+              <span className="block h-full w-full origin-left rounded-full bg-gradient-to-r from-sky-400 via-primary to-violet-500 transition-transform duration-slow" style={{ transform: `scaleX(${(step + 1) / STEPS.length})` }} />
             </span>
             <span aria-hidden="true" className="pm-mono text-xs tabular-nums">
-              <Percent value={Math.round(((step + 1) / STEPS.length) * 100)} />
+              {Math.round(((step + 1) / STEPS.length) * 100)}%
             </span>
           </div>
           <div className="flex items-center gap-3 mt-1 mb-6">
@@ -235,15 +237,4 @@ export default function Submit() {
       </div>
     </Layout>
   );
-}
-
-/** Percentage that rolls like an odometer (NumberFlow, MIT) once its code has loaded; plain text before that. */
-function Percent({ value }: { value: number }) {
-  const [Flow, setFlow] = useState<null | ((p: { value: number; suffix?: string }) => JSX.Element)>(null);
-  useEffect(() => {
-    let live = true;
-    import("@number-flow/react").then((m) => { if (live) setFlow(() => m.default as never); });
-    return () => { live = false; };
-  }, []);
-  return Flow ? <Flow value={value} suffix="%" /> : <>{value}%</>;
 }

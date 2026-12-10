@@ -20,6 +20,16 @@
         var t = localStorage.getItem("pm-theme");
         if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
       } catch (e) {}
+      try {
+        // Motion starting states (counters at zero, connectors undrawn) apply before first paint, and only
+        // when motion is allowed. If the app has not started within 3.5 s they are dropped, so the final
+        // values always show without JavaScript.
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          var h = document.documentElement;
+          h.classList.add("pm-motion");
+          setTimeout(function () { if (!window.__pmMotion) h.classList.remove("pm-motion"); }, 3500);
+        }
+      } catch (e) {}
     </script>
     <link rel="alternate" type="application/rss+xml" title="Project Medicine — latest articles" href="/feed.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
