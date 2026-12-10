@@ -2,29 +2,34 @@
   command = "npm run build"
   publish = "dist/public"
 
+[build.environment]
+  NODE_VERSION = "22"
+
 [functions]
   directory = "netlify/functions"
 
-# OAI-PMH endpoint for harvesters (BASE, CORE, DOAJ). Must come before the SPA fallback.
+# OAI-PMH endpoint for harvesters (BASE, CORE, DOAJ)
 [[redirects]]
   from = "/oai"
   to = "/.netlify/functions/oai"
   status = 200
 
-# Old hash-era and archive URLs
+# Article view/download counts
+[[redirects]]
+  from = "/api/metrics"
+  to = "/.netlify/functions/metrics"
+  status = 200
+
+# Old URLs
 [[redirects]]
   from = "/archive"
   to = "/articles/"
   status = 301
 
-# SPA fallback. Prerendered files (articles, sitemap, feed) are served first because this rule is not forced.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/article/:slug"
+  to = "/articles/:slug/"
+  status = 301
 
-[[headers]]
-  for = "/articles/*.pdf"
-  [headers.values]
-    Content-Disposition = "inline"
-    Cache-Control = "public, max-age=86400"
+# Every page is pre-rendered, so there is no SPA fallback: unknown URLs get /404.html with a real 404 status.
+# Security and caching headers are generated into dist/public/_headers by script/prerender.ts.

@@ -11,7 +11,7 @@
 import { mkdirSync, writeFileSync } from "fs";
 import path from "path";
 import { JOURNAL } from "../shared/journal";
-import { type Article, articleUrl, pdfUrl, escapeHtml as x, splitAbstract } from "../shared/articles";
+import { type Article, articleUrl, pdfUrl, escapeHtml as x, splitAbstract, affName } from "../shared/articles";
 import { loadArticles } from "./content";
 
 const DEPOSITOR_NAME = process.env.CROSSREF_DEPOSITOR ?? JOURNAL.publisher;
@@ -48,12 +48,23 @@ function contributors(a: Article) {
           <person_name sequence="${i === 0 ? "first" : "additional"}" contributor_role="author">
             <given_name>${x(au.givenName)}</given_name>
             <surname>${x(au.familyName)}</surname>
-            <affiliations>${au.affiliations.map((n) => `<institution><institution_name>${x(a.affiliations[n - 1])}</institution_name></institution>`).join("")}</affiliations>${
+            <affiliations>${au.affiliations.map((n) => {
+              const aff = a.affiliations[n - 1];
+              const ror = typeof aff === "object" && aff.ror ? `<institution_id type="ror">${x(aff.ror)}</institution_id>` : "";
+              return `<institution><institution_name>${x(affName(aff))}</institution_name>${ror}</institution>`;
+            }).join("")}</affiliations>${
               au.orcid ? `\n            <ORCID authenticated="false">https://orcid.org/${au.orcid}</ORCID>` : ""
             }
           </person_name>`)
     .join("")}
         </contributors>`;
+}
+
+function funding(a: Article) {
+  if (!a.funders?.length) return "";
+  return `        <fr:program name="fundref">${a.funders
+    .map((f) => `<fr:assertion name="fundgroup"><fr:assertion name="funder_name">${x(f.name)}${f.fundrefId ? `<fr:assertion name="funder_identifier">https://doi.org/10.13039/${x(f.fundrefId)}</fr:assertion>` : ""}</fr:assertion>${(f.awardIds ?? []).map((id) => `<fr:assertion name="award_number">${x(id)}</fr:assertion>`).join("")}</fr:assertion>`)
+    .join("")}</fr:program>`;
 }
 
 function abstract(a: Article) {
@@ -82,6 +93,7 @@ function article(a: Article) {
         ${abstract(a)}
         ${date(a.dates.published)}
         <publisher_item><item_number item_number_type="article_number">${x(a.elocator)}</item_number></publisher_item>
+${funding(a)}
         <ai:program name="AccessIndicators">
           <ai:free_to_read/>
           <ai:license_ref applies_to="vor" start_date="${a.dates.published}">${JOURNAL.license.url}</ai:license_ref>
@@ -103,6 +115,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns:jats="http://www.ncbi.nlm.nih.gov/JATS1"
   xmlns:ai="http://www.crossref.org/AccessIndicators.xsd"
+  xmlns:fr="http://www.crossref.org/fundref.xsd"
   xsi:schemaLocation="http://www.crossref.org/schema/5.3.1 https://www.crossref.org/schemas/crossref5.3.1.xsd">
   <head>
     <doi_batch_id>pm-${stamp}</doi_batch_id>

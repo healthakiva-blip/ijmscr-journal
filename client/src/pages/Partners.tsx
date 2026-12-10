@@ -149,11 +149,11 @@ const partnershipTiers = [
   {
     tier: "Founding Partner",
     icon: Star,
-    color: "text-amber-600 dark:text-amber-400",
+    color: "text-amber-700 dark:text-amber-300",
     bg: "bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800",
     benefits: [
       "Logo displayed on homepage and Partners page",
-      "50% discount on APCs for all affiliated authors",
+      "Flat US$200 APC for affiliated corresponding authors",
       "Annual co-branded research award for best PG thesis",
       "Joint workshop/webinar collaboration opportunities",
     ],
@@ -166,7 +166,7 @@ const partnershipTiers = [
     bg: "bg-primary/5 border-primary/20",
     benefits: [
       "Listed on Partners page with institution profile",
-      "30% discount on APCs for affiliated authors",
+      "Flat US$200 APC for affiliated corresponding authors",
       "Co-branded publication certificates",
       "Annual research collaboration opportunity",
       "Access to journal analytics dashboard",
@@ -182,7 +182,7 @@ const partnershipTiers = [
       "Listed on Partners page as affiliated society",
       "Special issue or supplement collaboration",
       "Discounted conference proceedings publication",
-      "Society members receive 20% APC discount",
+      "Society members may request APC consideration",
       "Cross-promotion on respective websites",
     ],
     ideal: "Medical associations, specialty societies, and professional organizations",
@@ -291,7 +291,7 @@ export default function Partners() {
             Partnership Tiers
           </h2>
           <p className="text-sm text-muted-foreground mb-6">
-            Three levels of institutional partnership, each designed to meet different collaboration needs. All partnerships are free during the founding year.
+            Three levels of institutional partnership, each designed to meet different collaboration needs. Partnerships are free; the partner benefit is a flat US$200 APC for affiliated corresponding authors.
           </p>
 
           <div className="grid md:grid-cols-3 gap-5">
@@ -357,7 +357,7 @@ export default function Partners() {
                             <div key={i} className="flex items-start gap-2 text-sm">
                               <div className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${m.name.includes("Open") || m.name.includes("application") ? "bg-amber-400" : "bg-primary"}`} />
                               <div>
-                                <span className={m.name.includes("Open") || m.name.includes("application") ? "text-amber-600 dark:text-amber-400 italic" : "font-medium"}>
+                                <span className={m.name.includes("Open") || m.name.includes("application") ? "text-amber-800 dark:text-amber-300 italic" : "font-medium"}>
                                   {m.name}
                                 </span>
                                 <span className="text-muted-foreground"> — {m.role}</span>
@@ -423,7 +423,7 @@ export default function Partners() {
                 We welcome partnership inquiries from medical colleges, hospitals, research institutions, professional societies, and government health bodies.
               </p>
 
-              <Card className="bg-primary text-white">
+              <Card className="pm-ink text-white border-0">
                 <CardContent className="p-5">
                   <h3 className="font-semibold mb-3 text-white">Why Partner with Project Medicine?</h3>
                   <ul className="space-y-2 text-sm text-white/90">
@@ -511,7 +511,7 @@ export default function Partners() {
                         <div>
                           <Label>Institution Type *</Label>
                           <Select name="institutionType" required>
-                            <SelectTrigger className="mt-1" data-testid="select-partner-type">
+                            <SelectTrigger className="mt-1" aria-label="Institution type" data-testid="select-partner-type">
                               <SelectValue placeholder="Select type" />
                             </SelectTrigger>
                             <SelectContent>
@@ -529,7 +529,7 @@ export default function Partners() {
                         <div>
                           <Label>Partnership Tier of Interest</Label>
                           <Select name="partnershipTier">
-                            <SelectTrigger className="mt-1" data-testid="select-partner-tier">
+                            <SelectTrigger className="mt-1" aria-label="Partnership tier" data-testid="select-partner-tier">
                               <SelectValue placeholder="Select tier" />
                             </SelectTrigger>
                             <SelectContent>

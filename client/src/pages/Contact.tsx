@@ -95,10 +95,10 @@ export default function Contact() {
               </CardContent>
             </Card>
 
-            <Card className="bg-primary text-white">
+            <Card className="pm-ink text-white border-0">
               <CardContent className="p-5">
                 <h3 className="font-semibold mb-2">Manuscript Status</h3>
-                <p className="text-sm text-white/85">
+                <p className="text-sm text-white">
                   To check the status of your submitted manuscript, email us with your Manuscript ID 
                   (e.g., PM-2027-001) at support@akivahealth.com
                 </p>
@@ -162,7 +162,7 @@ export default function Contact() {
                     <div>
                       <Label htmlFor="subject">Subject *</Label>
                       <Select name="subject" required>
-                        <SelectTrigger className="mt-1" data-testid="select-contact-subject">
+                        <SelectTrigger className="mt-1" aria-label="Subject" data-testid="select-contact-subject">
                           <SelectValue placeholder="Select subject" />
                         </SelectTrigger>
                         <SelectContent>

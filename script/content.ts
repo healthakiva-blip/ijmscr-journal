@@ -35,6 +35,18 @@ export function validate(a: Article, folder: string): string[] {
   req(a.elocator, 'elocator (article number such as "e001") is required');
   req(a.dates && DATE.test(a.dates.received) && DATE.test(a.dates.accepted) && DATE.test(a.dates.published), "dates.received/accepted/published must be YYYY-MM-DD");
   if (a.doi) req(/^10\.\d{4,9}\/\S+$/.test(a.doi), "doi must look like 10.12345/pm-2027-001 (no https://doi.org/)");
+  (a.affiliations ?? []).forEach((aff, i) => {
+    if (typeof aff === "object") {
+      req(aff.name, `affiliation ${i + 1}: name is required`);
+      if (aff.ror) req(/^https:\/\/ror\.org\/0[a-z0-9]{8}$/.test(aff.ror), `affiliation ${i + 1}: ror must look like https://ror.org/02mhbdp94`);
+    }
+  });
+  const dir = path.join(CONTENT_DIR, folder);
+  if (a.graphicalAbstract) req(existsSync(path.join(dir, a.graphicalAbstract)), `graphicalAbstract file "${a.graphicalAbstract}" not found in the article folder`);
+  (a.supplementary ?? []).forEach((s) =>
+    req(existsSync(path.join(dir, "supplementary", s.file)), `supplementary file "supplementary/${s.file}" not found`),
+  );
+  (a.notices ?? []).forEach((n, i) => req(DATE.test(n.date) && n.text, `notice ${i + 1}: needs date (YYYY-MM-DD) and text`));
   return errs;
 }
 

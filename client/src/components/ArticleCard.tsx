@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { ArrowUpRight } from "lucide-react";
-import type { Article } from "@shared/articles";
-import { articleTypeLabel, fullName, articlePath } from "@shared/articles";
+import type { ArticleSummary } from "@shared/articles";
+import { articleTypeLabel } from "@shared/articles";
 
 const TYPE_TONE: Record<string, string> = {
   original_research: "text-sky-700 bg-sky-50 ring-sky-200 dark:text-sky-300 dark:bg-sky-950/40 dark:ring-sky-900",
@@ -21,8 +21,8 @@ export function TypePill({ type }: { type: string }) {
 }
 
 /** "First A, Second B … Last Z" in the style readers expect from multi-author medical papers */
-export function authorLine(a: Article) {
-  const names = a.authors.map(fullName);
+export function authorLine(a: { authors: string[] }) {
+  const names = a.authors;
   if (names.length <= 3) return names.join(", ");
   return `${names[0]}, ${names[1]} … ${names[names.length - 1]}`;
 }
@@ -30,18 +30,21 @@ export function authorLine(a: Article) {
 export const fmtDate = (d: string) =>
   new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-export default function ArticleCard({ article, compact = false }: { article: Article; compact?: boolean }) {
+export default function ArticleCard({ article, compact = false }: { article: ArticleSummary; compact?: boolean }) {
   return (
     <Link
-      href={articlePath(article)}
+      href={`/articles/${article.slug}`}
       className="group block rounded-xl border bg-card p-5 transition-all hover:border-primary/40 hover:shadow-lg hover:-translate-y-0.5"
       data-testid={`card-article-${article.slug}`}
     >
+      {article.thumb && !compact && (
+        <img src={article.thumb} alt="" loading="lazy" className="mb-4 aspect-[16/9] w-full rounded-lg object-cover border bg-muted" />
+      )}
       <div className="flex items-center gap-2 mb-3 flex-wrap">
         <TypePill type={article.articleType} />
-        <span className="pm-mono text-[11px] text-muted-foreground">{fmtDate(article.dates.published)}</span>
+        <span className="pm-mono text-[11px] text-muted-foreground">{fmtDate(article.published)}</span>
         {article.status === "retracted" && (
-          <span className="pm-mono text-[10.5px] uppercase text-destructive">Retracted</span>
+          <span className="pm-mono text-[11px] uppercase text-destructive">Retracted</span>
         )}
         <ArrowUpRight className="ml-auto h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
       </div>

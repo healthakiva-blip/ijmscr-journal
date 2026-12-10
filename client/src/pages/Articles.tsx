@@ -3,10 +3,9 @@ import { useSearch, useLocation } from "wouter";
 import Layout from "@/components/Layout";
 import ArticleCard from "@/components/ArticleCard";
 import { Button } from "@/components/ui/button";
-import { ARTICLES, SPECIALTIES } from "@/lib/content";
+import { ARTICLES, SPECIALTIES, searchArticles, specialtySlug } from "@/lib/content";
 import { ARTICLE_TYPES, JOURNAL } from "@shared/journal";
-import { fullName } from "@shared/articles";
-import { Search, X, SlidersHorizontal, Send, FileSearch } from "lucide-react";
+import { Search, X, SlidersHorizontal, Send, FileSearch, Rss } from "lucide-react";
 
 function FilterGroup({
   title, options, value, onChange,
@@ -33,7 +32,11 @@ function FilterGroup({
 }
 
 export default function Articles() {
-  const search = useSearch();
+  // Query strings are not part of the pre-rendered page, so read them only after hydration
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const liveSearch = useSearch();
+  const search = mounted ? liveSearch : "";
   const [, navigate] = useLocation();
   const params = new URLSearchParams(search);
 
@@ -53,15 +56,11 @@ export default function Articles() {
   };
 
   const results = useMemo(() => {
-    const needle = (params.get("q") ?? "").toLowerCase().trim();
-    return ARTICLES.filter((a) => {
+    return searchArticles(params.get("q") ?? "").filter((a) => {
       if (specialty && a.specialty !== specialty) return false;
       if (type && a.articleType !== type) return false;
       if (volume && String(a.volume) !== volume) return false;
-      if (!needle) return true;
-      const hay = [a.title, a.abstract, a.keywords.join(" "), a.authors.map(fullName).join(" "), a.doi ?? "", a.slug]
-        .join(" ").toLowerCase();
-      return needle.split(/\s+/).every((t) => hay.includes(t));
+      return true;
     });
   }, [search]);
 
@@ -87,7 +86,6 @@ export default function Articles() {
               placeholder="Title, author, keyword or DOI"
               className="flex-1 bg-transparent text-sm text-white placeholder:text-white/40 outline-none py-2"
               data-testid="input-archive-search"
-              autoFocus
             />
             <Button type="submit" size="sm" className="rounded-lg">Search</Button>
           </form>
@@ -126,6 +124,11 @@ export default function Articles() {
             <span className="pm-mono text-xs text-muted-foreground" data-testid="badge-article-count">
               {results.length} result{results.length === 1 ? "" : "s"}
             </span>
+            {specialty && (
+              <a href={`/feeds/${specialtySlug(specialty)}.xml`} className="ml-auto text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1">
+                <Rss className="h-3.5 w-3.5" /> RSS for {specialty}
+              </a>
+            )}
             {activeFilters.map(([key, label]) => (
               <button key={key} onClick={() => setParam(key, "")}
                 className="text-xs rounded-full bg-primary/10 text-primary px-2.5 py-1 flex items-center gap-1 hover:bg-primary/20">

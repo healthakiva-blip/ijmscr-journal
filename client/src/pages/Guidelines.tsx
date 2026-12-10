@@ -284,7 +284,7 @@ export default function Guidelines() {
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
-                  <p>Project Medicine charges a modest Article Processing Charge (APC) to cover peer review management, copyediting, typesetting, DOI registration, and hosting costs.</p>
+                  <p>Project Medicine charges an Article Processing Charge (APC), payable only after acceptance, to cover peer review management, copyediting, typesetting, DOI registration and hosting. Full details are on the <Link href="/fees" className="text-primary underline">Fees & waivers</Link> page.</p>
                   <table className="text-sm">
                     <thead>
                       <tr className="border-b">
@@ -295,15 +295,15 @@ export default function Guidelines() {
                     <tbody>
                       <tr className="border-b">
                         <td className="py-2 pr-4">Standard APC</td>
-                        <td className="py-2">Details to be announced</td>
+                        <td className="py-2">US$1,000</td>
                       </tr>
                       <tr className="border-b">
-                        <td className="py-2 pr-4">Institutional Partner Discount</td>
-                        <td className="py-2">50% off standard APC</td>
+                        <td className="py-2 pr-4">Partner medical colleges</td>
+                        <td className="py-2">US$200 flat</td>
                       </tr>
                       <tr>
                         <td className="py-2 pr-4">Fee Waiver</td>
-                        <td className="py-2">Available on request (hardship basis)</td>
+                        <td className="py-2">On request, guided by World Bank country income classification</td>
                       </tr>
                     </tbody>
                   </table>

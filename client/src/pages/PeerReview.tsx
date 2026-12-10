@@ -246,7 +246,7 @@ export default function PeerReview() {
               <Card key={d.label} className={`border ${d.color}`} data-testid={`decision-card-${d.label.toLowerCase().replace(/\s/g, '-')}`}>
                 <CardContent className="p-4">
                   <p className="font-semibold text-sm mb-2">{d.label}</p>
-                  <p className="text-xs leading-relaxed opacity-80">{d.desc}</p>
+                  <p className="text-xs leading-relaxed">{d.desc}</p>
                 </CardContent>
               </Card>
             ))}

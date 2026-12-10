@@ -116,12 +116,14 @@ export default function About() {
         </div>
 
         <aside className="space-y-4">
-          <dl className="rounded-xl border p-5 space-y-3 text-sm">
-            <div className="pm-eyebrow text-muted-foreground">Journal information</div>
+          <div className="rounded-xl border p-5 text-sm">
+            <h2 className="pm-eyebrow text-muted-foreground mb-3">Journal information</h2>
+            <dl className="space-y-3">
             {facts.map(([k, v]) => (
               <div key={k}><dt className="text-muted-foreground text-xs">{k}</dt><dd className="font-medium">{v}</dd></div>
             ))}
-          </dl>
+            </dl>
+          </div>
           <div className="rounded-xl border p-5 text-sm space-y-2">
             <div className="pm-eyebrow text-muted-foreground">Contact</div>
             <p>Editorial office: <a className="text-primary" href={`mailto:${JOURNAL.editorialEmail}`}>{JOURNAL.editorialEmail}</a></p>

@@ -16,7 +16,9 @@ const NAV: Array<NavLink | NavGroup> = [
     label: "For Authors",
     items: [
       { label: "Submit a manuscript", href: "/submit", desc: "Online submission in about 10 minutes" },
+      { label: "Track a manuscript", href: "/track", desc: "Check the status of your submission" },
       { label: "Author guidelines", href: "/guidelines", desc: "Article types, formatting, references" },
+      { label: "Fees & waivers", href: "/fees", desc: "APC, partner rate and waiver policy" },
       { label: "Peer review", href: "/peer-review", desc: "How every manuscript is evaluated" },
       { label: "Ethics & integrity", href: "/ethics", desc: "COPE, ICMJE, consent, AI use" },
     ],
@@ -27,6 +29,7 @@ const NAV: Array<NavLink | NavGroup> = [
       { label: "About the journal", href: "/about", desc: "Aims, scope and indexing status" },
       { label: "Editorial board", href: "/editorial-board", desc: "Editors and reviewer network" },
       { label: "Policies", href: "/policies", desc: "Open access, licensing, archiving" },
+      { label: "Publisher & ownership", href: "/publisher", desc: "Ownership, independence, complaints" },
       { label: "Partner with us", href: "/partners", desc: "Institutions, societies, editors" },
       { label: "Contact", href: "/contact", desc: "Editorial office" },
     ],
@@ -47,7 +50,7 @@ function Wordmark() {
   return (
     <div className="leading-none">
       <div className="font-serif text-[17px] font-bold tracking-tight text-foreground">{JOURNAL.shortName}</div>
-      <div className="pm-eyebrow text-[9.5px] text-muted-foreground mt-1 hidden sm:block">{JOURNAL.subtitle}</div>
+      <div className="pm-eyebrow text-[10px] text-muted-foreground mt-1 hidden sm:block">{JOURNAL.subtitle}</div>
     </div>
   );
 }
@@ -57,9 +60,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
 
+  // Theme: start from what the inline script in index.html applied (saved choice or system setting)
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-  }, [isDark]);
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try { localStorage.setItem("pm-theme", next ? "dark" : "light"); } catch { /* ignore */ }
+  };
 
   useEffect(() => {
     setMobileOpen(false);
@@ -70,6 +80,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <a href="#main" className="pm-skip">Skip to content</a>
       <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5 shrink-0" data-testid="link-home">
@@ -114,7 +125,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setIsDark(!isDark)}
+              onClick={toggleTheme}
               aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
               data-testid="button-theme-toggle"
             >
@@ -142,7 +153,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main id="main" className="flex-1">{children}</main>
 
       <footer className="pm-ink text-white/80 mt-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
@@ -151,7 +162,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <LogoMark />
               <div>
                 <div className="font-serif font-bold text-white">{JOURNAL.shortName}</div>
-                <div className="pm-eyebrow text-[9.5px] text-white/50">{JOURNAL.subtitle}</div>
+                <div className="pm-eyebrow text-[10px] text-white/60">{JOURNAL.subtitle}</div>
               </div>
             </div>
             <p className="text-sm text-white/60 max-w-sm">{JOURNAL.scope}</p>
@@ -160,11 +171,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </p>
           </div>
           {[
-            { h: "Publish", l: [["Submit manuscript", "/submit"], ["Author guidelines", "/guidelines"], ["Peer review", "/peer-review"], ["Ethics", "/ethics"]] },
-            { h: "Journal", l: [["Articles", "/articles"], ["About", "/about"], ["Editorial board", "/editorial-board"], ["Policies", "/policies"], ["Contact", "/contact"]] },
+            { h: "Publish", l: [["Submit manuscript", "/submit"], ["Track manuscript", "/track"], ["Author guidelines", "/guidelines"], ["Fees & waivers", "/fees"], ["Peer review", "/peer-review"], ["Ethics", "/ethics"]] },
+            { h: "Journal", l: [["Articles", "/articles"], ["About", "/about"], ["Editorial board", "/editorial-board"], ["Policies", "/policies"], ["Publisher & ownership", "/publisher"], ["Contact", "/contact"]] },
           ].map((col) => (
             <div key={col.h}>
-              <div className="pm-eyebrow text-white/40 mb-3">{col.h}</div>
+              <div className="pm-eyebrow text-white/55 mb-3">{col.h}</div>
               <ul className="space-y-2 text-sm">
                 {col.l.map(([label, href]) => (
                   <li key={href}><Link href={href} className="hover:text-white">{label}</Link></li>
@@ -173,7 +184,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
           ))}
           <div>
-            <div className="pm-eyebrow text-white/40 mb-3">Machine access</div>
+            <div className="pm-eyebrow text-white/55 mb-3">Machine access</div>
             <ul className="space-y-2 text-sm pm-mono">
               <li><a href="/oai?verb=Identify" className="hover:text-white">OAI-PMH</a></li>
               <li><a href="/sitemap.xml" className="hover:text-white">sitemap.xml</a></li>
@@ -182,8 +193,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
         <div className="border-t border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row gap-2 justify-between text-xs text-white/45">
-            <span>© {new Date().getFullYear()} {JOURNAL.publisher}. Articles are open access under {JOURNAL.license.name}.</span>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row gap-2 justify-between text-xs text-white/60">
+            <span>© {JOURNAL.publisherLegal.name}. Articles are open access under {JOURNAL.license.name}. <Link href="/privacy" className="hover:text-white underline-offset-2 hover:underline">Privacy</Link> · <Link href="/terms" className="hover:text-white underline-offset-2 hover:underline">Terms</Link></span>
             <span>Published by <a href={JOURNAL.publisherUrl} className="hover:text-white underline-offset-2 hover:underline">{JOURNAL.publisher}</a>, {JOURNAL.publisherLocation}</span>
           </div>
         </div>

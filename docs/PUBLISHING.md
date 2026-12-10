@@ -4,9 +4,16 @@ Every published article is one folder. No code changes are needed.
 
 ```
 content/articles/pm-2027-001/
-  article.json   ← metadata (copy content/_template/article.json)
-  article.pdf    ← final typeset PDF
+  article.json           ← metadata (copy content/_template/article.json)
+  article.pdf            ← final typeset PDF
+  body.html              ← full text (created by npm run import:docx)
+  figures/               ← images used in the full text
+  supplementary/         ← optional files listed in article.json "supplementary"
+  graphical-abstract.png ← optional, shown on cards and social shares
 ```
+
+**Fastest route:** `npm run import:docx -- final-manuscript.docx pm-2027-001` converts the accepted Word file into
+`body.html` + `figures/` and pre-fills `article.json` (title, abstract, references). Then complete the remaining fields.
 
 ## Steps
 
@@ -22,6 +29,8 @@ content/articles/pm-2027-001/
    - `volume` (2027 = 1, 2028 = 2 …) and `elocator` (`e001`, `e002` … in publication order)
    - `dates` as `YYYY-MM-DD`
    - `references` — one string per reference, Vancouver style (these feed Google Scholar and Crossref citation matching)
+   - optional: `keyPoints` (What is already known / What this study adds / Implications), `dataAvailability`,
+     `trialRegistration`, structured `funders`, CRediT `roles` per author, ROR IDs on affiliations, `featured`
    - leave `doi` empty until the DOI is actually registered
 4. **Add the PDF** as `article.pdf` in the same folder. The article title must be in large type at the top
    of page 1 with authors directly beneath it, and the reference list must be headed "References"

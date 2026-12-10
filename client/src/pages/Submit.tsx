@@ -14,6 +14,7 @@ import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { submitManuscript, encodeFiles } from "@/lib/api";
+import { REPORTING_GUIDELINES } from "@shared/journal";
 import {
   Send, Upload, FileText, CheckCircle, AlertCircle, Loader2,
   Plus, Trash2, ChevronUp, ChevronDown, User, Link as LinkIcon,
@@ -107,6 +108,12 @@ interface Step4Data {
   aiDescription: string;
   plagiarismDeclared: boolean;
   allAuthorsApproved: boolean;
+  privacyConsent: boolean;
+  waiverRequested: boolean;
+  usedAuthorServices: boolean;
+  reportingGuideline: string;
+  checklistFile: File | null;
+  website: string; // honeypot: must stay empty
 }
 
 // ─── Step Progress Bar ─────────────────────────────────────────────────────────
@@ -250,7 +257,7 @@ function Step1({
                 Article Type <span className="text-destructive">*</span>
               </Label>
               <Select value={data.articleType} onValueChange={(v) => onChange({ articleType: v })}>
-                <SelectTrigger className="mt-1" data-testid="select-article-type">
+                <SelectTrigger className="mt-1" aria-label="Article type" data-testid="select-article-type">
                   <SelectValue placeholder="Select article type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -267,7 +274,7 @@ function Step1({
                 Specialty / Subject Area <span className="text-destructive">*</span>
               </Label>
               <Select value={data.specialty} onValueChange={(v) => onChange({ specialty: v })}>
-                <SelectTrigger className="mt-1" data-testid="select-specialty">
+                <SelectTrigger className="mt-1" aria-label="Specialty" data-testid="select-specialty">
                   <SelectValue placeholder="Select specialty" />
                 </SelectTrigger>
                 <SelectContent className="max-h-64 overflow-y-auto">
@@ -1175,6 +1182,10 @@ function Step4({
       toast({ title: "All-authors approval declaration required", variant: "destructive" });
       return false;
     }
+    if (!data.privacyConsent) {
+      toast({ title: "Please agree to the privacy policy", description: "We need your consent to process the personal data in this submission.", variant: "destructive" });
+      return false;
+    }
     return true;
   };
 
@@ -1449,9 +1460,67 @@ function Step4({
             <Label htmlFor="all-authors-approved" className="text-sm leading-relaxed cursor-pointer">
               <span className="font-semibold">Authors' Approval:</span> All named authors have read and approved the
               final manuscript and agree to Project Medicine's publication ethics policy, open-access license (CC BY 4.0),
-              and any applicable processing fees.
+              and the article processing charge described on the <a href="/fees" target="_blank" className="text-primary underline">Fees page</a> (payable only after acceptance).
             </Label>
           </div>
+
+          <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/40 border">
+            <Checkbox id="privacy-consent" checked={data.privacyConsent} onCheckedChange={(c) => onChange({ privacyConsent: c as boolean })} className="mt-0.5" />
+            <Label htmlFor="privacy-consent" className="text-sm leading-relaxed cursor-pointer">
+              <span className="font-semibold">Privacy:</span> I consent to the processing of the personal data in this submission as described in the{" "}
+              <a href="/privacy" target="_blank" className="text-primary underline">privacy policy</a>, and confirm that all co-authors agreed to share their details.
+            </Label>
+          </div>
+
+          <div className="flex items-start gap-3 p-4 rounded-lg border">
+            <Checkbox id="author-services" checked={data.usedAuthorServices} onCheckedChange={(c) => onChange({ usedAuthorServices: c as boolean })} className="mt-0.5" />
+            <Label htmlFor="author-services" className="text-sm leading-relaxed cursor-pointer">
+              We received paid author services (e.g. editing) from the publisher, Akiva Health, for this manuscript. <span className="text-muted-foreground">(Declaration only; it does not affect the editorial decision.)</span>
+            </Label>
+          </div>
+
+          <div className="flex items-start gap-3 p-4 rounded-lg border">
+            <Checkbox id="waiver" checked={data.waiverRequested} onCheckedChange={(c) => onChange({ waiverRequested: c as boolean })} className="mt-0.5" />
+            <Label htmlFor="waiver" className="text-sm leading-relaxed cursor-pointer">
+              Request an APC waiver or discount. <span className="text-muted-foreground">Handled by the publisher's office; editors and reviewers are not told.</span>
+            </Label>
+          </div>
+
+          {/* Honeypot for bots: hidden from people and screen readers */}
+          <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+            <label htmlFor="website">Website</label>
+            <input id="website" tabIndex={-1} autoComplete="off" value={data.website} onChange={(e) => onChange({ website: e.target.value })} />
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Reporting guideline</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <p className="text-sm text-muted-foreground">
+            Research articles must follow the matching EQUATOR reporting guideline. Select it and upload the completed checklist
+            (with page numbers). Case reports use CARE; systematic reviews use PRISMA.
+          </p>
+          <select
+            className="w-full h-10 rounded-md border bg-background px-3 text-sm"
+            value={data.reportingGuideline}
+            onChange={(e) => onChange({ reportingGuideline: e.target.value })}
+            aria-label="Reporting guideline"
+          >
+            <option value="">Select a guideline (or "Not applicable")</option>
+            {REPORTING_GUIDELINES.map((g) => <option key={g.name} value={g.name}>{g.name} — {g.design}</option>)}
+            <option value="Not applicable">Not applicable (editorial, letter, narrative review)</option>
+          </select>
+          <input
+            type="file"
+            accept=".pdf,.doc,.docx"
+            onChange={(e) => onChange({ checklistFile: e.target.files?.[0] || null })}
+            className="block text-sm file:mr-3 file:rounded-md file:border file:bg-muted file:px-3 file:py-1.5 file:text-sm"
+            aria-label="Upload completed reporting checklist"
+          />
+          {data.checklistFile && <p className="text-xs text-muted-foreground">Attached: {data.checklistFile.name}</p>}
         </CardContent>
       </Card>
 
@@ -1759,6 +1828,12 @@ const INITIAL_STEP4: Step4Data = {
   aiDescription: "",
   plagiarismDeclared: false,
   allAuthorsApproved: false,
+  privacyConsent: false,
+  waiverRequested: false,
+  usedAuthorServices: false,
+  reportingGuideline: "",
+  checklistFile: null,
+  website: "",
 };
 
 export default function Submit() {
@@ -1836,6 +1911,7 @@ export default function Submit() {
             step3.manuscriptFile && { role: "manuscript", file: step3.manuscriptFile },
             ...step3.supplementaryFiles.map((f) => ({ role: "supplementary", file: f })),
             step4.iecFile && { role: "ethics-approval", file: step4.iecFile },
+            step4.checklistFile && { role: "reporting-checklist", file: step4.checklistFile },
           ]),
         ),
 
@@ -1852,13 +1928,18 @@ export default function Submit() {
         aiDescription: step4.aiDescription,
         plagiarismDeclaration: step4.plagiarismDeclared ? "true" : "false",
         allAuthorsApproved: step4.allAuthorsApproved ? "true" : "false",
+        privacyConsent: step4.privacyConsent ? "true" : "false",
+        waiverRequested: step4.waiverRequested ? "true" : "false",
+        usedAuthorServices: step4.usedAuthorServices ? "true" : "false",
+        reportingGuideline: step4.reportingGuideline,
+        website: step4.website,
       };
 
       return submitManuscript(payload);
     },
     onSuccess: (data) => {
-      if (!data.success || !data.manuscriptId) {
-        toast({ title: "Submission failed", description: data.message || "No manuscript ID was returned. Please try again or email the editorial office.", variant: "destructive" });
+      if (!data.manuscriptId) {
+        toast({ title: "Submission failed", description: "No manuscript ID was returned. Please try again or email the editorial office.", variant: "destructive" });
         return;
       }
       setManuscriptId(data.manuscriptId);

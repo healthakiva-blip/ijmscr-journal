@@ -12,6 +12,8 @@ export interface ArticleAuthor {
   givenName: string;
   familyName: string;
   degrees?: string;
+  /** CRediT roles, e.g. ["Conceptualization", "Writing – original draft"] */
+  roles?: string[];
   /** Indexes into Article.affiliations (1-based, as printed) */
   affiliations: number[];
   email?: string;
@@ -33,8 +35,8 @@ export interface Article {
   abstract: string;
   keywords: string[];
   authors: ArticleAuthor[];
-  /** Printed affiliation strings, numbered from 1 */
-  affiliations: string[];
+  /** Printed affiliations, numbered from 1. A string, or { name, ror } to add a ROR ID (https://ror.org). */
+  affiliations: Array<string | Affiliation>;
   volume: number;
   issue?: number;
   /** Article number used instead of page numbers in continuous publication, e.g. "e001" */
@@ -44,11 +46,77 @@ export interface Article {
   dates: { received: string; accepted: string; published: string };
   references?: string[];
   funding?: string;
+  /** Structured funders for Crossref (name + Crossref Funder Registry ID if known) */
+  funders?: Array<{ name: string; fundrefId?: string; awardIds?: string[] }>;
   conflictsOfInterest?: string;
   ethicsStatement?: string;
+  dataAvailability?: string;
+  trialRegistration?: string;
+  /** BMJ-style summary box shown above the article */
+  keyPoints?: { known?: string[]; adds?: string[]; implications?: string[] };
+  /** Files in the article folder's supplementary/ subfolder */
+  supplementary?: Array<{ file: string; title: string }>;
+  /** Image file in the article folder shown on cards and social shares, e.g. "graphical-abstract.png" */
+  graphicalAbstract?: string;
+  /** Editor's pick on the homepage */
+  featured?: boolean;
+  /** Post-publication notices, newest last */
+  notices?: Array<{ date: string; type: "correction" | "expression_of_concern" | "retraction" | "update"; text: string; doi?: string }>;
   /** Set to false only if there is genuinely no PDF yet */
   hasPdf?: boolean;
   retractionNote?: string;
+}
+
+export interface Affiliation {
+  name: string;
+  ror?: string;
+}
+
+/** Light record used for lists and search (full text is loaded on demand) */
+export interface ArticleSummary {
+  slug: string;
+  status: Article["status"];
+  title: string;
+  articleType: string;
+  specialty: string;
+  authors: string[];
+  published: string;
+  volume: number;
+  elocator: string;
+  doi?: string;
+  keywords: string[];
+  abstract: string;
+  featured?: boolean;
+  thumb?: string;
+}
+
+/** Full article as served to the page: metadata + processed full text */
+export interface ArticlePage extends Article {
+  bodyHtml?: string;
+  sections: Array<{ id: string; title: string }>;
+  figureCount: number;
+  tableCount: number;
+}
+
+export const affName = (a: string | Affiliation | undefined) => (typeof a === "string" ? a : a?.name ?? "");
+
+export function summarize(a: Article): ArticleSummary {
+  return {
+    slug: a.slug,
+    status: a.status,
+    title: a.title,
+    articleType: a.articleType,
+    specialty: a.specialty,
+    authors: a.authors.map(fullName),
+    published: a.dates.published,
+    volume: a.volume,
+    elocator: a.elocator,
+    doi: a.doi || undefined,
+    keywords: a.keywords,
+    abstract: a.abstract.replace(/\s+/g, " ").slice(0, 600),
+    featured: a.featured,
+    thumb: a.graphicalAbstract ? `/articles/${a.slug}/${a.graphicalAbstract}` : undefined,
+  };
 }
 
 // ─── Small utilities ────────────────────────────────────────────────────────
@@ -79,13 +147,25 @@ export const articlePath = (a: Article) => `/articles/${a.slug}/`;
 export const articleUrl = (a: Article) => `${JOURNAL.siteUrl}${articlePath(a)}`;
 export const pdfPath = (a: Article) => `/articles/${a.slug}/${a.slug}.pdf`;
 export const pdfUrl = (a: Article) => `${JOURNAL.siteUrl}${pdfPath(a)}`;
+export const dataPath = (slug: string) => `/articles/${slug}/data.json`;
 export const doiUrl = (a: Article) => (a.doi ? `https://doi.org/${a.doi}` : "");
 
-export function sortArticles(list: Article[]): Article[] {
+export function sortArticles<T extends Article>(list: T[]): T[] {
   return [...list].sort(
     (x, y) =>
       y.dates.published.localeCompare(x.dates.published) || y.elocator.localeCompare(x.elocator),
   );
+}
+
+/** Link targets for a free-text reference: DOI if present, otherwise PubMed and Google Scholar searches */
+export function referenceLinks(ref: string): { doi?: string; pubmed: string; scholar: string } {
+  const m = ref.match(/\b(10\.\d{4,9}\/[^\s"<>]+?)(?=[.,;]?(\s|$))/i);
+  const q = encodeURIComponent(ref.replace(/doi:\s*\S+/i, "").slice(0, 250));
+  return {
+    doi: m ? m[1] : undefined,
+    pubmed: `https://pubmed.ncbi.nlm.nih.gov/?term=${q}`,
+    scholar: `https://scholar.google.com/scholar?q=${q}`,
+  };
 }
 
 export function splitAbstract(abstract: string): { heading: string | null; body: string }[] {
@@ -173,7 +253,7 @@ export function scholarMetaTags(a: Article): Array<[string, string]> {
   a.authors.forEach((au) => {
     t.push(["citation_author", `${au.familyName}, ${au.givenName}`]);
     au.affiliations.forEach((i) => {
-      const aff = a.affiliations[i - 1];
+      const aff = affName(a.affiliations[i - 1]);
       if (aff) t.push(["citation_author_institution", aff]);
     });
     if (au.email && au.corresponding) t.push(["citation_author_email", au.email]);
@@ -192,6 +272,7 @@ export function scholarMetaTags(a: Article): Array<[string, string]> {
   if (JOURNAL.eissn) t.push(["citation_issn", JOURNAL.eissn]);
   if (a.doi) t.push(["citation_doi", a.doi]);
   t.push(["citation_abstract_html_url", articleUrl(a)]);
+  t.push(["citation_fulltext_html_url", articleUrl(a)]);
   if (a.hasPdf !== false) t.push(["citation_pdf_url", pdfUrl(a)]);
   t.push(["citation_language", JOURNAL.language], ["citation_article_type", articleTypeLabel(a.articleType)]);
   a.keywords.forEach((k) => t.push(["citation_keywords", k]));
@@ -232,7 +313,11 @@ export function jsonLd(a: Article) {
       givenName: au.givenName,
       familyName: au.familyName,
       ...(au.orcid ? { sameAs: `https://orcid.org/${au.orcid}` } : {}),
-      affiliation: au.affiliations.map((i) => ({ "@type": "Organization", name: a.affiliations[i - 1] })),
+      affiliation: au.affiliations.map((i) => {
+        const aff = a.affiliations[i - 1];
+        const ror = typeof aff === "object" && aff.ror ? { sameAs: aff.ror } : {};
+        return { "@type": "Organization", name: affName(aff), ...ror };
+      }),
     })),
     isPartOf: {
       "@type": "PublicationVolume",
@@ -257,7 +342,7 @@ export function staticArticleHtml(a: Article): string {
         `<span class="pm-author">${e(fullName(au))}${au.degrees ? `, ${e(au.degrees)}` : ""}<sup>${au.affiliations.join(",")}</sup>${au.corresponding ? "*" : ""}</span>`,
     )
     .join(", ");
-  const affs = a.affiliations.map((x, i) => `<li><sup>${i + 1}</sup> ${e(x)}</li>`).join("");
+  const affs = a.affiliations.map((x, i) => `<li><sup>${i + 1}</sup> ${e(affName(x))}</li>`).join("");
   const abs = splitAbstract(a.abstract)
     .map((s) => `<p>${s.heading ? `<strong>${e(s.heading)}:</strong> ` : ""}${e(s.body)}</p>`)
     .join("");

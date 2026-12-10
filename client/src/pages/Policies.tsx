@@ -71,7 +71,7 @@ function OpenAccessPolicy() {
               from the publisher or the author. This is in accordance with the{" "}
               <a
                 href="https://www.budapestopenaccessinitiative.org/read/"
-                className="text-emerald-700 dark:text-emerald-400 hover:underline"
+                className="text-emerald-700 dark:text-emerald-400 underline underline-offset-2"
                 target="_blank"
                 rel="noopener noreferrer"
               >

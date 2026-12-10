@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import Layout from "@/components/Layout";
 import ArticleCard from "@/components/ArticleCard";
+import AlertsSignup from "@/components/AlertsSignup";
 import { Button } from "@/components/ui/button";
 import { ARTICLES, SPECIALTIES } from "@/lib/content";
 import { JOURNAL, ARTICLE_TYPES } from "@shared/journal";
@@ -21,7 +22,7 @@ const PIPELINE = [
 const COMMITMENTS = [
   { icon: ShieldCheck, value: "Double-blind", label: "Peer review on every research article" },
   { icon: Unlock, value: JOURNAL.license.name, label: "Immediate open access, authors keep copyright" },
-  { icon: Timer, value: "2–4 weeks", label: "Target time to first decision" },
+  { icon: Timer, value: "US$0", label: "To submit; APC only after acceptance" },
   { icon: Radio, value: "Continuous", label: "Articles go live as soon as they are ready" },
 ];
 
@@ -51,7 +52,8 @@ const STATUS_STYLE = {
 export default function Home() {
   const [, navigate] = useLocation();
   const [q, setQ] = useState("");
-  const latest = ARTICLES.slice(0, 6);
+  const featured = ARTICLES.filter((a) => a.featured).slice(0, 3);
+  const latest = ARTICLES.filter((a) => !featured.includes(a)).slice(0, 6);
 
   return (
     <Layout>
@@ -146,6 +148,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Editor's picks ──────────────────────────────────── */}
+      {featured.length > 0 && (
+        <section className="pt-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="pm-eyebrow text-primary mb-2">Editor's picks</div>
+            <h2 className="font-serif text-3xl font-bold mb-8">Highlighted research</h2>
+            <div className="grid md:grid-cols-3 gap-5">{featured.map((a) => <ArticleCard key={a.slug} article={a} />)}</div>
+          </div>
+        </section>
+      )}
+
       {/* ── Latest articles ─────────────────────────────────── */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -154,14 +167,14 @@ export default function Home() {
               <div className="pm-eyebrow text-primary mb-2">Latest</div>
               <h2 className="font-serif text-3xl font-bold">New articles</h2>
             </div>
-            {latest.length > 0 && (
+            {ARTICLES.length > 0 && (
               <Link href="/articles" className="text-sm text-primary flex items-center gap-1 hover:gap-2 transition-all">
                 See all <ArrowRight className="h-4 w-4" />
               </Link>
             )}
           </div>
 
-          {latest.length > 0 ? (
+          {ARTICLES.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {latest.map((a) => <ArticleCard key={a.slug} article={a} />)}
             </div>
@@ -280,6 +293,11 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ── Alerts ──────────────────────────────────────────── */}
+      <section className="pb-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6"><AlertsSignup /></div>
       </section>
 
       {/* ── Join ────────────────────────────────────────────── */}

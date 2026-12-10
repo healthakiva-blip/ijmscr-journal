@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate article content
+        run: npm run content:check
+      - name: Type-check
+        run: npm run check
+      - name: Build (renders every page)
+        run: npm run build
+      - name: Unit tests
+        run: npm test

@@ -1,69 +1,32 @@
-import { build as esbuild } from "esbuild";
+/**
+ * Production build:
+ *  1. validate content (fails fast with readable errors)
+ *  2. client bundle            → dist/public
+ *  3. server-render bundle     → dist/server (used only at build time)
+ *  4. prerender every route, article data, feeds, sitemap, OAI data
+ */
 import { build as viteBuild } from "vite";
-import { rm, readFile } from "fs/promises";
+import { rm } from "fs/promises";
 import { loadArticles } from "./content";
-
-// server deps to bundle to reduce openat(2) syscalls
-// which helps cold start times
-const allowlist = [
-  "@google/generative-ai",
-  "axios",
-  "cors",
-  "date-fns",
-  "drizzle-orm",
-  "drizzle-zod",
-  "express",
-  "express-rate-limit",
-  "express-session",
-  "jsonwebtoken",
-  "memorystore",
-  "multer",
-  "nanoid",
-  "nodemailer",
-  "openai",
-  "passport",
-  "passport-local",
-  "stripe",
-  "uuid",
-  "ws",
-  "xlsx",
-  "zod",
-  "zod-validation-error",
-];
 
 async function buildAll() {
   await rm("dist", { recursive: true, force: true });
 
-  // Validate article content first so a bad article.json fails fast with a clear message
-  loadArticles();
+  const { articles } = loadArticles();
+  console.log(`content OK: ${articles.length} article(s)`);
 
   console.log("building client...");
   await viteBuild();
 
-  console.log("prerendering article pages, sitemap, feed and OAI data...");
-  await import("./prerender");
-
-  console.log("building server...");
-  const pkg = JSON.parse(await readFile("package.json", "utf-8"));
-  const allDeps = [
-    ...Object.keys(pkg.dependencies || {}),
-    ...Object.keys(pkg.devDependencies || {}),
-  ];
-  const externals = allDeps.filter((dep) => !allowlist.includes(dep));
-
-  await esbuild({
-    entryPoints: ["server/index.ts"],
-    platform: "node",
-    bundle: true,
-    format: "cjs",
-    outfile: "dist/index.cjs",
-    define: {
-      "process.env.NODE_ENV": '"production"',
-    },
-    minify: true,
-    external: externals,
-    logLevel: "info",
+  console.log("building server renderer...");
+  await viteBuild({
+    build: { ssr: "src/entry-server.tsx", outDir: "../dist/server", emptyOutDir: true, rollupOptions: { output: { manualChunks: undefined } } },
+    logLevel: "warn",
   });
+
+  console.log("prerendering...");
+  const { prerender } = await import("./prerender");
+  await prerender();
 }
 
 buildAll().catch((err) => {

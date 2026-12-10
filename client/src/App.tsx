@@ -17,11 +17,16 @@ import Policies from "@/pages/Policies";
 import Contact from "@/pages/Contact";
 import ArticleView from "@/pages/ArticleView";
 import Partners from "@/pages/Partners";
+import Fees from "@/pages/Fees";
+import Publisher from "@/pages/Publisher";
+import Privacy from "@/pages/Privacy";
+import Terms from "@/pages/Terms";
+import Track from "@/pages/Track";
 
 /** Browser routing that treats "/articles/x/" and "/articles/x" as the same page
  * (prerendered pages are served from folders, so crawlers see trailing slashes). */
-const useCleanLocation: BaseLocationHook = () => {
-  const [location, navigate] = useBrowserLocation();
+const useCleanLocation: BaseLocationHook = (router?: any) => {
+  const [location, navigate] = useBrowserLocation(router);
   return [location.length > 1 ? location.replace(/\/+$/, "") : location, navigate];
 };
 
@@ -42,17 +47,22 @@ function AppRouter() {
       <Route path="/policies" component={Policies} />
       <Route path="/partners" component={Partners} />
       <Route path="/contact" component={Contact} />
+      <Route path="/fees" component={Fees} />
+      <Route path="/publisher" component={Publisher} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/terms" component={Terms} />
+      <Route path="/track" component={Track} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-function App() {
+export default function App({ ssrPath, ssrSearch }: { ssrPath?: string; ssrSearch?: string }) {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Router hook={useCleanLocation}>
+        <Router hook={useCleanLocation} ssrPath={ssrPath} ssrSearch={ssrSearch}>
           <AppRouter />
         </Router>
       </TooltipProvider>
@@ -60,4 +70,4 @@ function App() {
   );
 }
 
-export default App;
+
