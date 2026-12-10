@@ -95,3 +95,16 @@ The home hero, page banners, the submission banner and the footer carry a calm c
 | Pointer spotlight, reading progress | CSS only | `.pm-spot` cards, header hairline | Progress uses `animation-timeline: scroll()`; no JavaScript. |
 
 Licence texts are written to `/third-party-notices.txt` at build time (`script/third-party-notices.ts`) and linked from the footer.
+
+## Article summary layer (Phase 1 of the build plan)
+
+Order on the article page: Key Points → visual abstract (or the authors' own graphical abstract) → plain-language
+summary → abstract with language tabs → Research in context (collapsed) → full text → Declarations (with the
+authorship equity statement).
+
+- Every word in these blocks comes from the article record. The visual abstract card is rendered at build time
+  (`script/visual-abstract.ts`, satori + resvg) from the same fields, and doubles as the `og:image`.
+- Translations always show how they were made (`TRANSLATION_METHOD_LABEL`) and say the English abstract is the
+  version of record. Tabs follow the WAI-ARIA tabs pattern (arrow keys, Home/End); each panel carries `lang`/`dir`.
+- "Listen" uses the browser's own speech engine (Web Speech API): nothing is sent anywhere. It appears only where
+  the API exists and is disabled, with a reason, when the device has no voice for that language.

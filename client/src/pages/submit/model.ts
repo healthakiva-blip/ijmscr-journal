@@ -99,6 +99,19 @@ export interface Draft {
   abstractResults: string;
   abstractConclusion: string;
   abstractText: string;
+  /** Key Points (JAMA style), one or two sentences each; required for research articles */
+  kpQuestion: string;
+  kpFindings: string;
+  kpMeaning: string;
+  /** 60 to 150 words for patients and the public; required for research articles */
+  plainSummary: string;
+  /** Optional abstract translation supplied by the authors */
+  translationLang: string;
+  translationMethod: "" | "human" | "machine-reviewed" | "machine";
+  translator: string;
+  translationText: string;
+  /** Authorship equity statement; required when authors are based in more than one country */
+  equityStatement: string;
   mainTextWords: string;
   figures: string;
   tables: string;
@@ -146,6 +159,8 @@ export const emptyAuthor = (corresponding = false): Author => ({
 export const INITIAL_DRAFT: Draft = {
   articleType: "", studyDesign: "", specialty: "", title: "", runningTitle: "", keywords: "",
   abstractBackground: "", abstractMethods: "", abstractResults: "", abstractConclusion: "", abstractText: "",
+  kpQuestion: "", kpFindings: "", kpMeaning: "", plainSummary: "",
+  translationLang: "", translationMethod: "", translator: "", translationText: "", equityStatement: "",
   mainTextWords: "", figures: "", tables: "",
   authors: [emptyAuthor(true)], phone: "",
   humans: "", animals: "", committee: "", approvalNumber: "", approvalDate: "", consent: "", consentNote: "",
@@ -176,6 +191,22 @@ const DOC = ".doc,.docx";
 const DOC_PDF = ".pdf,.doc,.docx,.jpg,.jpeg,.png";
 
 export const isResearch = (d: Draft) => RESEARCH_TYPES.includes(d.articleType);
+/** Countries the authors are based in (distinct, as typed) */
+export const authorCountries = (d: Draft) =>
+  Array.from(new Set(d.authors.map((a) => a.country.trim().toLowerCase()).filter(Boolean)));
+export const needsEquityStatement = (d: Draft) => authorCountries(d).length > 1;
+export const TRANSLATION_LANGUAGES: Array<{ value: string; label: string }> = [
+  { value: "hi", label: "Hindi (हिन्दी)" }, { value: "te", label: "Telugu (తెలుగు)" }, { value: "ta", label: "Tamil (தமிழ்)" },
+  { value: "bn", label: "Bengali (বাংলা)" }, { value: "mr", label: "Marathi (मराठी)" }, { value: "ur", label: "Urdu (اردو)" },
+  { value: "ne", label: "Nepali (नेपाली)" }, { value: "ar", label: "Arabic (العربية)" }, { value: "es", label: "Spanish (Español)" },
+  { value: "fr", label: "French (Français)" }, { value: "pt", label: "Portuguese (Português)" }, { value: "sw", label: "Swahili (Kiswahili)" },
+  { value: "id", label: "Indonesian (Bahasa Indonesia)" }, { value: "zh", label: "Chinese (中文)" },
+];
+export const TRANSLATION_METHODS: Array<{ value: Draft["translationMethod"]; label: string }> = [
+  { value: "human", label: "Translated by a person fluent in both languages" },
+  { value: "machine-reviewed", label: "Machine translation, checked and corrected by a fluent reader" },
+  { value: "machine", label: "Machine translation, not checked" },
+];
 export const needsHumanEthics = (d: Draft) => d.humans === "yes" && ETHICS_LETTER_TYPES.includes(d.articleType);
 export const needsPatientConsent = (d: Draft) => d.articleType === "case_report" || d.articleType === "case_series";
 export const needsTrialRegistration = (d: Draft) => d.isTrial === "yes";
@@ -203,7 +234,7 @@ export function fileSlots(d: Draft): FileSlot[] {
 }
 
 // ── Validation per step ─────────────────────────────────────────────────────
-const words = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0);
+export const words = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0);
 export const abstractOf = (d: Draft) =>
   STRUCTURED_ABSTRACT_TYPES.includes(d.articleType)
     ? [
@@ -251,10 +282,25 @@ export function stepErrors(step: number, d: Draft, files: Files): string[] {
         const n = abstractWords(d);
         need(n <= (d.articleType === "case_report" ? 150 : 300), `The abstract has ${n} words; the limit is ${d.articleType === "case_report" ? 150 : 300}.`);
       }
+      if (isResearch(d)) {
+        need(d.kpQuestion.trim() && d.kpFindings.trim() && d.kpMeaning.trim(), "Complete the three Key Points: question, findings and meaning.");
+        ([["Question", d.kpQuestion], ["Findings", d.kpFindings], ["Meaning", d.kpMeaning]] as const).forEach(([k, v]) =>
+          need(words(v) <= 50, `Key Points ${k} has ${words(v)} words; keep it within 50.`));
+        const p = words(d.plainSummary);
+        need(p >= 60 && p <= 150, `The plain-language summary has ${p} words; write 60 to 150.`);
+      } else if (d.plainSummary.trim()) {
+        need(words(d.plainSummary) <= 150, "Keep the plain-language summary within 150 words.");
+      }
+      if (d.translationText.trim() || d.translationLang) {
+        need(d.translationLang, "Choose the language of the translated abstract.");
+        need(d.translationMethod, "Say how the abstract was translated.");
+        need(d.translationText.trim().length > 50, "Paste the translated abstract, or clear the language to skip it.");
+      }
       break;
     }
     case "authors":
       need(d.authors.length > 0, "Add at least one author.");
+      if (needsEquityStatement(d)) need(words(d.equityStatement) >= 30, "Authors are based in more than one country: write the authorship equity statement (at least 30 words).");
       d.authors.forEach((a, i) => {
         const who = `Author ${i + 1}`;
         need(a.name.trim(), `${who}: enter the full name.`);
@@ -321,6 +367,12 @@ export function toSubmission(d: Draft) {
     keywords: keywordList(d),
     abstract: abstractOf(d),
     abstractWords: abstractWords(d),
+    keyPoints: { question: d.kpQuestion.trim(), findings: d.kpFindings.trim(), meaning: d.kpMeaning.trim() },
+    plainSummary: d.plainSummary.trim(),
+    translation: d.translationText.trim()
+      ? { lang: d.translationLang, method: d.translationMethod, translator: d.translator.trim(), text: d.translationText.trim() }
+      : null,
+    equityStatement: needsEquityStatement(d) ? d.equityStatement.trim() : d.equityStatement.trim() || "",
     mainTextWords: d.mainTextWords,
     figures: d.figures,
     tables: d.tables,

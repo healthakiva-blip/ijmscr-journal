@@ -167,6 +167,13 @@ function handleManuscriptSubmission(data) {
       "Title": s.title, "Running title": s.runningTitle || "", "Keywords": (s.keywords || []).join("; "),
       "Abstract": String(s.abstract || "").substring(0, 5000), "Abstract words": s.abstractWords || "",
       "Main text words": s.mainTextWords || "", "Figures": s.figures || "", "Tables": s.tables || "",
+      "Key question": (s.keyPoints && s.keyPoints.question) || "", "Key findings": (s.keyPoints && s.keyPoints.findings) || "",
+      "Key meaning": (s.keyPoints && s.keyPoints.meaning) || "",
+      "Plain-language summary": String(s.plainSummary || "").substring(0, 3000),
+      "Abstract translation": s.translation
+        ? "## " + [s.translation.lang, s.translation.method, s.translation.translator].join(" | ") + "\n" + String(s.translation.text).substring(0, 6000)
+        : "",
+      "Equity statement": String(s.equityStatement || "").substring(0, 3000),
       "Corresponding author": corr.name, "Corresponding email": email, "Corresponding phone": s.phone || "",
       "Country": corr.country || "",
       "Authors": authors.map(function (a) { return a.name; }).join("; "), "Author count": authors.length,

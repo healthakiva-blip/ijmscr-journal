@@ -52,8 +52,32 @@ export interface Article {
   ethicsStatement?: string;
   dataAvailability?: string;
   trialRegistration?: string;
-  /** BMJ-style summary box shown above the article */
-  keyPoints?: { known?: string[]; adds?: string[]; implications?: string[] };
+  /**
+   * Summary box above the article. Either JAMA-style Key Points (question / findings / meaning,
+   * one or two sentences each) or BMJ-style lists (known / adds / implications), or both.
+   */
+  keyPoints?: {
+    question?: string; findings?: string; meaning?: string;
+    known?: string[]; adds?: string[]; implications?: string[];
+  };
+  /** Lancet-style "Research in context" panel */
+  researchInContext?: { before?: string; addedValue?: string; implications?: string };
+  /** 100 to 150 words for patients and the public, written by the authors */
+  plainLanguageSummary?: string;
+  /**
+   * Abstract translations. "method" must say honestly how it was made;
+   * machine translations are labelled as such on the page.
+   */
+  translations?: AbstractTranslation[];
+  /** Study design in plain words, shown on the visual abstract, e.g. "Cross-sectional study" */
+  studyDesign?: string;
+  /**
+   * Inputs for the visual abstract built at publication. Every word comes from the authors' accepted
+   * manuscript; nothing is generated. Without results the Key Points findings sentence is used.
+   */
+  visualAbstract?: { population?: string; setting?: string; results?: Array<{ label: string; value: string }> };
+  /** Authorship equity (reflexivity) statement for research done across countries */
+  equityStatement?: string;
   /** Files in the article folder's supplementary/ subfolder */
   supplementary?: Array<{ file: string; title: string }>;
   /** Image file in the article folder shown on cards and social shares, e.g. "graphical-abstract.png" */
@@ -66,6 +90,46 @@ export interface Article {
   hasPdf?: boolean;
   retractionNote?: string;
 }
+
+export interface AbstractTranslation {
+  /** BCP 47 language tag, e.g. "hi", "es", "fr", "pt-BR", "ar" */
+  lang: string;
+  title?: string;
+  abstract: string;
+  method: "human" | "machine-reviewed" | "machine";
+  /** Who translated or reviewed it */
+  translator?: string;
+}
+
+/** Display names for the languages we expect most; others fall back to Intl.DisplayNames */
+export const LANGUAGE_NAMES: Record<string, { english: string; native: string; dir?: "rtl" }> = {
+  en: { english: "English", native: "English" },
+  hi: { english: "Hindi", native: "हिन्दी" },
+  te: { english: "Telugu", native: "తెలుగు" },
+  ta: { english: "Tamil", native: "தமிழ்" },
+  bn: { english: "Bengali", native: "বাংলা" },
+  mr: { english: "Marathi", native: "मराठी" },
+  ur: { english: "Urdu", native: "اردو", dir: "rtl" },
+  ar: { english: "Arabic", native: "العربية", dir: "rtl" },
+  es: { english: "Spanish", native: "Español" },
+  fr: { english: "French", native: "Français" },
+  pt: { english: "Portuguese", native: "Português" },
+  "pt-BR": { english: "Portuguese (Brazil)", native: "Português (Brasil)" },
+  sw: { english: "Swahili", native: "Kiswahili" },
+  zh: { english: "Chinese", native: "中文" },
+  id: { english: "Indonesian", native: "Bahasa Indonesia" },
+  ne: { english: "Nepali", native: "नेपाली" },
+};
+export const languageName = (lang: string) => LANGUAGE_NAMES[lang] ?? { english: lang, native: lang };
+export const TRANSLATION_METHOD_LABEL: Record<AbstractTranslation["method"], string> = {
+  human: "Translated by a person",
+  "machine-reviewed": "Machine translation, checked by a fluent reader",
+  machine: "Machine translation, not checked by a person",
+};
+
+/** Does this article have enough author-supplied content for a visual abstract? */
+export const hasVisualAbstract = (a: Pick<Article, "keyPoints" | "visualAbstract">) =>
+  !!(a.keyPoints?.question && a.keyPoints?.meaning && (a.keyPoints?.findings || a.visualAbstract?.results?.length));
 
 export interface Affiliation {
   name: string;
@@ -115,7 +179,9 @@ export function summarize(a: Article): ArticleSummary {
     keywords: a.keywords,
     abstract: a.abstract.replace(/\s+/g, " ").slice(0, 600),
     featured: a.featured,
-    thumb: a.graphicalAbstract ? `/articles/${a.slug}/${a.graphicalAbstract}` : undefined,
+    thumb: a.graphicalAbstract
+      ? `/articles/${a.slug}/${a.graphicalAbstract}`
+      : hasVisualAbstract(a) ? `/articles/${a.slug}/visual-abstract.png` : undefined,
   };
 }
 

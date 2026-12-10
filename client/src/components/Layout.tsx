@@ -167,10 +167,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-1.5">
-            <Button variant="ghost" aria-label="Search the journal" aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"} onClick={() => setPaletteOpen(true)} data-testid="button-search-nav"
+            <Button variant="ghost" title="Search the journal" aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"} onClick={() => setPaletteOpen(true)} data-testid="button-search-nav"
               className="h-9 gap-2 px-2.5 lg:pr-1.5 lg:border lg:bg-muted/40 text-muted-foreground">
               <Search className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden lg:inline text-xs">Search</span>
+              <span className="sr-only lg:not-sr-only text-xs">Search</span>
               <kbd className="hidden lg:inline pm-mono text-[10px] rounded border bg-background px-1.5 py-0.5" aria-hidden="true">{isMac ? "⌘" : "Ctrl"} K</kbd>
             </Button>
             <Button

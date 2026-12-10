@@ -47,6 +47,15 @@ export function validate(a: Article, folder: string): string[] {
     req(existsSync(path.join(dir, "supplementary", s.file)), `supplementary file "supplementary/${s.file}" not found`),
   );
   (a.notices ?? []).forEach((n, i) => req(DATE.test(n.date) && n.text, `notice ${i + 1}: needs date (YYYY-MM-DD) and text`));
+  (a.translations ?? []).forEach((t, i) => {
+    req(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(t.lang ?? ""), `translation ${i + 1}: lang must be a language tag such as "hi" or "pt-BR"`);
+    req(t.lang !== "en", `translation ${i + 1}: the English abstract is the main abstract, not a translation`);
+    req(["human", "machine-reviewed", "machine"].includes(t.method), `translation ${i + 1}: method must be "human", "machine-reviewed" or "machine"`);
+    req(t.abstract?.trim().length > 50, `translation ${i + 1}: abstract text is missing`);
+  });
+  if (a.translations) req(new Set(a.translations.map((t) => t.lang)).size === a.translations.length, "translations: one entry per language");
+  (a.visualAbstract?.results ?? []).forEach((r, i) => req(r.label?.trim() && r.value?.trim(), `visualAbstract result ${i + 1}: needs label and value`));
+  if (a.visualAbstract) req(a.keyPoints?.question && a.keyPoints?.meaning, "visualAbstract needs keyPoints.question and keyPoints.meaning");
   return errs;
 }
 

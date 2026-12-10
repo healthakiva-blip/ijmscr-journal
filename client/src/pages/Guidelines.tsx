@@ -177,6 +177,25 @@ export default function Guidelines() {
               </AccordionContent>
             </AccordionItem>
 
+            <AccordionItem value="summaries" className="border rounded-lg px-4">
+              <AccordionTrigger className="text-base font-semibold py-4">
+                Key Points, plain-language summary, translations and equity statement
+              </AccordionTrigger>
+              <AccordionContent className="pb-4">
+                <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
+                  <p>Research articles (original research, short communications, case series, systematic reviews and meta-analyses) need two short summaries, entered in the submission form:</p>
+                  <ul>
+                    <li><strong>Key Points:</strong> three parts of one or two sentences each (up to 50 words): <em>Question</em> (what the study asked), <em>Findings</em> (the main result with its key number) and <em>Meaning</em> (what it means for patients or practice). They appear in a box above the article.</li>
+                    <li><strong>Plain-language summary:</strong> 60 to 150 words for patients and the public, in everyday words without abbreviations.</li>
+                  </ul>
+                  <p><strong>Visual abstract.</strong> On publication we build a visual abstract from your Key Points, study design, population and up to three results you report. It uses only your words and numbers, and you approve it at the proof stage.</p>
+                  <p><strong>Abstract in another language (optional).</strong> You may add your abstract in the language of the place where the research was done or of your readers. Tell us honestly how it was translated: by a fluent person, by machine and then checked, or by machine alone. It is published with that label beside the English abstract, which remains the version of record.</p>
+                  <p><strong>Authorship equity statement.</strong> When the authors are based in more than one country, describe how researchers from the country where the study took place were involved in its design, leadership, data and authorship. The statement is published with the article.</p>
+                  <p>Original research may also include an optional <strong>Research in context</strong> panel: evidence before this study, the added value of this study, and the implications of all the available evidence.</p>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+
             <AccordionItem value="references" className="border rounded-lg px-4">
               <AccordionTrigger className="text-base font-semibold py-4">
                 References (Vancouver Style)

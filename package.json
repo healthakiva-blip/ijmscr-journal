@@ -82,6 +82,9 @@
     "zod-validation-error": "^3.4.0"
   },
   "devDependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/typography": "^0.5.15",
     "@tailwindcss/vite": "^4.1.18",
     "@types/node": "20.19.27",
@@ -94,6 +97,7 @@
     "esbuild": "^0.25.0",
     "mammoth": "^1.13.1",
     "postcss": "^8.4.47",
+    "satori": "^0.64.3",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.20.5",
     "typescript": "5.6.3",

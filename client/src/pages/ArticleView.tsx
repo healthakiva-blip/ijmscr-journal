@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "wouter";
 import Layout from "@/components/Layout";
+import { KeyPointsBox, ResearchInContext, PlainSummary, AbstractSection, VisualAbstract } from "@/components/article/Summaries";
 import ArticleCard, { TypePill, fmtDate } from "@/components/ArticleCard";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -201,7 +202,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
 
   const issue = article.issue ? `, Issue ${article.issue}` : "";
   const corresponding = article.authors.filter((a) => a.corresponding && a.email);
-  const hasDeclarations = article.ethicsStatement || article.trialRegistration || article.dataAvailability || article.funding || article.conflictsOfInterest || article.authors.some((a) => a.roles?.length);
+  const hasDeclarations = article.equityStatement || article.ethicsStatement || article.trialRegistration || article.dataAvailability || article.funding || article.conflictsOfInterest || article.authors.some((a) => a.roles?.length);
   const toc: Array<[string, string]> = [
     ["abstract", "Abstract"],
     ...article.sections.map((s) => [s.id, s.title] as [string, string]),
@@ -210,7 +211,6 @@ function ArticleBody({ article }: { article: ArticlePage }) {
     ...(article.references?.length ? [["references", "References"] as [string, string]] : []),
     ["history", "Article history"],
   ];
-  const kp = article.keyPoints;
 
   return (
     <Layout>
@@ -274,39 +274,20 @@ function ArticleBody({ article }: { article: ArticlePage }) {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid lg:grid-cols-[minmax(0,1fr)_280px] gap-12 xl:gap-16">
         <article className="min-w-0 space-y-12">
-          {kp && (kp.known?.length || kp.adds?.length || kp.implications?.length) ? (
-            <section className="rounded-2xl border bg-primary/[0.04] p-6 grid sm:grid-cols-2 gap-6" aria-label="Key points">
-              {[["What is already known", kp.known], ["What this study adds", kp.adds], ["Implications for practice", kp.implications]]
-                .filter(([, v]) => (v as string[] | undefined)?.length)
-                .map(([h, v]) => (
-                  <div key={h as string}>
-                    <div className="pm-eyebrow text-primary mb-2 flex items-center gap-1.5"><Lightbulb className="h-3.5 w-3.5" /> {h as string}</div>
-                    <ul className="space-y-1.5 text-sm list-disc pl-5">{(v as string[]).map((x, i) => <li key={i}>{x}</li>)}</ul>
-                  </div>
-                ))}
-            </section>
-          ) : null}
+          <KeyPointsBox article={article} />
 
-          {article.graphicalAbstract && (
+          {article.graphicalAbstract ? (
             <figure>
               <img src={`/articles/${article.slug}/${article.graphicalAbstract}`} alt={`Graphical abstract: ${article.title}`} className="w-full rounded-xl border" loading="lazy" />
               <figcaption className="pm-eyebrow text-muted-foreground mt-2">Graphical abstract</figcaption>
             </figure>
-          )}
+          ) : <VisualAbstract article={article} />}
 
-          <section id="abstract" className="scroll-mt-24">
-            <h2 className="font-serif text-[1.625rem] font-semibold mb-5">Abstract</h2>
-            <div className="space-y-4 font-serif text-[1.0625rem] leading-[1.7] text-foreground/90 max-w-[68ch] rounded-lg bg-card border p-6" data-testid="abstract-body">
-              {splitAbstract(article.abstract).map((s, i) => (
-                <p key={i}>{s.heading && <span className="font-semibold text-foreground">{s.heading}: </span>}{s.body}</p>
-              ))}
-            </div>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {article.keywords.map((k) => (
-                <Link key={k} href={`/articles?q=${encodeURIComponent(k)}`} className="text-xs rounded-full border px-3 py-1 hover:border-primary hover:text-primary">{k}</Link>
-              ))}
-            </div>
-          </section>
+          <PlainSummary article={article} />
+
+          <AbstractSection article={article} />
+
+          <ResearchInContext article={article} />
 
           {article.bodyHtml && (
             <div ref={bodyRef} className="pm-fulltext" dangerouslySetInnerHTML={{ __html: article.bodyHtml }} />
@@ -337,6 +318,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
                   ["Data availability", article.dataAvailability],
                   ["Funding", article.funding],
                   ["Competing interests", article.conflictsOfInterest],
+                  ["Authorship equity statement", article.equityStatement],
                 ] as const).filter(([, v]) => v).map(([k, v]) => (
                   <div key={k}><dt className="pm-eyebrow text-muted-foreground mb-1">{k}</dt><dd>{v}</dd></div>
                 ))}

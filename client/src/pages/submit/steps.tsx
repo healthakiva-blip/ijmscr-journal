@@ -11,6 +11,7 @@ import {
   ANIMAL_ETHICS_BODIES, ARTICLE_TYPE_OPTIONS, CREDIT_ROLES, NO_ABSTRACT_TYPES, SPECIALTY_OPTIONS, STEPS, STRUCTURED_ABSTRACT_TYPES,
   STUDY_DESIGNS, TRIAL_REGISTRIES, abstractWords, emptyAuthor, fileSlots, guidelineFor, isResearch, keywordList,
   needsHumanEthics, needsPatientConsent, newId, type Draft, type Files, type Reviewer,
+  TRANSLATION_LANGUAGES, TRANSLATION_METHODS, authorCountries, needsEquityStatement, words as countWords,
 } from "./model";
 import { Choice, Field, FileInput, Note, YES_NO } from "./fields";
 
@@ -122,6 +123,48 @@ export function StepManuscript({ d, set }: StepProps) {
           )}
         </div>
       )}
+      {!NO_ABSTRACT_TYPES.includes(d.articleType) && (
+        <section className="space-y-4 rounded-xl border p-4 sm:p-5 bg-primary/[0.03]" aria-labelledby="kp-h">
+          <div>
+            <h3 id="kp-h" className="font-semibold">Key Points{isResearch(d) ? "" : " (optional)"}</h3>
+            <p className="text-sm text-muted-foreground mt-1">
+              One or two sentences each. They appear in a box above your article and on its visual abstract, which is built
+              from these words only, so write them exactly as you want them read.
+            </p>
+          </div>
+          <Counted id="kp-q" label="Question: what did the study ask?" value={d.kpQuestion} onChange={(v) => set({ kpQuestion: v })} rows={2} required={isResearch(d)} />
+          <Counted id="kp-f" label="Findings: the main result, with its key number" value={d.kpFindings} onChange={(v) => set({ kpFindings: v })} rows={2} required={isResearch(d)} />
+          <Counted id="kp-m" label="Meaning: what it means for patients or practice" value={d.kpMeaning} onChange={(v) => set({ kpMeaning: v })} rows={2} required={isResearch(d)} />
+          <Field label="Plain-language summary" required={isResearch(d)} htmlFor="pls"
+            help={`${countWords(d.plainSummary)} words (60 to 150). For patients and the public: everyday words, no abbreviations.`}>
+            <Textarea id="pls" rows={4} value={d.plainSummary} onChange={(e) => set({ plainSummary: e.target.value })} />
+          </Field>
+        </section>
+      )}
+      {!NO_ABSTRACT_TYPES.includes(d.articleType) && (
+        <details className="rounded-xl border p-4 sm:p-5 group" open={!!(d.translationLang || d.translationText)}>
+          <summary className="cursor-pointer font-semibold">Abstract in another language (optional)</summary>
+          <p className="text-sm text-muted-foreground mt-2 mb-4">
+            Add your abstract in the language of the place where the research was done, or of your readers. It is published beside
+            the English abstract with an honest label saying how it was translated.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <Field label="Language" htmlFor="tr-lang">
+              <SelectField id="tr-lang" value={d.translationLang} onChange={(v) => set({ translationLang: v })} placeholder="Choose a language" options={TRANSLATION_LANGUAGES} />
+            </Field>
+            <Field label="How it was translated" htmlFor="tr-method">
+              <SelectField id="tr-method" value={d.translationMethod} onChange={(v) => set({ translationMethod: v as Draft["translationMethod"] })} placeholder="Choose one" options={TRANSLATION_METHODS as Array<{ value: string; label: string }>} />
+            </Field>
+          </div>
+          <div className="mt-4 space-y-4">
+            <Field label="Translator or reviewer (optional)" htmlFor="tr-who"><Input id="tr-who" value={d.translator} onChange={(e) => set({ translator: e.target.value })} /></Field>
+            <Field label="Translated abstract" htmlFor="tr-text" help="Include the translated title on the first line if you have one.">
+              <Textarea id="tr-text" rows={6} value={d.translationText} onChange={(e) => set({ translationText: e.target.value })}
+                lang={d.translationLang || undefined} dir={["ar", "ur"].includes(d.translationLang) ? "rtl" : "auto"} />
+            </Field>
+          </div>
+        </details>
+      )}
       <div className="grid grid-cols-3 gap-4">
         <Field label="Main text words" htmlFor="wc"><Input id="wc" inputMode="numeric" value={d.mainTextWords} onChange={(e) => set({ mainTextWords: e.target.value.replace(/\D/g, "") })} /></Field>
         <Field label="Figures" htmlFor="figs"><Input id="figs" inputMode="numeric" value={d.figures} onChange={(e) => set({ figures: e.target.value.replace(/\D/g, "") })} /></Field>
@@ -192,6 +235,23 @@ export function StepAuthors({ d, set }: StepProps) {
         </fieldset>
       ))}
       <Button type="button" variant="outline" className="gap-2" onClick={() => set({ authors: [...d.authors, emptyAuthor(false)] })}><Plus className="h-4 w-4" /> Add author</Button>
+      {needsEquityStatement(d) && (
+        <section className="rounded-xl border border-violet-300/60 dark:border-violet-800/70 bg-violet-50/50 dark:bg-violet-950/20 p-4 sm:p-5 space-y-3" aria-labelledby="eq-h">
+          <h3 id="eq-h" className="font-semibold">Authorship equity statement</h3>
+          <p className="text-sm text-muted-foreground">
+            Your authors are based in {authorCountries(d).length} countries. Following the consensus on equitable authorship in
+            global health research, tell readers how the partnership was fair. It is published with the article.
+          </p>
+          <ul className="text-sm list-disc pl-5 space-y-1 text-foreground/85">
+            <li>Who led the study, and were researchers from the country where it was done involved from design onwards?</li>
+            <li>Who holds the data, and who will benefit from the results locally?</li>
+            <li>How were authorship positions (first, last, corresponding) decided?</li>
+          </ul>
+          <Field label="Statement" required htmlFor="equity" help={`${countWords(d.equityStatement)} words (at least 30).`}>
+            <Textarea id="equity" rows={5} value={d.equityStatement} onChange={(e) => set({ equityStatement: e.target.value })} />
+          </Field>
+        </section>
+      )}
     </div>
   );
 }
@@ -427,7 +487,11 @@ export function StepReview({ d, set, files, goTo }: StepProps) {
   return (
     <div className="space-y-4">
       {section("Article", 0, [["Type", type], ["Specialty", d.specialty], ["Design", STUDY_DESIGNS.find((s) => s.value === d.studyDesign)?.label ?? ""], ["Reporting guideline", guidelineFor(d.articleType, d.studyDesign)]])}
-      {section("Title & abstract", 1, [["Title", d.title], ["Keywords", keywordList(d).join("; ")], ["Abstract", `${abstractWords(d)} words`]])}
+      {section("Title & abstract", 1, [["Title", d.title], ["Keywords", keywordList(d).join("; ")], ["Abstract", `${abstractWords(d)} words`],
+        ["Key Points", [d.kpQuestion, d.kpFindings, d.kpMeaning].filter(Boolean).length ? "Question, findings, meaning" : ""],
+        ["Plain-language summary", d.plainSummary.trim() ? `${countWords(d.plainSummary)} words` : ""],
+        ["Translated abstract", d.translationText.trim() ? TRANSLATION_LANGUAGES.find((l) => l.value === d.translationLang)?.label ?? d.translationLang : "None"]])}
+      {needsEquityStatement(d) && section("Authorship equity", 2, [["Statement", `${countWords(d.equityStatement)} words`]])}
       {section("Authors", 2, d.authors.map((a, i) => [`${i + 1}${a.corresponding ? " (corr.)" : ""}`, `${a.name}, ${a.institution}, ${a.country}`]))}
       {section("Ethics", 3, [["Human participants", d.humans], ["Ethics approval", needsHumanEthics(d) ? `${d.committee}, ${d.approvalNumber}, ${d.approvalDate}` : "Not required"], ["Animals", d.animals === "yes" ? `${d.animalCountry}, ${d.animalApproval}` : d.animals], ["Trial registration", d.isTrial === "yes" ? `${d.trialRegistry} ${d.trialNumber}` : "Not a trial"]])}
       {section("Declarations", 4, [["Funding", d.funding], ["Competing interests", d.competingInterests], ["AI use", d.aiUse === "yes" ? d.aiDescription : "No"]])}

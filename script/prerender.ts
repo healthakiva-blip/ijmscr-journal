@@ -7,6 +7,7 @@
  *   /404.html  /sitemap.xml  /robots.txt  /feed.xml  /feeds/<specialty>.xml
  *   netlify/functions/oai-records.mjs    data for the OAI-PMH and metrics functions
  */
+import { writeVisualAbstract } from "./visual-abstract";
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, statSync } from "fs";
 import path from "path";
 import { pathToFileURL } from "url";
@@ -15,6 +16,7 @@ import { JOURNAL } from "../shared/journal";
 import {
   type Article, type ArticlePage, escapeHtml as e, scholarMetaTags, jsonLd, articlePath, articleUrl,
   fullName, doiUrl,
+  hasVisualAbstract,
 } from "../shared/articles";
 import { CONTENT_DIR, loadArticles } from "./content";
 import { loadArticlePage } from "./article-data";
@@ -115,7 +117,9 @@ export async function prerender() {
         title: `${a.title} | ${JOURNAL.shortName}`,
         description: a.abstract.replace(/\s+/g, " ").slice(0, 300),
         head: `${metas}\n    <meta property="og:type" content="article" />\n${ld}`,
-        image: a.graphicalAbstract ? `${JOURNAL.siteUrl}/articles/${a.slug}/${a.graphicalAbstract}` : undefined,
+        image: a.graphicalAbstract
+          ? `${JOURNAL.siteUrl}/articles/${a.slug}/${a.graphicalAbstract}`
+          : hasVisualAbstract(a) ? `${JOURNAL.siteUrl}/articles/${a.slug}/visual-abstract.png` : undefined,
         app: render(`/articles/${a.slug}`, page),
         tail: `<script id="pm-article-data" type="application/json">${dataJson.replace(/</g, "\\u003c")}</script>\n`,
       }),
@@ -123,6 +127,7 @@ export async function prerender() {
     // Files: PDF (renamed to <slug>.pdf), figures, graphical abstract, supplementary
     copyDir(path.join(CONTENT_DIR, a.slug), dir, (f) => ["article.json", "body.html", "article.pdf", "index.html", "data.json"].includes(f));
     try { copyFileSync(path.join(CONTENT_DIR, a.slug, "article.pdf"), path.join(dir, `${a.slug}.pdf`)); } catch { /* hasPdf: false */ }
+    await writeVisualAbstract(a, dir);
   }
 
   // ── sitemap.xml / robots.txt ────────────────────────────────────────────

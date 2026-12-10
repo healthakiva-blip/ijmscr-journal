@@ -29,8 +29,15 @@ content/articles/pm-2027-001/
    - `volume` (2027 = 1, 2028 = 2 …) and `elocator` (`e001`, `e002` … in publication order)
    - `dates` as `YYYY-MM-DD`
    - `references` — one string per reference, Vancouver style (these feed Google Scholar and Crossref citation matching)
-   - optional: `keyPoints` (What is already known / What this study adds / Implications), `dataAvailability`,
+   - optional: `keyPoints` (JAMA-style `question` / `findings` / `meaning`, and/or BMJ-style `known` / `adds` /
+     `implications` lists), `researchInContext` (`before` / `addedValue` / `implications`), `plainLanguageSummary`,
+     `studyDesign`, `equityStatement`, `translations` (`[{ lang, title?, abstract, method, translator? }]`, where
+     `method` is `human`, `machine-reviewed` or `machine` and is shown to readers), `visualAbstract`
+     (`population`, `setting`, up to three `results` as `{ label, value }`), `dataAvailability`,
      `trialRegistration`, structured `funders`, CRediT `roles` per author, ROR IDs on affiliations, `featured`
+   - a visual abstract PNG (`visual-abstract.png`, also the social share image) is built automatically when
+     `keyPoints.question`, `keyPoints.meaning` and either `keyPoints.findings` or `visualAbstract.results` are
+     present. It uses only those words. Copy numbers exactly as the paper reports them.
    - leave `doi` empty until the DOI is actually registered
 4. **Add the PDF** as `article.pdf` in the same folder. The article title must be in large type at the top
    of page 1 with authors directly beneath it, and the reference list must be headed "References"
