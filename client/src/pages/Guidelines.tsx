@@ -284,7 +284,7 @@ export default function Guidelines() {
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
-                  <p>IJMSCR charges a modest Article Processing Charge (APC) to cover peer review management, copyediting, typesetting, DOI registration, and hosting costs.</p>
+                  <p>Project Medicine charges a modest Article Processing Charge (APC) to cover peer review management, copyediting, typesetting, DOI registration, and hosting costs.</p>
                   <table className="text-sm">
                     <thead>
                       <tr className="border-b">

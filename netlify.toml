@@ -2,8 +2,29 @@
   command = "npm run build"
   publish = "dist/public"
 
-# SPA redirect — all routes go to index.html (hash routing handles the rest)
+[functions]
+  directory = "netlify/functions"
+
+# OAI-PMH endpoint for harvesters (BASE, CORE, DOAJ). Must come before the SPA fallback.
+[[redirects]]
+  from = "/oai"
+  to = "/.netlify/functions/oai"
+  status = 200
+
+# Old hash-era and archive URLs
+[[redirects]]
+  from = "/archive"
+  to = "/articles/"
+  status = 301
+
+# SPA fallback. Prerendered files (articles, sitemap, feed) are served first because this rule is not forced.
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+[[headers]]
+  for = "/articles/*.pdf"
+  [headers.values]
+    Content-Disposition = "inline"
+    Cache-Control = "public, max-age=86400"

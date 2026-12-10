@@ -122,7 +122,7 @@ export default function PeerReview() {
                 Peer Review Process
               </h1>
               <p className="text-white/80 text-sm sm:text-base max-w-2xl leading-relaxed">
-                IJMSCR employs a rigorous double-blind peer review process to ensure the scientific
+                Project Medicine employs a rigorous double-blind peer review process to ensure the scientific
                 integrity, validity, and significance of all published research.
               </p>
               <div className="flex flex-wrap gap-3 mt-5">
@@ -150,7 +150,7 @@ export default function PeerReview() {
           <Card>
             <CardContent className="p-5 text-sm text-muted-foreground leading-relaxed space-y-3">
               <p>
-                All manuscripts submitted to IJMSCR are subject to double-blind peer review, in
+                All manuscripts submitted to Project Medicine are subject to double-blind peer review, in
                 which neither the authors nor the reviewers know each other's identities throughout
                 the review process. This approach minimises bias and ensures that manuscripts are
                 evaluated solely on their scientific merit.
@@ -178,7 +178,7 @@ export default function PeerReview() {
                 and is responsible for coordinating the review and making the editorial decision.
               </p>
               <p>
-                IJMSCR aims to provide authors with a first decision within <strong>6–8 weeks</strong>{" "}
+                Project Medicine aims to provide authors with a first decision within <strong>6–8 weeks</strong>{" "}
                 of submission. We are committed to providing constructive, thorough, and timely
                 reviews that help authors improve their manuscripts regardless of the final decision.
               </p>
@@ -271,7 +271,7 @@ export default function PeerReview() {
                 <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
                   <p>
                     The handling editor selects reviewers based on their expertise, publication record, and
-                    availability. IJMSCR uses a combination of the editorial team's network, suggestions
+                    availability. Project Medicine uses a combination of the editorial team's network, suggestions
                     from authors (who may suggest up to 4 reviewers and up to 2 reviewers to exclude), and
                     editorial databases.
                   </p>
@@ -326,7 +326,7 @@ export default function PeerReview() {
                 <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
                   <p>
                     Reviewers play a critical role in maintaining the quality and integrity of
-                    published research. IJMSCR asks reviewers to evaluate manuscripts using the
+                    published research. Project Medicine asks reviewers to evaluate manuscripts using the
                     structured review form provided, covering the following dimensions:
                   </p>
                   <div className="grid sm:grid-cols-2 gap-3">
@@ -336,7 +336,7 @@ export default function PeerReview() {
                       { title: "Clarity & Presentation", desc: "Is the manuscript clearly written and logically structured? Are figures and tables appropriate and well-labelled?" },
                       { title: "Ethical Compliance", desc: "Is there evidence of ethics approval and informed consent where required? Are data availability and conflicts of interest addressed?" },
                       { title: "Reference Accuracy", desc: "Are claims supported by appropriate citations? Is important relevant literature cited?" },
-                      { title: "Scope Fit", desc: "Is the content appropriate for IJMSCR's scope and readership?" },
+                      { title: "Scope Fit", desc: "Is the content appropriate for Project Medicine's scope and readership?" },
                     ].map((item) => (
                       <div key={item.title} className="bg-muted/40 rounded-lg p-3">
                         <p className="font-semibold text-foreground text-xs mb-1">{item.title}</p>
@@ -474,7 +474,7 @@ export default function PeerReview() {
               <div>
                 <h3 className="font-semibold text-sm mb-1">Become a Reviewer</h3>
                 <p className="text-sm text-muted-foreground">
-                  Experienced researchers are invited to join the IJMSCR reviewer panel. If you are
+                  Experienced researchers are invited to join the Project Medicine reviewer panel. If you are
                   interested in contributing to our peer review process, please contact us at{" "}
                   <a href="mailto:support@akivahealth.com" className="text-primary hover:underline">
                     support@akivahealth.com

@@ -1,193 +1,133 @@
+import { Link } from "wouter";
 import Layout from "@/components/Layout";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { BookOpen, Target, Eye, Award, Globe, FileCheck } from "lucide-react";
+import { SPECIALTIES } from "@/lib/content";
+import { JOURNAL, ARTICLE_TYPES } from "@shared/journal";
+import { Target, Eye, CircleDashed } from "lucide-react";
+
+const INDEXING = [
+  ["Google Scholar", "From the first published article"],
+  ["Crossref (DOI registration)", "Membership application in preparation"],
+  ["ISSN (online)", "Application after the first articles are online"],
+  ["OpenAlex, Dimensions, BASE", "Automatic once DOIs and OAI-PMH are live"],
+  ["DOAJ", "Eligible after 10 published research articles"],
+  ["PubMed Central", "Target: 2-year publishing record and 25+ articles"],
+  ["Scopus, Embase", "After a sustained publishing record"],
+];
 
 export default function About() {
+  const facts: Array<[string, string]> = [
+    ["Full title", JOURNAL.title],
+    ["Abbreviation", `${JOURNAL.abbreviation} (provisional)`],
+    ["Publisher", `${JOURNAL.publisher}, ${JOURNAL.publisherLocation}`],
+    ["Editor-in-Chief", JOURNAL.editorInChief],
+    ["eISSN", JOURNAL.eissn ?? "Application in progress"],
+    ["Publication model", JOURNAL.publicationModel],
+    ["Peer review", "Double-blind, minimum two reviewers"],
+    ["Access & licence", `Immediate open access, ${JOURNAL.license.name}`],
+    ["Language", "English"],
+    ["Format", "Online (HTML + PDF)"],
+  ];
+
   return (
     <Layout>
-      {/* Header */}
-      <section className="journal-gradient dark:journal-gradient-dark text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h1 className="font-serif text-3xl font-bold mb-2 text-white">About IJMSCR</h1>
-          <p className="text-white/80">International Journal of Medical Sciences &amp; Clinical Research</p>
+      <section className="pm-ink text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+          <div className="pm-eyebrow text-cyan-300/90 mb-3">About</div>
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">{JOURNAL.title}</h1>
+          <p className="text-white/70 max-w-3xl">{JOURNAL.scope}</p>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="grid lg:grid-cols-3 gap-10">
-          {/* Main content */}
-          <div className="lg:col-span-2 space-y-8">
-            <section>
-              <h2 className="font-serif text-xl font-bold mb-3">About the Journal</h2>
-              <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
-                <p>
-                  The International Journal of Medical Sciences and Clinical Research (IJMSCR) is a 
-                  peer-reviewed, open-access, multidisciplinary journal published by Akiva Health. 
-                  IJMSCR accepts original research, case reports, review articles, short communications, 
-                  meta-analyses, and letters to the editor across all medical specialties — pre-clinical, 
-                  para-clinical, clinical, and super specialty.
-                </p>
-                <p>
-                  Founded with the mission of providing a credible, accessible platform for medical 
-                  researchers worldwide, IJMSCR maintains the highest standards of peer review and 
-                  publication ethics while ensuring a fast, supportive editorial process.
-                </p>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="font-serif text-xl font-bold mb-3">Scope</h2>
-              <p className="text-sm text-muted-foreground mb-4">
-                IJMSCR covers all medical specialties including but not limited to:
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-3 gap-12">
+        <div className="lg:col-span-2 space-y-12">
+          <section>
+            <h2 className="font-serif text-2xl font-bold mb-3">About the journal</h2>
+            <div className="space-y-3 text-muted-foreground">
+              <p>
+                {JOURNAL.shortName} is a peer-reviewed, open-access journal published by {JOURNAL.publisher}. It accepts
+                original research, case reports and case series, systematic reviews and meta-analyses, narrative reviews,
+                short communications and letters across every medical and surgical specialty.
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {[
-                  "Anatomy", "Physiology", "Biochemistry", "Pathology", "Microbiology",
-                  "Pharmacology", "Community Medicine", "Forensic Medicine",
-                  "General Medicine", "General Surgery", "Obstetrics & Gynecology",
-                  "Pediatrics", "Orthopedics", "Ophthalmology", "ENT",
-                  "Psychiatry", "Anesthesiology", "Radiology", "Dermatology",
-                  "Pulmonology", "Cardiology", "Nephrology", "Neurology",
-                  "Gastroenterology", "Oncology", "Emergency Medicine"
-                ].map((s) => (
-                  <Badge key={s} variant="outline" className="justify-center py-1.5 text-xs">
-                    {s}
-                  </Badge>
-                ))}
-              </div>
-            </section>
+              <p>
+                The journal takes a global health perspective: we welcome work from any country and any care setting,
+                from rural primary care to tertiary surgical centres, and we particularly value research from settings
+                that are under-represented in the medical literature.
+              </p>
+            </div>
+          </section>
 
-            <section>
-              <h2 className="font-serif text-xl font-bold mb-3">Mission & Vision</h2>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Card>
-                  <CardContent className="p-5">
-                    <Target className="h-5 w-5 text-primary mb-2" />
-                    <h3 className="font-semibold text-sm mb-1">Mission</h3>
-                    <p className="text-sm text-muted-foreground">
-                      To provide a rigorous yet accessible platform for medical research publication, 
-                      particularly supporting Indian PG students, residents, and faculty while maintaining 
-                      international standards.
-                    </p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardContent className="p-5">
-                    <Eye className="h-5 w-5 text-primary mb-2" />
-                    <h3 className="font-semibold text-sm mb-1">Vision</h3>
-                    <p className="text-sm text-muted-foreground">
-                      To become a recognized, indexed journal contributing to the global body of 
-                      medical knowledge through high-quality, evidence-based research publication.
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="font-serif text-xl font-bold mb-3">Target Audience</h2>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
-                  Indian postgraduate medical students and residents
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
-                  Medical faculty and educators across all specialties
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
-                  Clinical and public health researchers worldwide
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
-                  Healthcare professionals seeking evidence-based literature
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="font-serif text-xl font-bold mb-3">Publication Model</h2>
-              <div className="text-sm text-muted-foreground space-y-2">
-                <p><strong className="text-foreground">Frequency:</strong> Quarterly (4 issues per year)</p>
-                <p><strong className="text-foreground">Access:</strong> Open Access under Creative Commons Attribution 4.0 International License (CC BY 4.0)</p>
-                <p><strong className="text-foreground">Peer Review:</strong> Double-blind peer review</p>
-                <p><strong className="text-foreground">Language:</strong> English</p>
-                <p><strong className="text-foreground">Format:</strong> Online</p>
-              </div>
-            </section>
-          </div>
-
-          {/* Sidebar */}
-          <div className="space-y-4">
-            <Card className="bg-primary text-white">
-              <CardContent className="p-5">
-                <h3 className="font-semibold mb-3">Journal Information</h3>
-                <dl className="space-y-2.5 text-sm">
-                  <div>
-                    <dt className="text-white/70 text-xs">Publisher</dt>
-                    <dd className="font-medium">Akiva Health</dd>
-                  </div>
-                  <div>
-                    <dt className="text-white/70 text-xs">Editor-in-Chief</dt>
-                    <dd className="font-medium">Dr. Akhileshwar Reddy</dd>
-                    <dd className="text-white/80 text-xs">MBBS, MD (Community Medicine)</dd>
-                  </div>
-                  <div>
-                    <dt className="text-white/70 text-xs">ISSN</dt>
-                    <dd className="font-medium">Application in progress</dd>
-                  </div>
-                  <div>
-                    <dt className="text-white/70 text-xs">Frequency</dt>
-                    <dd className="font-medium">Quarterly</dd>
-                  </div>
-                  <div>
-                    <dt className="text-white/70 text-xs">Language</dt>
-                    <dd className="font-medium">English</dd>
-                  </div>
-                </dl>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="p-5">
-                <h3 className="font-semibold text-sm mb-3">Indexing Status</h3>
-                <div className="space-y-2">
-                  {[
-                    { name: "Google Scholar", status: "Applied" },
-                    { name: "DOAJ", status: "Planned" },
-                    { name: "PubMed / PMC", status: "Planned" },
-                    { name: "Scopus", status: "Planned" },
-                    { name: "Index Copernicus", status: "Planned" },
-                    { name: "CrossRef / DOI", status: "Applied" },
-                  ].map((idx) => (
-                    <div key={idx.name} className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">{idx.name}</span>
-                      <Badge variant="outline" className="text-xs">
-                        {idx.status}
-                      </Badge>
-                    </div>
-                  ))}
+          <section>
+            <h2 className="font-serif text-2xl font-bold mb-4">Scope</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {SPECIALTIES.map((s) => (
+                <div key={s.name} className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm">
+                  <s.icon className="h-4 w-4 text-primary shrink-0" /> {s.name}
                 </div>
-                <p className="text-xs text-muted-foreground mt-4">
-                  Indexing applications will be submitted as the journal publishes its first issues.
-                </p>
-              </CardContent>
-            </Card>
+              ))}
+            </div>
+            <p className="text-sm text-muted-foreground mt-3">Submissions from specialties not listed here are equally welcome.</p>
+          </section>
 
-            <Card>
-              <CardContent className="p-5">
-                <h3 className="font-semibold text-sm mb-3">Institutional Discount</h3>
-                <p className="text-sm text-muted-foreground">
-                  50% discount on publication fees when the first or corresponding author is from a 
-                  partner university or medical college.
-                </p>
-                <Badge variant="secondary" className="mt-2">Partners welcome</Badge>
-              </CardContent>
-            </Card>
-          </div>
+          <section className="grid sm:grid-cols-2 gap-4">
+            <div className="rounded-xl border p-5">
+              <Target className="h-5 w-5 text-primary mb-2" />
+              <h3 className="font-semibold mb-1">Mission</h3>
+              <p className="text-sm text-muted-foreground">
+                Publish sound clinical and surgical evidence quickly and openly, with rigorous peer review and the
+                metadata that makes every article discoverable worldwide.
+              </p>
+            </div>
+            <div className="rounded-xl border p-5">
+              <Eye className="h-5 w-5 text-primary mb-2" />
+              <h3 className="font-semibold mb-1">Vision</h3>
+              <p className="text-sm text-muted-foreground">
+                Become a trusted, indexed home for practice-changing research from every region, including
+                PubMed Central inclusion once the journal meets its eligibility requirements.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="font-serif text-2xl font-bold mb-4">Article types</h2>
+            <div className="flex flex-wrap gap-2">
+              {Object.values(ARTICLE_TYPES).map((t) => <span key={t} className="rounded-full border px-3 py-1 text-sm">{t}</span>)}
+            </div>
+            <p className="text-sm text-muted-foreground mt-3">
+              Word limits and structure for each type are in the <Link href="/guidelines" className="text-primary hover:underline">author guidelines</Link>.
+            </p>
+          </section>
+
+          <section id="indexing">
+            <h2 className="font-serif text-2xl font-bold mb-2">Indexing status</h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              {JOURNAL.shortName} is a new journal and is not yet indexed in any database. This list shows our
+              roadmap honestly; an entry changes only when that database has accepted the journal.
+            </p>
+            <div className="rounded-xl border divide-y">
+              {INDEXING.map(([name, when]) => (
+                <div key={name} className="flex items-center gap-3 px-4 py-3">
+                  <CircleDashed className="h-4 w-4 text-muted-foreground shrink-0" />
+                  <span className="text-sm font-medium flex-1">{name}</span>
+                  <span className="text-xs text-muted-foreground text-right">{when}</span>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
+
+        <aside className="space-y-4">
+          <dl className="rounded-xl border p-5 space-y-3 text-sm">
+            <div className="pm-eyebrow text-muted-foreground">Journal information</div>
+            {facts.map(([k, v]) => (
+              <div key={k}><dt className="text-muted-foreground text-xs">{k}</dt><dd className="font-medium">{v}</dd></div>
+            ))}
+          </dl>
+          <div className="rounded-xl border p-5 text-sm space-y-2">
+            <div className="pm-eyebrow text-muted-foreground">Contact</div>
+            <p>Editorial office: <a className="text-primary" href={`mailto:${JOURNAL.editorialEmail}`}>{JOURNAL.editorialEmail}</a></p>
+            <p>WhatsApp: {JOURNAL.whatsapp}</p>
+          </div>
+        </aside>
       </div>
     </Layout>
   );

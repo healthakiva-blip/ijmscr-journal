@@ -1,132 +1,140 @@
 import { Link, useLocation } from "wouter";
 import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon, ChevronDown } from "lucide-react";
+import { Menu, X, Sun, Moon, Search, ChevronDown, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { JOURNAL } from "@shared/journal";
 
-const navItems = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Author Guidelines", href: "/guidelines" },
-  { label: "Submit Manuscript", href: "/submit" },
-  { label: "Archive", href: "/archive" },
-  { label: "Editorial Board", href: "/editorial-board" },
-  { label: "Partners", href: "/partners" },
-  { label: "Policies", href: "/policies" },
-  { label: "Contact", href: "/contact" },
+type NavLink = { label: string; href: string; desc?: string };
+type NavGroup = { label: string; items: NavLink[] };
+
+const NAV: Array<NavLink | NavGroup> = [
+  { label: "Articles", href: "/articles" },
+  {
+    label: "For Authors",
+    items: [
+      { label: "Submit a manuscript", href: "/submit", desc: "Online submission in about 10 minutes" },
+      { label: "Author guidelines", href: "/guidelines", desc: "Article types, formatting, references" },
+      { label: "Peer review", href: "/peer-review", desc: "How every manuscript is evaluated" },
+      { label: "Ethics & integrity", href: "/ethics", desc: "COPE, ICMJE, consent, AI use" },
+    ],
+  },
+  {
+    label: "About",
+    items: [
+      { label: "About the journal", href: "/about", desc: "Aims, scope and indexing status" },
+      { label: "Editorial board", href: "/editorial-board", desc: "Editors and reviewer network" },
+      { label: "Policies", href: "/policies", desc: "Open access, licensing, archiving" },
+      { label: "Partner with us", href: "/partners", desc: "Institutions, societies, editors" },
+      { label: "Contact", href: "/contact", desc: "Editorial office" },
+    ],
+  },
 ];
 
-function JournalLogo() {
+export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
   return (
-    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-label="IJMSCR Logo">
-      <rect x="2" y="2" width="36" height="36" rx="4" stroke="currentColor" strokeWidth="2"/>
-      <path d="M8 10h24M8 14h24M8 18h18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.4"/>
-      <text x="20" y="33" textAnchor="middle" fill="currentColor" fontFamily="'Source Serif 4', Georgia, serif" fontSize="12" fontWeight="700">IJ</text>
+    <svg viewBox="0 0 40 40" className={className} fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="38" height="38" rx="10" className="fill-primary" />
+      <path d="M20 9v22M9 20h22" stroke="white" strokeOpacity=".25" strokeWidth="6" strokeLinecap="round" />
+      <path d="M7 21h7l3-7 5 13 3-6h8" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
+function Wordmark() {
+  return (
+    <div className="leading-none">
+      <div className="font-serif text-[17px] font-bold tracking-tight text-foreground">{JOURNAL.shortName}</div>
+      <div className="pm-eyebrow text-[9.5px] text-muted-foreground mt-1 hidden sm:block">{JOURNAL.subtitle}</div>
+    </div>
+  );
+}
+
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const [location] = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [location, navigate] = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.classList.toggle("dark", isDark);
   }, [isDark]);
 
   useEffect(() => {
-    setMobileMenuOpen(false);
+    setMobileOpen(false);
+    window.scrollTo(0, 0);
   }, [location]);
+
+  const isActive = (href: string) => location === href || location.startsWith(href + "/");
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Top accent bar */}
-      <div className="h-1 journal-gradient dark:journal-gradient-dark" />
-      
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          {/* Top row: Logo + Journal name */}
-          <div className="flex items-center justify-between py-3">
-            <Link href="/">
-              <div className="flex items-center gap-3 cursor-pointer" data-testid="link-home">
-                <div className="text-primary">
-                  <JournalLogo />
-                </div>
-                <div>
-                  <div className="font-serif text-lg font-bold text-foreground leading-tight tracking-tight">
-                    IJMSCR
-                  </div>
-                  <div className="text-xs text-muted-foreground leading-tight hidden sm:block">
-                    International Journal of Medical Sciences & Clinical Research
-                  </div>
-                </div>
-              </div>
-            </Link>
+      <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-6">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0" data-testid="link-home">
+            <LogoMark />
+            <Wordmark />
+          </Link>
 
-            <div className="flex items-center gap-2">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setIsDark(!isDark)}
-                aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-                data-testid="button-theme-toggle"
-              >
-                {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-              </Button>
-              
-              <Link href="/submit">
-                <Button size="sm" className="hidden sm:flex" data-testid="button-submit-nav">
-                  Submit Manuscript
-                </Button>
-              </Link>
-
-              <Button
-                variant="ghost"
-                size="icon"
-                className="md:hidden"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                data-testid="button-mobile-menu"
-              >
-                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </Button>
-            </div>
-          </div>
-
-          {/* Navigation */}
-          <nav className="hidden md:flex items-center gap-1 pb-2 overflow-x-auto" data-testid="nav-main">
-            {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
-                <span
-                  className={`px-3 py-1.5 text-sm rounded-md cursor-pointer transition-colors whitespace-nowrap ${
-                    location === item.href
-                      ? "bg-primary/10 text-primary font-medium"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+          <nav className="hidden md:flex items-center gap-1 ml-4" data-testid="nav-main">
+            {NAV.map((item) =>
+              "href" in item ? (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`px-3 py-2 text-sm rounded-md transition-colors ${
+                    isActive(item.href) ? "text-primary font-medium" : "text-muted-foreground hover:text-foreground"
                   }`}
-                  data-testid={`nav-${item.label.toLowerCase().replace(/\s/g, '-')}`}
                 >
                   {item.label}
-                </span>
-              </Link>
-            ))}
+                </Link>
+              ) : (
+                <DropdownMenu key={item.label} modal={false}>
+                  <DropdownMenuTrigger className="px-3 py-2 text-sm rounded-md text-muted-foreground hover:text-foreground flex items-center gap-1 outline-none">
+                    {item.label} <ChevronDown className="h-3.5 w-3.5" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="w-72 p-1.5">
+                    {item.items.map((sub) => (
+                      <DropdownMenuItem key={sub.href} onSelect={() => navigate(sub.href)} className="flex flex-col items-start gap-0.5 py-2 cursor-pointer">
+                        <span className="text-sm font-medium">{sub.label}</span>
+                        {sub.desc && <span className="text-xs text-muted-foreground">{sub.desc}</span>}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ),
+            )}
           </nav>
+
+          <div className="ml-auto flex items-center gap-1.5">
+            <Button variant="ghost" size="icon" aria-label="Search articles" onClick={() => navigate("/articles")} data-testid="button-search-nav">
+              <Search className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsDark(!isDark)}
+              aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+              data-testid="button-theme-toggle"
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </Button>
+            <Button size="sm" className="hidden sm:flex gap-1.5 ml-1" onClick={() => navigate("/submit")} data-testid="button-submit-nav">
+              <Send className="h-3.5 w-3.5" /> Submit
+            </Button>
+            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu" data-testid="button-mobile-menu">
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </Button>
+          </div>
         </div>
 
-        {/* Mobile menu */}
-        {mobileMenuOpen && (
+        {mobileOpen && (
           <div className="md:hidden border-t bg-background">
-            <nav className="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-1">
-              {navItems.map((item) => (
-                <Link key={item.href} href={item.href}>
-                  <span
-                    className={`block px-3 py-2 text-sm rounded-md cursor-pointer ${
-                      location === item.href
-                        ? "bg-primary/10 text-primary font-medium"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                    }`}
-                  >
-                    {item.label}
-                  </span>
+            <nav className="max-w-7xl mx-auto px-4 py-3 flex flex-col">
+              {NAV.flatMap((item) => ("href" in item ? [item] : item.items)).map((l) => (
+                <Link key={l.href} href={l.href} className="px-3 py-2.5 text-sm rounded-md hover:bg-muted">
+                  {l.label}
                 </Link>
               ))}
             </nav>
@@ -134,92 +142,49 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      {/* Main content */}
-      <main className="flex-1">
-        {children}
-      </main>
+      <main className="flex-1">{children}</main>
 
-      {/* Footer */}
-      <footer className="border-t bg-slate-50 dark:bg-slate-900/50 mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Journal info */}
-            <div className="sm:col-span-2 lg:col-span-1">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="text-primary"><JournalLogo /></div>
-                <span className="font-serif font-bold text-lg">IJMSCR</span>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Peer-reviewed, open-access, multidisciplinary medical journal published by Akiva Health.
-              </p>
-              <p className="text-xs text-muted-foreground mt-2">ISSN: Application in progress</p>
-            </div>
-
-            {/* Quick links */}
-            <div>
-              <h4 className="font-semibold text-sm mb-3">Quick Links</h4>
-              <ul className="space-y-2">
-                {[
-                  { label: "About", href: "/about" },
-                  { label: "Author Guidelines", href: "/guidelines" },
-                  { label: "Submit Manuscript", href: "/submit" },
-                  { label: "Archive", href: "/archive" },
-                ].map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href}>
-                      <span className="text-sm text-muted-foreground hover:text-primary cursor-pointer transition-colors">
-                        {link.label}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Policies */}
-            <div>
-              <h4 className="font-semibold text-sm mb-3">Policies</h4>
-              <ul className="space-y-2">
-                {[
-                  { label: "Publication Ethics", href: "/ethics" },
-                  { label: "Peer Review Process", href: "/peer-review" },
-                  { label: "All Policies", href: "/policies" },
-                  { label: "Partners & Affiliations", href: "/partners" },
-                ].map((link, i) => (
-                  <li key={i}>
-                    <Link href={link.href}>
-                      <span className="text-sm text-muted-foreground hover:text-primary cursor-pointer transition-colors">
-                        {link.label}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Contact */}
-            <div>
-              <h4 className="font-semibold text-sm mb-3">Contact</h4>
-              <div className="space-y-2 text-sm text-muted-foreground">
-                <p>Editor-in-Chief: Dr. Akhileshwar Reddy</p>
-                <p>
-                  <a href="mailto:support@akivahealth.com" className="hover:text-primary transition-colors" target="_blank" rel="noopener noreferrer">
-                    support@akivahealth.com
-                  </a>
-                </p>
-                <p>Published by Akiva Health</p>
-                <p>Jaipur, Rajasthan, India</p>
+      <footer className="pm-ink text-white/80 mt-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="lg:col-span-2 space-y-4">
+            <div className="flex items-center gap-2.5">
+              <LogoMark />
+              <div>
+                <div className="font-serif font-bold text-white">{JOURNAL.shortName}</div>
+                <div className="pm-eyebrow text-[9.5px] text-white/50">{JOURNAL.subtitle}</div>
               </div>
             </div>
+            <p className="text-sm text-white/60 max-w-sm">{JOURNAL.scope}</p>
+            <p className="pm-mono text-xs text-white/50">
+              {JOURNAL.eissn ? `eISSN ${JOURNAL.eissn}` : "eISSN: application in progress"} · {JOURNAL.license.name}
+            </p>
           </div>
-
-          <div className="border-t mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p className="text-xs text-muted-foreground">
-              &copy; {new Date().getFullYear()} IJMSCR. All rights reserved. Published by Akiva Health.
-            </p>
-            <p className="text-xs text-muted-foreground">
-              Open Access under CC BY 4.0 License
-            </p>
+          {[
+            { h: "Publish", l: [["Submit manuscript", "/submit"], ["Author guidelines", "/guidelines"], ["Peer review", "/peer-review"], ["Ethics", "/ethics"]] },
+            { h: "Journal", l: [["Articles", "/articles"], ["About", "/about"], ["Editorial board", "/editorial-board"], ["Policies", "/policies"], ["Contact", "/contact"]] },
+          ].map((col) => (
+            <div key={col.h}>
+              <div className="pm-eyebrow text-white/40 mb-3">{col.h}</div>
+              <ul className="space-y-2 text-sm">
+                {col.l.map(([label, href]) => (
+                  <li key={href}><Link href={href} className="hover:text-white">{label}</Link></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div>
+            <div className="pm-eyebrow text-white/40 mb-3">Machine access</div>
+            <ul className="space-y-2 text-sm pm-mono">
+              <li><a href="/oai?verb=Identify" className="hover:text-white">OAI-PMH</a></li>
+              <li><a href="/sitemap.xml" className="hover:text-white">sitemap.xml</a></li>
+              <li><a href="/feed.xml" className="hover:text-white">RSS feed</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row gap-2 justify-between text-xs text-white/45">
+            <span>© {new Date().getFullYear()} {JOURNAL.publisher}. Articles are open access under {JOURNAL.license.name}.</span>
+            <span>Published by <a href={JOURNAL.publisherUrl} className="hover:text-white underline-offset-2 hover:underline">{JOURNAL.publisher}</a>, {JOURNAL.publisherLocation}</span>
           </div>
         </div>
       </footer>

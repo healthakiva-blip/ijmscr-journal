@@ -22,7 +22,7 @@ export default function EditorialBoard() {
       <section className="journal-gradient dark:journal-gradient-dark text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h1 className="font-serif text-3xl font-bold mb-2 text-white">Editorial Board</h1>
-          <p className="text-white/80">Meet the editorial leadership of IJMSCR</p>
+          <p className="text-white/80">Meet the editorial leadership of Project Medicine</p>
         </div>
       </section>
 
@@ -100,7 +100,7 @@ export default function EditorialBoard() {
             <CardContent className="p-8 text-center">
               <h2 className="font-serif text-xl font-bold mb-3 text-white">Join Our Reviewer Panel</h2>
               <p className="text-white/85 mb-4 max-w-xl mx-auto text-sm">
-                IJMSCR invites experienced medical professionals and researchers to join our peer 
+                Project Medicine invites experienced medical professionals and researchers to join our peer 
                 reviewer panel. Reviewers play a critical role in maintaining the quality and integrity 
                 of published research.
               </p>

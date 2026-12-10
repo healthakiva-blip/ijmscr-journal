@@ -1,5 +1,5 @@
-import { Switch, Route, Router } from "wouter";
-import { useHashLocation } from "wouter/use-hash-location";
+import { Switch, Route, Router, Redirect, type BaseLocationHook } from "wouter";
+import { useBrowserLocation } from "wouter/use-browser-location";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -9,7 +9,7 @@ import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Guidelines from "@/pages/Guidelines";
 import Submit from "@/pages/Submit";
-import Archive from "@/pages/Archive";
+import Articles from "@/pages/Articles";
 import EditorialBoard from "@/pages/EditorialBoard";
 import Ethics from "@/pages/Ethics";
 import PeerReview from "@/pages/PeerReview";
@@ -18,6 +18,13 @@ import Contact from "@/pages/Contact";
 import ArticleView from "@/pages/ArticleView";
 import Partners from "@/pages/Partners";
 
+/** Browser routing that treats "/articles/x/" and "/articles/x" as the same page
+ * (prerendered pages are served from folders, so crawlers see trailing slashes). */
+const useCleanLocation: BaseLocationHook = () => {
+  const [location, navigate] = useBrowserLocation();
+  return [location.length > 1 ? location.replace(/\/+$/, "") : location, navigate];
+};
+
 function AppRouter() {
   return (
     <Switch>
@@ -25,8 +32,10 @@ function AppRouter() {
       <Route path="/about" component={About} />
       <Route path="/guidelines" component={Guidelines} />
       <Route path="/submit" component={Submit} />
-      <Route path="/archive" component={Archive} />
-      <Route path="/article/:id" component={ArticleView} />
+      <Route path="/articles" component={Articles} />
+      <Route path="/articles/:slug" component={ArticleView} />
+      <Route path="/archive"><Redirect to="/articles" replace /></Route>
+      <Route path="/article/:slug">{(p) => <Redirect to={`/articles/${p.slug}`} replace />}</Route>
       <Route path="/editorial-board" component={EditorialBoard} />
       <Route path="/ethics" component={Ethics} />
       <Route path="/peer-review" component={PeerReview} />
@@ -43,7 +52,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Router hook={useHashLocation}>
+        <Router hook={useCleanLocation}>
           <AppRouter />
         </Router>
       </TooltipProvider>

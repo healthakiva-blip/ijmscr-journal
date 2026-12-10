@@ -1,0 +1,41 @@
+{
+  "slug": "pm-2027-001",
+  "manuscriptId": "PM-2027-014",
+  "status": "published",
+  "title": "Replace with the full article title exactly as in the final PDF",
+  "articleType": "original_research",
+  "specialty": "General Surgery",
+  "abstract": "Background: One or two sentences.\n\nMethods: Design, setting, participants, measurements.\n\nResults: Main findings with numbers.\n\nConclusion: What the findings mean.",
+  "keywords": ["First keyword", "Second keyword", "Third keyword"],
+  "authors": [
+    {
+      "givenName": "Asha",
+      "familyName": "Verma",
+      "degrees": "MS",
+      "affiliations": [1],
+      "email": "author@example.org",
+      "orcid": "0000-0002-1825-0097",
+      "corresponding": true
+    },
+    {
+      "givenName": "John",
+      "familyName": "Okafor",
+      "degrees": "MBBS, MPH",
+      "affiliations": [1, 2]
+    }
+  ],
+  "affiliations": [
+    "Department of Surgery, Example Medical College, City, Country",
+    "Department of Global Health, Example University, City, Country"
+  ],
+  "volume": 1,
+  "elocator": "e001",
+  "doi": "",
+  "dates": { "received": "2027-01-05", "accepted": "2027-02-20", "published": "2027-03-01" },
+  "references": [
+    "Author AB, Author CD. Title of cited article. J Abbrev. 2024;12(3):45-52. doi:10.1234/example"
+  ],
+  "funding": "None.",
+  "conflictsOfInterest": "The authors declare no competing interests.",
+  "ethicsStatement": "Approved by the Institutional Ethics Committee (ref. IEC/2026/123). Written informed consent was obtained from all participants."
+}

@@ -16,7 +16,7 @@ export const users = sqliteTable("users", {
 // Manuscripts / submissions
 export const manuscripts = sqliteTable("manuscripts", {
   id: integer("id").primaryKey({ autoIncrement: true }),
-  manuscriptId: text("manuscript_id").notNull().unique(), // IJMSCR-2026-001 format
+  manuscriptId: text("manuscript_id").notNull().unique(), // Project Medicine-2026-001 format
   title: text("title").notNull(),
   authors: text("authors").notNull(), // JSON string array
   correspondingAuthor: text("corresponding_author").notNull(),

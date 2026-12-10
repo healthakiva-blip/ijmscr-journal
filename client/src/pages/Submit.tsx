@@ -13,7 +13,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
-import { submitManuscript } from "@/lib/api";
+import { submitManuscript, encodeFiles } from "@/lib/api";
 import {
   Send, Upload, FileText, CheckCircle, AlertCircle, Loader2,
   Plus, Trash2, ChevronUp, ChevronDown, User, Link as LinkIcon,
@@ -952,7 +952,7 @@ function Step3({
             value={data.coverLetter}
             onChange={(e) => onChange({ coverLetter: e.target.value })}
             rows={5}
-            placeholder="Dear Editor-in-Chief,&#10;&#10;We submit our manuscript titled '...' for consideration in IJMSCR. This study..."
+            placeholder="Dear Editor-in-Chief,&#10;&#10;We submit our manuscript titled '...' for consideration in Project Medicine. This study..."
             data-testid="input-cover-letter"
             className="resize-none"
           />
@@ -1085,7 +1085,7 @@ function Step3({
             <a href="mailto:support@akivahealth.com" className="text-primary hover:underline">
               support@akivahealth.com
             </a>{" "}
-            with subject line <strong>"IJMSCR Submission"</strong>.
+            with subject line <strong>"Project Medicine Submission"</strong>.
           </p>
         </CardContent>
       </Card>
@@ -1448,7 +1448,7 @@ function Step4({
             />
             <Label htmlFor="all-authors-approved" className="text-sm leading-relaxed cursor-pointer">
               <span className="font-semibold">Authors' Approval:</span> All named authors have read and approved the
-              final manuscript and agree to IJMSCR's publication ethics policy, open-access license (CC BY 4.0),
+              final manuscript and agree to Project Medicine's publication ethics policy, open-access license (CC BY 4.0),
               and any applicable processing fees.
             </Label>
           </div>
@@ -1831,6 +1831,13 @@ export default function Submit() {
         abstract: abstractText,
         coverLetter: step3.coverLetter,
         manuscriptFileName: step3.manuscriptFile?.name || "",
+        files: JSON.stringify(
+          await encodeFiles([
+            step3.manuscriptFile && { role: "manuscript", file: step3.manuscriptFile },
+            ...step3.supplementaryFiles.map((f) => ({ role: "supplementary", file: f })),
+            step4.iecFile && { role: "ethics-approval", file: step4.iecFile },
+          ]),
+        ),
 
         // Ethics & Declarations
         ethicsApproval: step4.ethicsApproval,
@@ -1850,7 +1857,11 @@ export default function Submit() {
       return submitManuscript(payload);
     },
     onSuccess: (data) => {
-      setManuscriptId(data.manuscriptId || "IJMSCR-2026-" + Math.floor(Math.random() * 900 + 100));
+      if (!data.success || !data.manuscriptId) {
+        toast({ title: "Submission failed", description: data.message || "No manuscript ID was returned. Please try again or email the editorial office.", variant: "destructive" });
+        return;
+      }
+      setManuscriptId(data.manuscriptId);
       setSubmitted(true);
       toast({ title: "Manuscript submitted successfully!", description: `ID: ${data.manuscriptId}` });
     },
@@ -1889,7 +1900,7 @@ export default function Submit() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h1 className="font-serif text-3xl font-bold mb-2 text-white">Submit Manuscript</h1>
           <p className="text-white/80">
-            Complete all steps below to submit your manuscript for peer review at IJMSCR.
+            Complete all steps below to submit your manuscript for peer review at Project Medicine.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Badge variant="secondary" className="bg-white/20 text-white border-0 text-xs">

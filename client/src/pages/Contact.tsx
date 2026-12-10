@@ -39,7 +39,7 @@ export default function Contact() {
       <section className="journal-gradient dark:journal-gradient-dark text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h1 className="font-serif text-3xl font-bold mb-2 text-white">Contact Us</h1>
-          <p className="text-white/80">Get in touch with the IJMSCR editorial office</p>
+          <p className="text-white/80">Get in touch with the Project Medicine editorial office</p>
         </div>
       </section>
 
@@ -100,7 +100,7 @@ export default function Contact() {
                 <h3 className="font-semibold mb-2">Manuscript Status</h3>
                 <p className="text-sm text-white/85">
                   To check the status of your submitted manuscript, email us with your Manuscript ID 
-                  (e.g., IJMSCR-2026-001) at support@akivahealth.com
+                  (e.g., PM-2027-001) at support@akivahealth.com
                 </p>
               </CardContent>
             </Card>
@@ -136,7 +136,7 @@ export default function Contact() {
                   </div>
                   <h2 className="font-serif text-xl font-bold mb-2">Message Sent</h2>
                   <p className="text-muted-foreground text-sm mb-4">
-                    Thank you for contacting IJMSCR. We will respond within 48 hours.
+                    Thank you for contacting Project Medicine. We will respond within 48 hours.
                   </p>
                   <Button onClick={() => setSent(false)} variant="outline">Send Another Message</Button>
                 </CardContent>
@@ -178,7 +178,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <Label htmlFor="manuscriptId">Manuscript ID (if applicable)</Label>
-                      <Input id="manuscriptId" name="manuscriptId" placeholder="e.g., IJMSCR-2026-001" data-testid="input-contact-manuscript-id" className="mt-1" />
+                      <Input id="manuscriptId" name="manuscriptId" placeholder="e.g., PM-2027-001" data-testid="input-contact-manuscript-id" className="mt-1" />
                     </div>
                     <div>
                       <Label htmlFor="message">Message *</Label>

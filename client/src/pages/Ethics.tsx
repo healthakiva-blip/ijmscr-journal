@@ -31,8 +31,8 @@ const sections = [
     content: (
       <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
         <p>
-          The International Journal of Medical Sciences & Clinical Research (IJMSCR) is committed to
-          upholding the highest standards of publication ethics and quality. IJMSCR adheres to the
+          Project Medicine: Global Health & Surgery is committed to
+          upholding the highest standards of publication ethics and quality. Project Medicine adheres to the
           principles and guidelines established by the{" "}
           <a
             href="https://publicationethics.org/"
@@ -79,7 +79,7 @@ const sections = [
           apologies when needed are fundamental to these standards.
         </p>
         <p>
-          IJMSCR follows the COPE Core Practices and uses the{" "}
+          Project Medicine follows the COPE Core Practices and uses the{" "}
           <a
             href="https://publicationethics.org/guidance/Flowcharts"
             className="text-primary hover:underline"
@@ -93,9 +93,10 @@ const sections = [
           interest.
         </p>
         <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mt-2">
-          <p className="font-medium text-foreground text-sm mb-1">COPE Membership</p>
+          <p className="font-medium text-foreground text-sm mb-1">COPE Core Practices</p>
           <p>
-            IJMSCR adheres to COPE's Core Practices for editors and publishers. Any suspected
+            Project Medicine follows COPE's Core Practices for editors and publishers (COPE membership
+            will be applied for once the journal is eligible). Any suspected
             violations of these guidelines — before or after publication — will be investigated in
             accordance with the relevant COPE guidelines.
           </p>
@@ -274,7 +275,7 @@ const sections = [
           <h4 className="font-semibold text-foreground mb-2">Multiple, Redundant, or Concurrent Submission</h4>
           <p>
             Manuscripts that have been published or are under consideration by another journal or
-            publisher must not be submitted to IJMSCR. Submitting the same manuscript to more than
+            publisher must not be submitted to Project Medicine. Submitting the same manuscript to more than
             one journal concurrently constitutes unethical publishing behaviour and is unacceptable.
             Authors must also disclose whether any closely related work is under consideration or
             has been published elsewhere. Redundant publication — submitting substantially the same
@@ -336,14 +337,14 @@ const sections = [
     content: (
       <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
         <p>
-          IJMSCR has a strict zero-tolerance policy toward plagiarism in all its forms, including
+          Project Medicine has a strict zero-tolerance policy toward plagiarism in all its forms, including
           text plagiarism, idea plagiarism, image plagiarism, and self-plagiarism. All submitted
           manuscripts are screened for originality before being sent for peer review.
         </p>
         <div>
           <h4 className="font-semibold text-foreground mb-2">Detection Software</h4>
           <p>
-            All manuscripts submitted to IJMSCR are checked using industry-standard plagiarism
+            All manuscripts submitted to Project Medicine are checked using industry-standard plagiarism
             detection tools including{" "}
             <a
               href="https://www.ithenticate.com/"
@@ -422,7 +423,7 @@ const sections = [
     content: (
       <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
         <p>
-          IJMSCR follows the{" "}
+          Project Medicine follows the{" "}
           <a
             href="https://publicationethics.org/retraction-guidelines"
             className="text-primary hover:underline"
@@ -491,7 +492,7 @@ const sections = [
     content: (
       <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
         <p>
-          IJMSCR strongly encourages open science practices and supports the principles of research
+          Project Medicine strongly encourages open science practices and supports the principles of research
           transparency, reproducibility, and data sharing. Authors are encouraged to make underlying
           research data, analysis scripts, and supplementary materials openly available wherever
           ethically and legally permissible.
@@ -544,7 +545,7 @@ const sections = [
       <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
         <p>
           In line with the emerging recommendations of DOAJ, Scopus, and leading publishers (2024–2025),
-          IJMSCR has adopted a clear policy on the use of artificial intelligence (AI) tools and
+          Project Medicine has adopted a clear policy on the use of artificial intelligence (AI) tools and
           large language models (LLMs) in the preparation of manuscripts.
         </p>
         <div>
@@ -604,7 +605,7 @@ const sections = [
     content: (
       <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
         <p>
-          IJMSCR is committed to providing a fair and transparent process for handling complaints
+          Project Medicine is committed to providing a fair and transparent process for handling complaints
           and appeals from authors, reviewers, readers, and other stakeholders, in accordance with
           COPE guidelines.
         </p>
@@ -692,7 +693,7 @@ export default function Ethics() {
                 Publication Ethics & Malpractice Statement
               </h1>
               <p className="text-white/80 text-sm sm:text-base max-w-2xl leading-relaxed">
-                IJMSCR's comprehensive ethical framework governing the responsibilities of editors,
+                Project Medicine's comprehensive ethical framework governing the responsibilities of editors,
                 reviewers, and authors — aligned with COPE, ICMJE, WAME, and DOAJ standards.
               </p>
               <div className="flex flex-wrap gap-2 mt-4">
@@ -715,7 +716,7 @@ export default function Ethics() {
               <BookOpen className="h-5 w-5 text-primary shrink-0 mt-0.5" />
               <div className="text-sm text-muted-foreground leading-relaxed">
                 <p>
-                  This statement describes the ethical standards adopted by IJMSCR and applies to
+                  This statement describes the ethical standards adopted by Project Medicine and applies to
                   all parties involved in the publication process. It is based on{" "}
                   <a
                     href="https://publicationethics.org/core-practices"
@@ -782,7 +783,7 @@ export default function Ethics() {
               <Users className="h-6 w-6 text-primary shrink-0" />
               <div className="text-sm text-muted-foreground leading-relaxed">
                 <p>
-                  IJMSCR adheres to the principles of the{" "}
+                  Project Medicine adheres to the principles of the{" "}
                   <a
                     href="https://publicationethics.org/"
                     className="text-primary hover:underline"

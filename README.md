@@ -1,74 +1,46 @@
-# IJMSCR — International Journal of Medical Sciences & Clinical Research
+# Project Medicine: Global Health & Surgery
 
-A peer-reviewed, open-access, multidisciplinary medical journal published by **Akiva Health**.
+Website and publishing system for a peer-reviewed, open-access journal covering all medical and surgical
+specialties. Published by **Akiva Health**. Live at **https://projectmedicinejournal.com** (once the
+domain is connected).
 
-## Features
+## What's in here
 
-- **Manuscript Submission System** — Structured form with article type, specialty, ethics declarations, and plagiarism check
-- **Google Sheets Integration** — Submissions and contact messages logged to Google Sheets via Google Apps Script
-- **Article Archive** — Searchable archive with filters by article type and specialty
-- **Author Guidelines** — Comprehensive guidelines with IMRAD structure, Vancouver referencing, article type specifications
-- **Publication Ethics** — COPE-compliant ethics policy, peer review process, retraction guidelines
-- **Editorial Board** — Editor-in-Chief profile and reviewer recruitment
-- **Dark Mode** — Full light/dark theme support
-- **Responsive Design** — Optimized for desktop and mobile
+| Path | Purpose |
+|---|---|
+| `shared/journal.ts` | Journal identity: title, domain, ISSN, DOI prefix, publisher. Change values here only. |
+| `content/articles/<slug>/` | One folder per published article: `article.json` + `article.pdf`. See [docs/PUBLISHING.md](docs/PUBLISHING.md). |
+| `client/` | React + Tailwind site (home, article browser, article pages, policies, submission form). |
+| `script/prerender.ts` | Build step: static article pages with Google Scholar / Dublin Core / JSON-LD metadata, sitemap, RSS, OAI data. |
+| `script/crossref.ts` | Generates Crossref deposit XML (`npm run crossref`). |
+| `netlify/functions/oai.mjs` | OAI-PMH 2.0 endpoint at `/oai` for harvesters (BASE, CORE, DOAJ). |
+| `google-apps-script/Code.gs` | Receives submissions: logs to Google Sheets, saves uploaded files to Google Drive, emails the editor. |
+| `docs/INDEXING.md` | Step-by-step indexing roadmap (Google Scholar → Crossref → DOAJ → PMC/Scopus). |
 
-## Tech Stack
-
-- **Frontend:** React + TypeScript + Tailwind CSS + shadcn/ui
-- **Build:** Vite
-- **Backend (dev):** Express + SQLite + Drizzle ORM
-- **Backend (prod):** Google Apps Script Web App → Google Sheets
-- **Hosting:** Netlify (static)
-
-## Local Development
+## Commands
 
 ```bash
 npm install
-npm run dev
+npm run dev             # local dev server on :5000
+npm run content:check   # validate every article.json / PDF
+npm run build           # production build into dist/public (what Netlify runs)
+npm run crossref        # Crossref deposit XML for articles with a DOI
 ```
 
-The dev server starts on port 5000 with Express serving both frontend and backend.
+## Deployment (Netlify)
 
-## Production Deployment (Netlify)
+1. Netlify → Add new site → Import this GitHub repo. Settings come from `netlify.toml`.
+2. Environment variable `VITE_APPS_SCRIPT_URL` = your Google Apps Script web-app URL.
+3. Domain management → add `projectmedicinejournal.com`, enable HTTPS.
+4. Google Search Console → add the domain → submit `https://projectmedicinejournal.com/sitemap.xml`.
 
-### 1. Deploy Google Apps Script
+### Google Apps Script (submissions)
 
-1. Go to [Google Apps Script](https://script.google.com/)
-2. Create a new project
-3. Copy the contents of `google-apps-script/Code.gs` into the script editor
-4. Click **Deploy → New deployment**
-5. Select **Web app**, set:
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-6. Copy the Web App URL
+1. Open the script project attached to the manuscript tracker Sheet and paste `google-apps-script/Code.gs`.
+2. Deploy → Manage deployments → **New version** (Execute as: Me; Access: Anyone).
+3. Approve the new **Google Drive** permission: uploaded manuscripts are saved to a Drive folder named
+   "Project Medicine Submissions", one sub-folder per manuscript ID, linked in column Q of the Sheet.
 
-### 2. Deploy to Netlify
+## Licence
 
-1. Push this repo to GitHub
-2. In Netlify, import the GitHub repository
-3. Build settings are auto-detected from `netlify.toml`:
-   - Build command: `npm run build`
-   - Publish directory: `dist/public`
-4. Add environment variable:
-   - `VITE_APPS_SCRIPT_URL` = your Google Apps Script Web App URL
-5. Trigger a deploy
-
-### 3. Google Sheet
-
-The manuscript tracker spreadsheet is pre-configured with:
-- **Submissions** tab — 16 columns for manuscript metadata
-- **Contact Messages** tab — 6 columns for contact form entries
-
-Spreadsheet: [IJMSCR Manuscript Tracker](https://docs.google.com/spreadsheets/d/108dQFzqogKIjMWeMB2IlbhvVzKVY26gWH_S5pjz1gBI/edit)
-
-## Contact
-
-- **Editor-in-Chief:** Dr. Akhileshwar Reddy, MBBS, MD (Community Medicine)
-- **Email:** support@akivahealth.com
-- **WhatsApp:** +91-7801009912
-- **Publisher:** [Akiva Health](https://akivahealth.com)
-
-## License
-
-Open Access under CC BY 4.0 License.
+Site code © Akiva Health. Published articles are open access under CC BY 4.0.

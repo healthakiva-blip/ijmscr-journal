@@ -33,7 +33,7 @@ export async function registerRoutes(
       // Generate manuscript ID
       const nextNum = await storage.getNextManuscriptNumber();
       const year = new Date().getFullYear();
-      const manuscriptId = `IJMSCR-${year}-${String(nextNum).padStart(3, "0")}`;
+      const manuscriptId = `PM-${year}-${String(nextNum).padStart(3, "0")}`;
 
       const now = new Date().toISOString();
 

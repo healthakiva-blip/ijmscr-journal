@@ -1,5 +1,5 @@
 /**
- * IJMSCR Google Apps Script Web App
+ * Project Medicine Google Apps Script Web App
  * Handles manuscript submissions and contact form messages.
  * Deploy as Web App: Execute as "Me", Access "Anyone".
  * 
@@ -8,6 +8,24 @@
  */
 
 const SPREADSHEET_ID = "108dQFzqogKIjMWeMB2IlbhvVzKVY26gWH_S5pjz1gBI";
+// Uploaded manuscripts are stored in this Drive folder (created automatically on first use).
+const UPLOAD_FOLDER_NAME = "Project Medicine Submissions";
+
+/** Save base64 files sent by the website into a per-manuscript Drive folder. Returns the folder URL or "". */
+function saveFiles(manuscriptId, filesJson) {
+  if (!filesJson) return "";
+  const files = JSON.parse(filesJson);
+  if (!files.length) return "";
+  const roots = DriveApp.getFoldersByName(UPLOAD_FOLDER_NAME);
+  const root = roots.hasNext() ? roots.next() : DriveApp.createFolder(UPLOAD_FOLDER_NAME);
+  const folder = root.createFolder(manuscriptId);
+  files.forEach(function (f) {
+    const bytes = Utilities.base64Decode(f.data);
+    const safeName = (f.role + " - " + f.name).replace(/[\\/:*?"<>|]/g, "_");
+    folder.createFile(Utilities.newBlob(bytes, f.mimeType, safeName));
+  });
+  return folder.getUrl();
+}
 
 function doPost(e) {
   try {
@@ -28,7 +46,7 @@ function doPost(e) {
 
 function doGet(e) {
   // Health check / CORS preflight
-  return jsonResponse({ status: "ok", service: "IJMSCR API" });
+  return jsonResponse({ status: "ok", service: "Project Medicine API" });
 }
 
 function handleManuscriptSubmission(data) {
@@ -43,10 +61,18 @@ function handleManuscriptSubmission(data) {
   const lastRow = sheet.getLastRow();
   const nextNum = lastRow; // row 1 is header, so lastRow = number of submissions
   const year = new Date().getFullYear();
-  const manuscriptId = "IJMSCR-" + year + "-" + String(nextNum).padStart(3, "0");
+  const manuscriptId = "PM-" + year + "-" + String(nextNum).padStart(3, "0");
   const dateStr = new Date().toLocaleDateString("en-IN");
-  
-  // Append row matching the 16-column Submissions sheet structure
+
+  // Store uploaded files first; a failure here should not lose the submission record
+  let filesUrl = "";
+  try {
+    filesUrl = saveFiles(manuscriptId, data.files);
+  } catch (fileErr) {
+    filesUrl = "UPLOAD FAILED: " + fileErr.message;
+  }
+
+  // Append row: the original 16 columns, then column 17 = Drive folder with uploaded files
   sheet.appendRow([
     manuscriptId,
     data.title || "",
@@ -63,14 +89,15 @@ function handleManuscriptSubmission(data) {
     (data.coverLetter || "").substring(0, 300),
     "Submitted",
     dateStr,
-    dateStr
+    dateStr,
+    filesUrl
   ]);
   
   // Send email notification to editor
   try {
     MailApp.sendEmail({
       to: "support@akivahealth.com",
-      subject: "New IJMSCR Submission: " + manuscriptId,
+      subject: "New Project Medicine Submission: " + manuscriptId,
       htmlBody: "<h2>New Manuscript Submission</h2>" +
         "<p><strong>ID:</strong> " + manuscriptId + "</p>" +
         "<p><strong>Title:</strong> " + (data.title || "N/A") + "</p>" +
@@ -79,7 +106,8 @@ function handleManuscriptSubmission(data) {
         " (" + (data.correspondingEmail || "N/A") + ")</p>" +
         "<p><strong>Type:</strong> " + (data.articleType || "N/A") + "</p>" +
         "<p><strong>Specialty:</strong> " + (data.specialty || "N/A") + "</p>" +
-        "<p><strong>Submitted:</strong> " + dateStr + "</p>"
+        "<p><strong>Submitted:</strong> " + dateStr + "</p>" +
+        "<p><strong>Files:</strong> " + (filesUrl || "none uploaded") + "</p>"
     });
   } catch (emailErr) {
     // Don't fail the submission if email fails

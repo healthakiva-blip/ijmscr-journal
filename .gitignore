@@ -10,3 +10,6 @@ vite.config.ts.*
 qa-screenshots
 .env
 .env.local
+
+# generated at build time
+netlify/functions/oai-records.mjs

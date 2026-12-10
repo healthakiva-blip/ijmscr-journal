@@ -1,0 +1,282 @@
+/**
+ * Article model and pure helpers shared by the browser and the build scripts.
+ * No Node or DOM APIs here, so both sides can import it.
+ *
+ * One published article = one folder in /content/articles/<slug>/ containing
+ *   article.json  (metadata in the Article shape below)
+ *   article.pdf   (final typeset PDF; copied to /articles/<slug>/<slug>.pdf)
+ */
+import { JOURNAL, ARTICLE_TYPES } from "./journal";
+
+export interface ArticleAuthor {
+  givenName: string;
+  familyName: string;
+  degrees?: string;
+  /** Indexes into Article.affiliations (1-based, as printed) */
+  affiliations: number[];
+  email?: string;
+  /** Bare ORCID iD, e.g. 0000-0002-1825-0097 */
+  orcid?: string;
+  corresponding?: boolean;
+}
+
+export interface Article {
+  /** URL slug and article ID, e.g. "pm-2027-001" */
+  slug: string;
+  /** Internal manuscript ID from the submission system */
+  manuscriptId?: string;
+  status: "published" | "retracted";
+  title: string;
+  articleType: keyof typeof ARTICLE_TYPES | string;
+  specialty: string;
+  /** Paragraphs separated by blank lines; "Background: ..." style headings are detected */
+  abstract: string;
+  keywords: string[];
+  authors: ArticleAuthor[];
+  /** Printed affiliation strings, numbered from 1 */
+  affiliations: string[];
+  volume: number;
+  issue?: number;
+  /** Article number used instead of page numbers in continuous publication, e.g. "e001" */
+  elocator: string;
+  /** Leave empty until the DOI has actually been registered with Crossref */
+  doi?: string;
+  dates: { received: string; accepted: string; published: string };
+  references?: string[];
+  funding?: string;
+  conflictsOfInterest?: string;
+  ethicsStatement?: string;
+  /** Set to false only if there is genuinely no PDF yet */
+  hasPdf?: boolean;
+  retractionNote?: string;
+}
+
+// ─── Small utilities ────────────────────────────────────────────────────────
+
+export const escapeHtml = (s: string) =>
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+export const articleTypeLabel = (t: string) => ARTICLE_TYPES[t] ?? t;
+
+export const fullName = (a: ArticleAuthor) => `${a.givenName} ${a.familyName}`.trim();
+
+/** Vancouver/NLM author form: "Reddy AK" */
+export const vancouverName = (a: ArticleAuthor) =>
+  `${a.familyName} ${a.givenName
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .map((p) => p[0]!.toUpperCase())
+    .join("")}`.trim();
+
+export const publishedYear = (a: Article) => Number(a.dates.published.slice(0, 4));
+
+export const articlePath = (a: Article) => `/articles/${a.slug}/`;
+export const articleUrl = (a: Article) => `${JOURNAL.siteUrl}${articlePath(a)}`;
+export const pdfPath = (a: Article) => `/articles/${a.slug}/${a.slug}.pdf`;
+export const pdfUrl = (a: Article) => `${JOURNAL.siteUrl}${pdfPath(a)}`;
+export const doiUrl = (a: Article) => (a.doi ? `https://doi.org/${a.doi}` : "");
+
+export function sortArticles(list: Article[]): Article[] {
+  return [...list].sort(
+    (x, y) =>
+      y.dates.published.localeCompare(x.dates.published) || y.elocator.localeCompare(x.elocator),
+  );
+}
+
+export function splitAbstract(abstract: string): { heading: string | null; body: string }[] {
+  return abstract
+    .split(/\n\s*\n/)
+    .map((b) => b.trim())
+    .filter(Boolean)
+    .map((block) => {
+      const m = block.match(/^([A-Z][A-Za-z &/]{1,30}):\s*([\s\S]*)$/);
+      return m ? { heading: m[1], body: m[2] } : { heading: null, body: block };
+    });
+}
+
+// ─── Citations ──────────────────────────────────────────────────────────────
+
+export function citeVancouver(a: Article): string {
+  const names = a.authors.map(vancouverName);
+  const authorStr = names.length > 6 ? `${names.slice(0, 6).join(", ")}, et al` : names.join(", ");
+  const issue = a.issue ? `(${a.issue})` : "";
+  const doi = a.doi ? ` doi:${a.doi}` : ` Available from: ${articleUrl(a)}`;
+  return `${authorStr}. ${a.title}. ${JOURNAL.abbreviation}. ${publishedYear(a)};${a.volume}${issue}:${a.elocator}.${doi}`;
+}
+
+export function citeAPA(a: Article): string {
+  const names = a.authors.map((au) => {
+    const initials = au.givenName
+      .split(/[\s-]+/)
+      .filter(Boolean)
+      .map((p) => `${p[0]!.toUpperCase()}.`)
+      .join(" ");
+    return `${au.familyName}, ${initials}`;
+  });
+  const authorStr =
+    names.length === 1
+      ? names[0]
+      : names.length <= 20
+        ? `${names.slice(0, -1).join(", ")}, & ${names[names.length - 1]}`
+        : `${names.slice(0, 19).join(", ")}, ... ${names[names.length - 1]}`;
+  const issue = a.issue ? `(${a.issue})` : "";
+  const link = a.doi ? doiUrl(a) : articleUrl(a);
+  return `${authorStr} (${publishedYear(a)}). ${a.title}. ${JOURNAL.title}, ${a.volume}${issue}, ${a.elocator}. ${link}`;
+}
+
+export function citeBibtex(a: Article): string {
+  const key = `${a.authors[0]?.familyName.replace(/[^A-Za-z]/g, "") ?? "Article"}${publishedYear(a)}${a.elocator}`;
+  const lines = [
+    `@article{${key},`,
+    `  title   = {${a.title}},`,
+    `  author  = {${a.authors.map((au) => `${au.familyName}, ${au.givenName}`).join(" and ")}},`,
+    `  journal = {${JOURNAL.title.replace(/&/g, "\\&")}},`,
+    `  year    = {${publishedYear(a)}},`,
+    `  volume  = {${a.volume}},`,
+  ];
+  if (a.issue) lines.push(`  number  = {${a.issue}},`);
+  lines.push(`  pages   = {${a.elocator}},`);
+  if (a.doi) lines.push(`  doi     = {${a.doi}},`);
+  lines.push(`  url     = {${articleUrl(a)}}`, `}`);
+  return lines.join("\n");
+}
+
+export function citeRIS(a: Article): string {
+  const lines = ["TY  - JOUR", `TI  - ${a.title}`];
+  a.authors.forEach((au) => lines.push(`AU  - ${au.familyName}, ${au.givenName}`));
+  lines.push(
+    `JO  - ${JOURNAL.title}`,
+    `JA  - ${JOURNAL.abbreviation}`,
+    `PY  - ${publishedYear(a)}`,
+    `DA  - ${a.dates.published.replace(/-/g, "/")}`,
+    `VL  - ${a.volume}`,
+  );
+  if (a.issue) lines.push(`IS  - ${a.issue}`);
+  lines.push(`SP  - ${a.elocator}`);
+  if (JOURNAL.eissn) lines.push(`SN  - ${JOURNAL.eissn}`);
+  if (a.doi) lines.push(`DO  - ${a.doi}`);
+  lines.push(`UR  - ${articleUrl(a)}`, `AB  - ${a.abstract.replace(/\s*\n\s*/g, " ")}`);
+  a.keywords.forEach((k) => lines.push(`KW  - ${k}`));
+  lines.push(`PB  - ${JOURNAL.publisher}`, "ER  - ");
+  return lines.join("\r\n");
+}
+
+// ─── Indexer metadata (Google Scholar Highwire tags, Dublin Core, JSON-LD) ──
+
+export function scholarMetaTags(a: Article): Array<[string, string]> {
+  const t: Array<[string, string]> = [["citation_title", a.title]];
+  a.authors.forEach((au) => {
+    t.push(["citation_author", `${au.familyName}, ${au.givenName}`]);
+    au.affiliations.forEach((i) => {
+      const aff = a.affiliations[i - 1];
+      if (aff) t.push(["citation_author_institution", aff]);
+    });
+    if (au.email && au.corresponding) t.push(["citation_author_email", au.email]);
+    if (au.orcid) t.push(["citation_author_orcid", `https://orcid.org/${au.orcid}`]);
+  });
+  t.push(
+    ["citation_publication_date", a.dates.published.replace(/-/g, "/")],
+    ["citation_online_date", a.dates.published.replace(/-/g, "/")],
+    ["citation_journal_title", JOURNAL.title],
+    ["citation_journal_abbrev", JOURNAL.abbreviation],
+    ["citation_publisher", JOURNAL.publisher],
+    ["citation_volume", String(a.volume)],
+  );
+  if (a.issue) t.push(["citation_issue", String(a.issue)]);
+  t.push(["citation_firstpage", a.elocator]);
+  if (JOURNAL.eissn) t.push(["citation_issn", JOURNAL.eissn]);
+  if (a.doi) t.push(["citation_doi", a.doi]);
+  t.push(["citation_abstract_html_url", articleUrl(a)]);
+  if (a.hasPdf !== false) t.push(["citation_pdf_url", pdfUrl(a)]);
+  t.push(["citation_language", JOURNAL.language], ["citation_article_type", articleTypeLabel(a.articleType)]);
+  a.keywords.forEach((k) => t.push(["citation_keywords", k]));
+  (a.references ?? []).forEach((r) => t.push(["citation_reference", r]));
+
+  // Dublin Core (used by BASE, CORE and other harvesters)
+  t.push(["DC.title", a.title]);
+  a.authors.forEach((au) => t.push(["DC.creator", `${au.familyName}, ${au.givenName}`]));
+  t.push(
+    ["DC.date", a.dates.published],
+    ["DC.publisher", JOURNAL.publisher],
+    ["DC.type", "Text.Serial.Journal"],
+    ["DC.format", "text/html"],
+    ["DC.language", JOURNAL.language],
+    ["DC.rights", JOURNAL.license.url],
+    ["DC.identifier", a.doi ? `doi:${a.doi}` : articleUrl(a)],
+    ["DC.source", JOURNAL.title],
+  );
+  return t;
+}
+
+export function jsonLd(a: Article) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    headline: a.title.slice(0, 110),
+    name: a.title,
+    abstract: a.abstract.replace(/\s*\n\s*/g, " "),
+    keywords: a.keywords.join(", "),
+    datePublished: a.dates.published,
+    url: articleUrl(a),
+    ...(a.doi ? { identifier: { "@type": "PropertyValue", propertyID: "DOI", value: a.doi } } : {}),
+    license: JOURNAL.license.url,
+    isAccessibleForFree: true,
+    author: a.authors.map((au) => ({
+      "@type": "Person",
+      name: fullName(au),
+      givenName: au.givenName,
+      familyName: au.familyName,
+      ...(au.orcid ? { sameAs: `https://orcid.org/${au.orcid}` } : {}),
+      affiliation: au.affiliations.map((i) => ({ "@type": "Organization", name: a.affiliations[i - 1] })),
+    })),
+    isPartOf: {
+      "@type": "PublicationVolume",
+      volumeNumber: String(a.volume),
+      isPartOf: {
+        "@type": "Periodical",
+        name: JOURNAL.title,
+        ...(JOURNAL.eissn ? { issn: JOURNAL.eissn } : {}),
+        publisher: { "@type": "Organization", name: JOURNAL.publisher },
+      },
+    },
+  };
+}
+
+// ─── Static HTML body for crawlers (React replaces it on load) ─────────────
+
+export function staticArticleHtml(a: Article): string {
+  const e = escapeHtml;
+  const authors = a.authors
+    .map(
+      (au) =>
+        `<span class="pm-author">${e(fullName(au))}${au.degrees ? `, ${e(au.degrees)}` : ""}<sup>${au.affiliations.join(",")}</sup>${au.corresponding ? "*" : ""}</span>`,
+    )
+    .join(", ");
+  const affs = a.affiliations.map((x, i) => `<li><sup>${i + 1}</sup> ${e(x)}</li>`).join("");
+  const abs = splitAbstract(a.abstract)
+    .map((s) => `<p>${s.heading ? `<strong>${e(s.heading)}:</strong> ` : ""}${e(s.body)}</p>`)
+    .join("");
+  const refs = (a.references ?? []).map((r) => `<li>${e(r)}</li>`).join("");
+  const issue = a.issue ? `, Issue ${a.issue}` : "";
+  return `<main class="pm-static" style="max-width:52rem;margin:0 auto;padding:2rem 1rem;font-family:Georgia,serif;line-height:1.6">
+<p><a href="/">${e(JOURNAL.title)}</a> &rsaquo; <a href="/archive/">Archive</a></p>
+<p>${e(articleTypeLabel(a.articleType))} &middot; ${e(a.specialty)}</p>
+<h1>${e(a.title)}</h1>
+<p>${authors}</p>
+<ol style="list-style:none;padding:0;font-size:.9em">${affs}</ol>
+<p style="font-size:.9em">${e(JOURNAL.title)}. ${publishedYear(a)}; Volume ${a.volume}${issue}: ${e(a.elocator)}.${a.doi ? ` DOI: <a href="${e(doiUrl(a))}">${e(a.doi)}</a>` : ""}<br>
+Received ${e(a.dates.received)} &middot; Accepted ${e(a.dates.accepted)} &middot; Published ${e(a.dates.published)}</p>
+${a.status === "retracted" ? `<p><strong>This article has been retracted.</strong> ${e(a.retractionNote ?? "")}</p>` : ""}
+${a.hasPdf !== false ? `<p><a href="${e(pdfPath(a))}">Download full text PDF</a></p>` : ""}
+<h2>Abstract</h2>
+${abs}
+<p><strong>Keywords:</strong> ${a.keywords.map(e).join("; ")}</p>
+${refs ? `<h2>References</h2><ol>${refs}</ol>` : ""}
+<p style="font-size:.85em">&copy; ${publishedYear(a)} The Authors. Published by ${e(JOURNAL.publisher)} under the <a href="${JOURNAL.license.url}">${JOURNAL.license.name}</a> licence.</p>
+</main>`;
+}

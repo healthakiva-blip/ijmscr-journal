@@ -46,82 +46,13 @@ interface Membership {
   name: string;
   logo?: string;
   url: string;
-  status: "member" | "applied" | "planned";
+  status: "member" | "applied" | "planned" | "follows";
   description: string;
 }
 
 /* ────────────────────────────────────────── */
 /* DATA                                       */
 /* ────────────────────────────────────────── */
-
-const partnerInstitutions: PartnerInstitution[] = [
-  {
-    name: "NIMS University",
-    type: "university",
-    location: "Jaipur, Rajasthan",
-    country: "India",
-    partnerSince: "2026",
-    description: "NIMS University is a NAAC-accredited deemed university offering undergraduate, postgraduate, and doctoral programs in medical, dental, nursing, pharmacy, and allied health sciences. NIMS Medical College & Hospital is a leading tertiary care teaching hospital in Rajasthan.",
-    website: "https://nimsuniversity.org",
-    tier: "founding",
-    benefits: ["Faculty publication support", "PG thesis publication pathway", "Joint research initiatives"],
-  },
-  {
-    name: "Arya Medical College & Hospital",
-    type: "hospital",
-    location: "Jaipur, Rajasthan",
-    country: "India",
-    partnerSince: "2026",
-    description: "Arya Medical College, established under Arya Group of Colleges, provides comprehensive medical education and clinical training. The institution fosters a strong research culture among its faculty and postgraduate students.",
-    tier: "founding",
-    benefits: ["Dedicated submission channel", "Faculty mentorship for first-time authors", "Institutional certificates"],
-  },
-  {
-    name: "Geetanjali Medical College & Hospital, Udaipur",
-    type: "hospital",
-    location: "Udaipur, Rajasthan",
-    country: "India",
-    partnerSince: "2026",
-    description: "Geetanjali Medical College & Hospital, affiliated with Geetanjali University, is a premier medical institution in southern Rajasthan with robust academic and research programs across all clinical and pre-clinical departments.",
-    website: "https://geetanjaliuniversity.com",
-    tier: "founding",
-    benefits: ["PG dissertation publication support", "Fast-track review for institutional submissions", "Joint CME programs"],
-  },
-  {
-    name: "Geetanjali Medical College & Hospital, Jaipur",
-    type: "hospital",
-    location: "Jaipur, Rajasthan",
-    country: "India",
-    partnerSince: "2026",
-    description: "The Jaipur campus of Geetanjali Medical College extends quality medical education and tertiary healthcare services. Faculty and PG students contribute actively to clinical research in community medicine, general medicine, and surgical specialties.",
-    tier: "academic",
-    benefits: ["Publication fee waivers", "Research methodology workshops", "Co-branded author certificates"],
-  },
-];
-
-const professionalSocieties = [
-  {
-    name: "IAPSM — Indian Association of Preventive & Social Medicine",
-    description: "The premier national body for Community Medicine and Public Health professionals in India. IAPSM members include faculty from all medical colleges across the country, actively engaged in public health research, teaching, and field practice.",
-    website: "https://www.iapsm.org",
-    memberBenefits: "IAPSM members receive priority review and special consideration for thematic issues on public health, epidemiology, and community medicine.",
-    status: "affiliated" as const,
-  },
-  {
-    name: "IMA — Indian Medical Association",
-    description: "The largest voluntary organization of doctors in India with branches in every district. IMA members from all specialties are welcome to submit research and case reports.",
-    website: "https://www.ima-india.org",
-    memberBenefits: "IMA members and their institutional affiliates can access discounted publication support.",
-    status: "planned" as const,
-  },
-  {
-    name: "IPHA — Indian Public Health Association",
-    description: "A professional body dedicated to promoting public health research and practice in India. IPHA publishes the Indian Journal of Public Health and organizes national conferences.",
-    website: "https://www.iphaonline.org",
-    memberBenefits: "IPHA members working in public health, environmental health, and health systems research are encouraged to submit.",
-    status: "planned" as const,
-  },
-];
 
 const committees: Committee[] = [
   {
@@ -164,7 +95,7 @@ const committees: Committee[] = [
   },
   {
     name: "International Ambassador Network",
-    description: "Faculty members from different countries who represent IJMSCR in their region — promoting submissions, identifying reviewers, and building collaborative research networks.",
+    description: "Faculty members from different countries who represent Project Medicine in their region — promoting submissions, identifying reviewers, and building collaborative research networks.",
     icon: Globe,
     members: [
       { name: "Position Open", role: "South Asia Ambassador", affiliation: "To be appointed", country: "Nepal / Bangladesh / Sri Lanka" },
@@ -180,7 +111,7 @@ const organizationMemberships: Membership[] = [
     name: "COPE — Committee on Publication Ethics",
     url: "https://publicationethics.org",
     status: "planned",
-    description: "International body providing guidance on ethical standards in scholarly publishing. IJMSCR follows COPE Core Practices and will apply for full membership.",
+    description: "International body providing guidance on ethical standards in scholarly publishing. Project Medicine follows the COPE Core Practices; membership application is planned.",
   },
   {
     name: "DOAJ — Directory of Open Access Journals",
@@ -191,8 +122,8 @@ const organizationMemberships: Membership[] = [
   {
     name: "CrossRef",
     url: "https://www.crossref.org",
-    status: "applied",
-    description: "DOI registration agency for scholarly content. Membership enables persistent identifiers for all published articles.",
+    status: "planned",
+    description: "DOI registration agency for scholarly content. Membership application is in preparation; DOIs will be assigned to every article once it is active.",
   },
   {
     name: "ORCID",
@@ -203,14 +134,14 @@ const organizationMemberships: Membership[] = [
   {
     name: "ICMJE — International Committee of Medical Journal Editors",
     url: "https://www.icmje.org",
-    status: "member",
-    description: "IJMSCR follows ICMJE Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals.",
+    status: "follows",
+    description: "Project Medicine follows the ICMJE Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals.",
   },
   {
     name: "Creative Commons",
     url: "https://creativecommons.org",
-    status: "member",
-    description: "All IJMSCR articles are published under the CC BY 4.0 International License, enabling maximum reuse and dissemination.",
+    status: "follows",
+    description: "All Project Medicine articles are published under the CC BY 4.0 International License, enabling maximum reuse and dissemination.",
   },
 ];
 
@@ -223,11 +154,7 @@ const partnershipTiers = [
     benefits: [
       "Logo displayed on homepage and Partners page",
       "50% discount on APCs for all affiliated authors",
-      "Priority fast-track peer review (target: 2 weeks)",
-      "Dedicated institutional submission portal",
       "Annual co-branded research award for best PG thesis",
-      "Bulk submission agreement (10+ manuscripts/year)",
-      "Representation on Editorial Advisory Board",
       "Joint workshop/webinar collaboration opportunities",
     ],
     ideal: "Medical colleges, universities, and large hospitals seeking long-term research partnership",
@@ -240,7 +167,6 @@ const partnershipTiers = [
     benefits: [
       "Listed on Partners page with institution profile",
       "30% discount on APCs for affiliated authors",
-      "Priority reviewer assignment",
       "Co-branded publication certificates",
       "Annual research collaboration opportunity",
       "Access to journal analytics dashboard",
@@ -270,6 +196,7 @@ const partnershipTiers = [
 function StatusBadge({ status }: { status: Membership["status"] }) {
   const map: Record<string, { label: string; variant: "default" | "secondary" | "outline" }> = {
     member: { label: "Active", variant: "default" },
+    follows: { label: "Follows", variant: "secondary" },
     applied: { label: "Applied", variant: "secondary" },
     planned: { label: "Planned", variant: "outline" },
   };
@@ -310,7 +237,7 @@ export default function Partners() {
             <h1 className="font-serif text-3xl font-bold text-white">Partners & Affiliations</h1>
           </div>
           <p className="text-white/80 max-w-2xl">
-            Institutional partnerships, advisory committees, organizational memberships, and collaborative networks that strengthen IJMSCR's mission.
+            Institutional partnerships, advisory committees, organizational memberships, and collaborative networks that strengthen Project Medicine's mission.
           </p>
         </div>
       </section>
@@ -319,7 +246,7 @@ export default function Partners() {
 
         {/* ── Quick Navigation ─────────────────── */}
         <div className="flex flex-wrap gap-2 mb-10">
-          {["Partner Institutions", "Partnership Tiers", "Committees", "Memberships", "Become a Partner"].map((label) => (
+          {["Founding Partners", "Partnership Tiers", "Committees", "Memberships", "Become a Partner"].map((label) => (
             <Button
               key={label}
               variant="outline"
@@ -336,97 +263,25 @@ export default function Partners() {
           ))}
         </div>
 
-        {/* ── Partner Institutions ──────────────── */}
-        <section id="partner-institutions" className="mb-14">
-          <h2 className="font-serif text-xl font-bold mb-2 flex items-center gap-2">
-            <Building2 className="h-5 w-5 text-primary" />
-            Partner Institutions
-          </h2>
-          <p className="text-sm text-muted-foreground mb-6">
-            Medical colleges, universities, and hospitals that collaborate with IJMSCR to advance medical research and publication.
-          </p>
-
-          <div className="grid sm:grid-cols-2 gap-4 mb-6">
-            {partnerInstitutions.map((inst) => (
-              <Card key={inst.name} className="hover:shadow-md transition-shadow" data-testid={`card-partner-${inst.name.toLowerCase().replace(/\s+/g, "-").slice(0, 30)}`}>
-                <CardContent className="p-5">
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <div className="flex items-center gap-2">
-                      <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                        {inst.type === "university" ? <GraduationCap className="h-4 w-4 text-primary" /> : <Stethoscope className="h-4 w-4 text-primary" />}
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-sm leading-tight">{inst.name}</h3>
-                        <p className="text-xs text-muted-foreground flex items-center gap-1"><MapPin className="h-3 w-3" />{inst.location}</p>
-                      </div>
-                    </div>
-                    <Badge variant={inst.tier === "founding" ? "default" : "secondary"} className="text-xs shrink-0">
-                      {inst.tier === "founding" ? "Founding" : "Academic"}
-                    </Badge>
-                  </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed mb-3">{inst.description}</p>
-                  <div className="flex flex-wrap gap-1.5 mb-2">
-                    {inst.benefits.map((b, i) => (
-                      <span key={i} className="inline-flex items-center gap-1 text-xs text-primary/80">
-                        <CheckCircle className="h-3 w-3" /> {b}
-                      </span>
-                    ))}
-                  </div>
-                  {inst.website && (
-                    <a href={inst.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
-                      Visit website <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
+        {/* ── Founding partners ─────────────────── */}
+        <section id="founding-partners" className="mb-14">
+          <div className="rounded-2xl border border-dashed p-8 sm:p-10 pm-grid-light grid lg:grid-cols-3 gap-6 items-center">
+            <div className="lg:col-span-2">
+              <div className="pm-eyebrow text-primary mb-2">Founding partners</div>
+              <h2 className="font-serif text-2xl font-bold mb-2">Founding partner places are open</h2>
+              <p className="text-sm text-muted-foreground">
+                We are inviting medical colleges, hospitals, universities and professional societies worldwide to become
+                founding partners. Partners are listed here only after a written agreement is in place.
+              </p>
+            </div>
+            <Button
+              onClick={() => document.getElementById("become-a-partner")?.scrollIntoView({ behavior: "smooth" })}
+              className="gap-2"
+              data-testid="button-become-partner-cta"
+            >
+              <Handshake className="h-4 w-4" /> Express interest
+            </Button>
           </div>
-
-          {/* Professional Societies */}
-          <h3 className="font-semibold text-base mb-3 flex items-center gap-2 mt-8">
-            <Users className="h-4 w-4 text-primary" />
-            Professional Society Affiliations
-          </h3>
-          <div className="space-y-3 mb-6">
-            {professionalSocieties.map((soc) => (
-              <Card key={soc.name} className="hover:shadow-sm transition-shadow">
-                <CardContent className="p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <h4 className="font-semibold text-sm">{soc.name}</h4>
-                        <Badge variant={soc.status === "affiliated" ? "default" : "outline"} className="text-xs">
-                          {soc.status === "affiliated" ? "Affiliated" : "Planned"}
-                        </Badge>
-                      </div>
-                      <p className="text-xs text-muted-foreground leading-relaxed mb-1">{soc.description}</p>
-                      <p className="text-xs text-primary/80">{soc.memberBenefits}</p>
-                    </div>
-                    <a href={soc.website} target="_blank" rel="noopener noreferrer" className="shrink-0">
-                      <Button variant="outline" size="sm" className="gap-1 text-xs">
-                        <ExternalLink className="h-3 w-3" /> Visit
-                      </Button>
-                    </a>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          {/* CTA for more partners */}
-          <Card className="border-dashed border-2 border-primary/20 bg-primary/5">
-            <CardContent className="p-6 text-center">
-              <p className="text-sm text-muted-foreground mb-3">More institutional partnerships are being finalized. Interested in partnering?</p>
-              <Button
-                onClick={() => document.getElementById("become-a-partner")?.scrollIntoView({ behavior: "smooth" })}
-                variant="outline"
-                className="gap-2"
-                data-testid="button-become-partner-cta"
-              >
-                <Handshake className="h-4 w-4" /> Express Interest
-              </Button>
-            </CardContent>
-          </Card>
         </section>
 
         {/* ── Partnership Tiers ────────────────── */}
@@ -529,7 +384,7 @@ export default function Partners() {
             Organizational Memberships & Affiliations
           </h2>
           <p className="text-sm text-muted-foreground mb-6">
-            Standards bodies, registries, and organizations whose guidelines IJMSCR follows or is a member of.
+            Standards bodies, registries, and organizations whose guidelines Project Medicine follows or is a member of.
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -570,7 +425,7 @@ export default function Partners() {
 
               <Card className="bg-primary text-white">
                 <CardContent className="p-5">
-                  <h3 className="font-semibold mb-3 text-white">Why Partner with IJMSCR?</h3>
+                  <h3 className="font-semibold mb-3 text-white">Why Partner with Project Medicine?</h3>
                   <ul className="space-y-2 text-sm text-white/90">
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-white/70" />
@@ -578,7 +433,7 @@ export default function Partners() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-white/70" />
-                      <span>Fast-track peer review with constructive feedback</span>
+                      <span>Author workshops on research methods and writing</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-white/70" />
@@ -590,7 +445,7 @@ export default function Partners() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-white/70" />
-                      <span>Contribute to a credible, indexed, open-access journal</span>
+                      <span>Help build a credible, open-access journal from the start</span>
                     </li>
                   </ul>
                 </CardContent>
@@ -623,7 +478,7 @@ export default function Partners() {
                     </div>
                     <h2 className="font-serif text-xl font-bold mb-2">Inquiry Received</h2>
                     <p className="text-muted-foreground text-sm mb-4">
-                      Thank you for your interest in partnering with IJMSCR. Our team will review your inquiry and respond within 3–5 business days.
+                      Thank you for your interest in partnering with Project Medicine. Our team will review your inquiry and respond within 3–5 business days.
                     </p>
                     <Button variant="outline" onClick={() => setFormSent(false)}>Submit Another Inquiry</Button>
                   </CardContent>
@@ -632,7 +487,7 @@ export default function Partners() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="text-lg">Partnership Inquiry</CardTitle>
-                    <CardDescription>Fill out the form to express interest in partnering with IJMSCR.</CardDescription>
+                    <CardDescription>Fill out the form to express interest in partnering with Project Medicine.</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <form onSubmit={handleInquiry} className="space-y-4">
@@ -649,7 +504,7 @@ export default function Partners() {
 
                       <div>
                         <Label htmlFor="institutionName">Institution / Organization Name *</Label>
-                        <Input id="institutionName" name="manuscriptId" required placeholder="e.g., SMS Medical College, Jaipur" className="mt-1" data-testid="input-partner-institution" />
+                        <Input id="institutionName" name="manuscriptId" required placeholder="Institution or society name" className="mt-1" data-testid="input-partner-institution" />
                       </div>
 
                       <div className="grid sm:grid-cols-2 gap-4">
@@ -724,7 +579,7 @@ export default function Partners() {
               <Heart className="h-8 w-8 text-primary/40 mx-auto mb-3" />
               <h2 className="font-serif text-lg font-bold mb-2">Join a Committee or Network</h2>
               <p className="text-sm text-muted-foreground max-w-lg mx-auto mb-4">
-                IJMSCR is building its advisory committees, reviewer panels, and international ambassador network.
+                Project Medicine is building its advisory committees, reviewer panels, and international ambassador network.
                 If you are an experienced medical professional, educator, or researcher and would like to contribute, we'd love to hear from you.
               </p>
               <div className="flex flex-wrap justify-center gap-3">

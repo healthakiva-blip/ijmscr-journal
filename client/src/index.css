@@ -2,9 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* IJMSCR — Medical Journal Art Direction
-   Authoritative deep navy primary, warm neutral surfaces, 
-   clean and scholarly aesthetic */
+/* Project Medicine — tech-forward journal art direction
+   Ink navy surfaces, deep cyan primary, emerald accent,
+   Space Grotesk display type, JetBrains Mono for metadata */
 
 /* LIGHT MODE */
 :root {
@@ -14,11 +14,11 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
   --background: 0 0% 100%;
-  --foreground: 220 25% 12%;
-  --border: 210 12% 88%;
+  --foreground: 222 47% 11%;
+  --border: 214 20% 89%;
   --card: 0 0% 100%;
-  --card-foreground: 220 25% 12%;
-  --card-border: 210 12% 92%;
+  --card-foreground: 222 47% 11%;
+  --card-border: 214 24% 92%;
   --sidebar: 215 30% 14%;
   --sidebar-foreground: 210 15% 92%;
   --sidebar-border: 215 25% 20%;
@@ -28,29 +28,29 @@
   --sidebar-accent-foreground: 210 15% 92%;
   --sidebar-ring: 210 85% 55%;
   --popover: 0 0% 100%;
-  --popover-foreground: 220 25% 12%;
+  --popover-foreground: 222 47% 11%;
   --popover-border: 210 12% 88%;
-  --primary: 215 65% 28%;
+  --primary: 199 89% 33%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 210 15% 95%;
+  --secondary: 210 30% 95%;
   --secondary-foreground: 220 25% 12%;
-  --muted: 210 14% 95%;
-  --muted-foreground: 215 10% 42%;
-  --accent: 170 60% 32%;
+  --muted: 210 30% 96%;
+  --muted-foreground: 215 16% 40%;
+  --accent: 166 72% 32%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 72% 42%;
   --destructive-foreground: 0 0% 98%;
   --input: 210 12% 78%;
-  --ring: 215 65% 28%;
+  --ring: 199 89% 33%;
   --chart-1: 215 65% 35%;
   --chart-2: 170 60% 32%;
   --chart-3: 35 75% 50%;
   --chart-4: 262 50% 48%;
   --chart-5: 0 65% 45%;
   --font-sans: 'DM Sans', 'Inter', sans-serif;
-  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-serif: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', Menlo, monospace;
-  --radius: .5rem;
+  --radius: .625rem;
   --shadow-2xs: 0px 1px 2px 0px hsl(215 30% 20% / 0.04);
   --shadow-xs: 0px 1px 3px 0px hsl(215 30% 20% / 0.06);
   --shadow-sm: 0px 2px 4px -1px hsl(215 30% 20% / 0.06), 0px 1px 2px -1px hsl(215 30% 20% / 0.04);
@@ -84,12 +84,12 @@
   --opaque-button-border-intensity: 9;
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
-  --background: 220 18% 8%;
+  --background: 222 47% 6%;
   --foreground: 210 15% 92%;
-  --border: 215 12% 18%;
-  --card: 220 16% 10%;
+  --border: 217 25% 16%;
+  --card: 222 40% 9%;
   --card-foreground: 210 15% 92%;
-  --card-border: 215 12% 15%;
+  --card-border: 217 25% 15%;
   --sidebar: 220 20% 6%;
   --sidebar-foreground: 210 15% 88%;
   --sidebar-border: 215 15% 14%;
@@ -98,21 +98,21 @@
   --sidebar-accent: 215 20% 14%;
   --sidebar-accent-foreground: 210 15% 88%;
   --sidebar-ring: 210 75% 55%;
-  --popover: 220 16% 12%;
+  --popover: 222 40% 10%;
   --popover-foreground: 210 15% 92%;
   --popover-border: 215 12% 18%;
-  --primary: 210 65% 50%;
+  --primary: 192 90% 50%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 215 12% 18%;
+  --secondary: 217 25% 15%;
   --secondary-foreground: 210 15% 92%;
-  --muted: 215 10% 20%;
+  --muted: 217 25% 14%;
   --muted-foreground: 210 8% 58%;
-  --accent: 170 50% 40%;
+  --accent: 166 70% 45%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 72% 50%;
   --destructive-foreground: 0 0% 98%;
   --input: 215 10% 28%;
-  --ring: 210 65% 50%;
+  --ring: 192 90% 50%;
   --chart-1: 210 70% 60%;
   --chart-2: 170 55% 48%;
   --chart-3: 35 70% 58%;
@@ -224,15 +224,40 @@
   }
 }
 
-/* Custom journal typography */
-.font-display {
-  font-family: 'Source Serif 4', Georgia, serif;
+/* ── Project Medicine design system ─────────────────────────── */
+.font-display { font-family: var(--font-serif); }
+
+/* Ink hero surface used by every page header (class names kept for older pages) */
+.journal-gradient,
+.journal-gradient-dark,
+.pm-ink {
+  background-color: hsl(222 47% 7%);
+  background-image:
+    radial-gradient(60rem 30rem at 85% -10%, hsl(192 90% 45% / .28), transparent 60%),
+    radial-gradient(40rem 24rem at 0% 110%, hsl(166 70% 40% / .22), transparent 60%),
+    linear-gradient(hsl(0 0% 100% / .045) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(0 0% 100% / .045) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
 }
 
-.journal-gradient {
-  background: linear-gradient(135deg, hsl(215 65% 28%) 0%, hsl(215 55% 18%) 100%);
+.pm-grid-light {
+  background-image:
+    linear-gradient(hsl(var(--border) / .6) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / .6) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-.journal-gradient-dark {
-  background: linear-gradient(135deg, hsl(210 65% 50%) 0%, hsl(215 55% 35%) 100%);
+.pm-mono { font-family: var(--font-mono); letter-spacing: -0.01em; }
+.pm-eyebrow {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.pm-glow { box-shadow: 0 0 0 1px hsl(192 90% 50% / .35), 0 8px 30px -8px hsl(192 90% 50% / .45); }
+
+h1, h2, h3, .font-serif { letter-spacing: -0.02em; }
+
+@media print {
+  header, footer, .pm-no-print { display: none !important; }
 }
