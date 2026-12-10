@@ -66,3 +66,17 @@ All text pairs meet WCAG 2.1 AA (4.5:1) in both modes; verified with axe on ever
 - Elements are only hidden by JavaScript after mount, so server-rendered HTML is always visible.
 - `prefers-reduced-motion: reduce` disables all reveals and transitions.
 - Page transitions: the browser View Transitions API where supported, 200ms cross-fade.
+
+## Cinematic layer (added December 2026 at the publisher's request)
+
+The home hero, page banners, the submission banner and the footer carry a calm cinematic layer on dark ink surfaces:
+
+- **Imaging motifs, drawn in code:** a procedural ultrasound viewport (labelled "Illustration, not patient data"),
+  drifting microscopy cells and an ECG trace. No stock photos and no real patient images.
+- **Atmosphere:** film grain, soft light pools and a slow gradient mesh. Gradient text is used once, in the hero line.
+- **Glyph tiles:** small glossy icon tiles (`MediGlyph`) act as the site's emoji for specialties, workflow steps and
+  submission steps. They are SVG, decorative and hidden from screen readers.
+- **Anime-style scene cuts:** page changes pull the old page back and wipe the new one in on a diagonal (View
+  Transitions API). Sections rise in with an expo ease.
+- **Limits:** canvases pause off screen and in hidden tabs, draw one still frame under reduced motion, and never sit
+  under body text. Light content areas stay plain paper and ink.

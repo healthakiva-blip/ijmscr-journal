@@ -37,12 +37,12 @@ export function useScrollReveal<T extends HTMLElement>(key: string) {
           .toArray<HTMLElement>("[data-reveal]", root)
           .filter((el) => el.getBoundingClientRect().top > fold);
         if (!targets.length) return;
-        gsap.set(targets, { autoAlpha: 0, y: 12 });
+        gsap.set(targets, { autoAlpha: 0, y: 22, scale: 0.985 });
         ScrollTrigger.batch(targets, {
           start: "top 88%",
           once: true,
           onEnter: (batch) =>
-            gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power1.out", stagger: 0.06, overwrite: true }),
+            gsap.to(batch, { autoAlpha: 1, y: 0, scale: 1, duration: 0.7, ease: "expo.out", stagger: 0.07, overwrite: true }),
         });
       });
       return () => mm.revert();

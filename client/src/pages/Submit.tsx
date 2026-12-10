@@ -5,7 +5,14 @@ import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { encodeFiles, submitManuscript } from "@/lib/api";
-import { AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle, Loader2, RotateCcw, Send } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle, ClipboardList, FileSignature, Loader2, Paperclip, PenLine, RotateCcw, Send, ShieldCheck, UserCheck, Users } from "lucide-react";
+import MediGlyph from "@/components/MediGlyph";
+import Ecg from "@/components/vfx/Ecg";
+
+const STEP_GLYPHS = [
+  { icon: ClipboardList, hue: 205 }, { icon: PenLine, hue: 175 }, { icon: Users, hue: 265 }, { icon: ShieldCheck, hue: 150 },
+  { icon: FileSignature, hue: 30 }, { icon: Paperclip, hue: 225 }, { icon: UserCheck, hue: 320 }, { icon: Send, hue: 195 },
+];
 import { INITIAL_DRAFT, STEPS, fileSlots, stepErrors, toSubmission, type Draft, type Files } from "./submit/model";
 import { STEP_COMPONENTS } from "./submit/steps";
 
@@ -139,12 +146,14 @@ export default function Submit() {
 
   return (
     <Layout>
-      <section className="border-b">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-          <p className="pm-eyebrow text-primary mb-2">Free to submit · Double-blind review</p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold">Submit a manuscript</h1>
-          <p className="mt-3 text-muted-foreground max-w-2xl">
-            Eight short steps. Your answers are saved in this browser as you go. Read the <Link href="/guidelines" className="text-primary underline">author guidelines</Link> first.
+      <section className="pm-ink pm-grain text-white overflow-hidden isolate">
+        <div className="pm-mesh" aria-hidden="true" />
+        <Ecg className="absolute bottom-0 left-0 w-full h-8 opacity-60 pointer-events-none" beats={12} />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+          <p className="pm-eyebrow text-sky-200 mb-2">Free to submit · Double-blind review</p>
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-white">Submit a manuscript</h1>
+          <p className="mt-3 text-white/75 max-w-2xl">
+            Eight short steps. Your answers are saved in this browser as you go. Read the <Link href="/guidelines" className="text-sky-200 underline">author guidelines</Link> first.
           </p>
         </div>
       </section>
@@ -180,7 +189,10 @@ export default function Submit() {
             <p className="mb-5 text-sm rounded-lg bg-muted/60 px-4 py-2.5">Your saved draft was restored. Files are not saved, so attach them again in the Files step.</p>
           )}
           <p className="text-sm text-muted-foreground">Step {step + 1} of {STEPS.length}</p>
-          <h2 ref={headingRef} tabIndex={-1} className="font-serif text-2xl font-semibold mt-1 mb-6 outline-none">{STEPS[step].label}</h2>
+          <div className="flex items-center gap-3 mt-1 mb-6">
+            <MediGlyph icon={STEP_GLYPHS[step].icon} hue={STEP_GLYPHS[step].hue} />
+            <h2 ref={headingRef} tabIndex={-1} className="font-serif text-2xl font-semibold outline-none">{STEPS[step].label}</h2>
+          </div>
 
           {errors.length > 0 && (
             <div ref={errorRef} tabIndex={-1} role="alert" className="mb-6 rounded-lg border border-destructive/50 bg-destructive/5 p-4 outline-none">

@@ -11,7 +11,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground border border-primary-border",
+          "bg-primary text-primary-foreground border border-primary-border shadow-[inset_0_1px_0_hsl(0_0%_100%/.18),0_6px_16px_-8px_hsl(var(--primary)/.7)] pm-shine",
         destructive:
           "bg-destructive text-destructive-foreground border border-destructive-border",
         outline:

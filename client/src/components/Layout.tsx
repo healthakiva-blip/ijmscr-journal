@@ -1,4 +1,5 @@
 import { Link, useLocation } from "wouter";
+import Ecg from "@/components/vfx/Ecg";
 import { useState, useEffect } from "react";
 import { Menu, X, Sun, Moon, Search, ChevronDown, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -162,7 +163,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       <main id="main" ref={revealScope} className="flex-1">{children}</main>
 
-      <footer className="pm-ink text-white/80 mt-0">
+      <footer className="pm-ink pm-grain text-white/80 mt-0 overflow-hidden isolate">
+        <Ecg className="absolute top-0 left-0 w-full h-8 opacity-50 pointer-events-none" beats={16} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-2.5">

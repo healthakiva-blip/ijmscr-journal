@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import Ecg from "@/components/vfx/Ecg";
 import Layout from "@/components/Layout";
 import { SPECIALTIES } from "@/lib/content";
 import { JOURNAL, ARTICLE_TYPES } from "@shared/journal";
@@ -30,7 +31,9 @@ export default function About() {
 
   return (
     <Layout>
-      <section className="pm-ink text-white">
+      <section className="pm-ink pm-grain text-white overflow-hidden isolate">
+        <div className="pm-mesh" aria-hidden="true" />
+        <Ecg className="absolute bottom-0 left-0 w-full h-8 opacity-60 pointer-events-none" beats={12} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
           <div className="pm-eyebrow text-sky-200 mb-3">About</div>
           <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-3">{JOURNAL.title}</h1>

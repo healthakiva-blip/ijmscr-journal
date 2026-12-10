@@ -286,11 +286,81 @@ main .pm-toc li > a { text-decoration: none; }
 }
 html { scroll-behavior: smooth; }
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 
 @media print {
   .pm-ink { background: none !important; color: black !important; }
   .pm-ink * { color: black !important; }
   header, footer, .pm-no-print { display: none !important; }
+}
+
+/* ── Cinematic layer (DESIGN.md › Motion and atmosphere) ──────────────────── */
+/* Film grain on dark surfaces: an inline SVG noise tile, no network request */
+.pm-grain { position: relative; }
+.pm-grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: .09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.pm-grain > * { position: relative; z-index: 1; }
+.pm-grain > canvas, .pm-grain > .pm-hero-glow, .pm-grain > .pm-mesh, .pm-grain > .pm-ecg { position: absolute; }
+
+/* Soft light pools behind the hero */
+.pm-hero-glow {
+  background:
+    radial-gradient(60% 55% at 78% 30%, hsl(195 95% 55% / .22), transparent 70%),
+    radial-gradient(45% 50% at 10% 90%, hsl(330 85% 60% / .10), transparent 70%),
+    radial-gradient(70% 60% at 40% -10%, hsl(215 90% 60% / .18), transparent 70%);
+}
+.pm-hero-em {
+  background: linear-gradient(90deg, hsl(195 95% 80%), hsl(205 100% 92%));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Slow-moving gradient mesh for inner page banners */
+.pm-mesh {
+  inset: 0; pointer-events: none;
+  background:
+    radial-gradient(40% 70% at 85% 20%, hsl(195 95% 55% / .20), transparent 70%),
+    radial-gradient(35% 60% at 60% 120%, hsl(265 80% 60% / .14), transparent 70%),
+    radial-gradient(30% 50% at 5% 10%, hsl(215 90% 60% / .16), transparent 70%);
+  background-size: 140% 140%;
+  animation: pm-mesh-drift 22s ease-in-out infinite alternate;
+}
+@keyframes pm-mesh-drift { to { background-position: 30% 20%, 70% 80%, 20% 60%; } }
+
+/* ECG pulse travelling along the trace */
+.pm-ecg-pulse { stroke-dasharray: 90 910; animation: pm-ecg 4.5s linear infinite; filter: drop-shadow(0 0 4px hsl(195 95% 70% / .8)); }
+@keyframes pm-ecg { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+.pm-blink { animation: pm-blink 2.4s ease-in-out infinite; }
+@keyframes pm-blink { 50% { opacity: .25; } }
+
+/* Lift on hover for tiles and cards */
+.pm-lift { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
+.pm-lift:hover { transform: translateY(-3px); border-color: hsl(var(--primary) / .45); box-shadow: 0 14px 30px -18px hsl(var(--primary) / .45); }
+.pm-glyph { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.pm-lift:hover .pm-glyph, a:hover > .pm-glyph { transform: rotate(-6deg) scale(1.06); }
+
+/* A light sweep across primary call-to-action buttons */
+.pm-shine { position: relative; overflow: hidden; }
+.pm-shine::after {
+  content: ""; position: absolute; inset: -40% auto -40% -60%; width: 40%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, hsl(0 0% 100% / .55), transparent); opacity: 0;
+}
+.pm-shine:hover::after { animation: pm-shine .9s ease; }
+@keyframes pm-shine { 0% { left: -60%; opacity: 1; } 100% { left: 130%; opacity: 0; } }
+
+/* Anime-style scene cut between pages: the old frame pulls back, the new one wipes in on a diagonal */
+::view-transition-old(root) { animation: pm-scene-out .45s cubic-bezier(.7,0,.3,1) both; }
+::view-transition-new(root) { animation: pm-scene-in .55s cubic-bezier(.7,0,.3,1) both; }
+@keyframes pm-scene-out { to { transform: scale(.965); filter: brightness(.55) saturate(.8); } }
+@keyframes pm-scene-in {
+  from { clip-path: polygon(0 0, 0 0, -25% 100%, -25% 100%); }
+  to   { clip-path: polygon(0 0, 125% 0, 100% 100%, -25% 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-mesh, .pm-ecg-pulse, .pm-blink, .pm-shine::after { animation: none !important; }
+  .pm-ecg-pulse { stroke-dasharray: none; opacity: .5; }
+  .pm-lift, .pm-glyph { transition: none; }
+  .pm-lift:hover, .pm-lift:hover .pm-glyph { transform: none; }
 }

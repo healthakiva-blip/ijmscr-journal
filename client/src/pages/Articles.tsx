@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
+import Ecg from "@/components/vfx/Ecg";
 import { useSearch, useLocation } from "wouter";
 import Layout from "@/components/Layout";
 import ArticleCard from "@/components/ArticleCard";
@@ -71,7 +72,9 @@ export default function Articles() {
 
   return (
     <Layout>
-      <section className="pm-ink text-white">
+      <section className="pm-ink pm-grain text-white overflow-hidden isolate">
+        <div className="pm-mesh" aria-hidden="true" />
+        <Ecg className="absolute bottom-0 left-0 w-full h-8 opacity-60 pointer-events-none" beats={12} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
           <div className="pm-eyebrow text-sky-200 mb-3">Articles</div>
           <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-6">Browse published research</h1>

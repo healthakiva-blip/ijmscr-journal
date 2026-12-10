@@ -1,9 +1,12 @@
+import Ecg from "@/components/vfx/Ecg";
 import Layout from "@/components/Layout";
 
 export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
   return (
-    <section className="pm-ink text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+    <section className="pm-ink pm-grain text-white overflow-hidden isolate">
+      <div className="pm-mesh" aria-hidden="true" />
+      <Ecg className="absolute bottom-0 left-0 w-full h-8 opacity-60 pointer-events-none" beats={12} />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
         <div className="pm-eyebrow text-sky-200 mb-3">{eyebrow}</div>
         <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-white mb-3">{title}</h1>
         {lead && <p className="text-white/75 max-w-3xl">{lead}</p>}
