@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  * A dotted WebGL globe (cobe, MIT, github.com/shuding/cobe, ~5 kB).
  * - Drifts slowly; drag (mouse, pen or touch) to spin it, with momentum.
  * - As the section scrolls past, the globe unrolls into a flat world map.
- * - One marker only: the editorial office in Hyderabad. No invented reach data.
+ * - One marker only: the publisher, Triyugnarayan Group, in Hyderabad. No invented reach data.
  * - Paused off screen and in hidden tabs; a still frame for reduced motion;
  *   nothing runs during the server render.
  */

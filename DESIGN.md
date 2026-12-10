@@ -108,3 +108,16 @@ authorship equity statement).
   version of record. Tabs follow the WAI-ARIA tabs pattern (arrow keys, Home/End); each panel carries `lang`/`dir`.
 - "Listen" uses the browser's own speech engine (Web Speech API): nothing is sent anywhere. It appears only where
   the API exists and is disabled, with a reason, when the device has no voice for that language.
+
+## Milano × Seoul art direction
+
+- **Italian (Vignelli, Olivetti, Domus):** a strict editorial grid; one dominant numeral per volume cover
+  (`components/art/VolumeCover.tsx`); masthead type in letter-spaced caps; hairline index numerals (`.pm-indexed`
+  with `data-index="01"`…) behind section openings; rule-line eyebrows (`.pm-rule-label`).
+- **Korean:** obangsaek accents (`OBANGSAEK` in `components/art/Bojagi.tsx`: blue, red, yellow, hanji white,
+  ink black); bojagi patchwork bands, seeded so server and browser draw the same picture; hanji paper fibres on
+  light backgrounds; yeobaek — generous empty space around the cover and section openings; a slow kinetic ribbon
+  of specialty names (`components/art/SpecialtyRibbon.tsx`, aria-hidden, paused on hover, still for reduced motion).
+- Art never carries facts the journal cannot prove: the cover says only the volume, year, licence and that
+  submissions are open; the article count beside it is computed from published articles.
+- Publisher lockup in the footer: "A Triyugnarayan Group publication", linking to triyugnarayangroup.com.

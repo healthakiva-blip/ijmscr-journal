@@ -636,8 +636,8 @@ const sections = [
             <a href="mailto:support@akivahealth.com" className="text-primary hover:underline">
               support@akivahealth.com
             </a>
-            . If the complaint involves the Editor-in-Chief, it should be directed to the publisher
-            at Akiva Health. All complaints will be acknowledged within 5 working days and
+            . If the complaint involves the Editor-in-Chief, it should be directed to the publisher,
+            Triyugnarayan Group. All complaints will be acknowledged within 5 working days and
             investigated thoroughly.
           </p>
         </div>

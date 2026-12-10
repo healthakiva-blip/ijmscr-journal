@@ -19,7 +19,7 @@ export const JOURNAL = {
   idPrefix: "PM",
 
   /** Publishing brand shown on the site and in metadata */
-  publisher: "Akiva Health",
+  publisher: "Triyugnarayan Group",
   publisherLegal: {
     name: "Triyugnarayan Group LLP",
     registration: "LLPIN ADA-9603",
@@ -29,7 +29,7 @@ export const JOURNAL = {
     managingPartner: "Dr. Akhileshwar Reddy Vangala",
   },
   publisherLocation: "Hyderabad, India",
-  publisherUrl: "https://akivahealth.com",
+  publisherUrl: "https://triyugnarayangroup.com",
   editorInChief: "Dr. Akhileshwar Reddy",
   editorialEmail: "support@akivahealth.com",
   whatsapp: "+91-7801009912",

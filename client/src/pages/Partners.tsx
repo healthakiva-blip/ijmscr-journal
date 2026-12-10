@@ -1,3 +1,4 @@
+import { JOURNAL } from "@shared/journal";
 import { useState } from "react";
 import Layout from "@/components/Layout";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -461,7 +462,7 @@ export default function Partners() {
                     </div>
                     <div className="flex items-center gap-2">
                       <MapPin className="h-4 w-4 text-primary shrink-0" />
-                      <span>Akiva Health, Jaipur, Rajasthan, India</span>
+                      <span>{JOURNAL.publisherLegal.name}, {JOURNAL.publisherLegal.address}</span>
                     </div>
                   </div>
                 </CardContent>

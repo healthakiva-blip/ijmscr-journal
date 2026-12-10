@@ -12,6 +12,9 @@ import Ecg from "@/components/vfx/Ecg";
 import MediGlyph, { SPECIALTY_HUES } from "@/components/MediGlyph";
 import GlobeScene from "@/components/vfx/GlobeScene";
 import ImagingLab from "@/components/ImagingLab";
+import SpecialtyRibbon from "@/components/art/SpecialtyRibbon";
+import VolumeCover from "@/components/art/VolumeCover";
+import Bojagi from "@/components/art/Bojagi";
 import {
   Search, Send, ArrowRight, ScanSearch, Scale, BookOpenCheck, FileCode2, Fingerprint,
   Network, FileText, Globe2, CircleDashed, CheckCircle2, Users, MapPin, BadgePercent,
@@ -67,7 +70,9 @@ export default function Home() {
   const [, navigate] = useLocation();
   const [q, setQ] = useState("");
   const featured = ARTICLES.filter((a) => a.featured).slice(0, 3);
-  const latest = ARTICLES.filter((a) => !featured.includes(a)).slice(0, 6);
+  const latest = (ARTICLES.length > 3 ? ARTICLES.filter((a) => !featured.includes(a)) : ARTICLES).slice(0, 6);
+  const currentVolume = ARTICLES.length ? Math.max(...ARTICLES.map((a) => a.volume)) : 1;
+  const volumeCount = ARTICLES.filter((a) => a.volume === currentVolume).length;
 
   return (
     <Layout>
@@ -142,10 +147,13 @@ export default function Home() {
         <Ecg className="absolute bottom-0 left-0 w-full h-10 opacity-70 pointer-events-none" beats={14} />
       </section>
 
+      {/* ── Specialty ribbon (kinetic type) ─────────────────── */}
+      <SpecialtyRibbon className="py-5 border-b" />
+
       {/* ── How publication works ───────────────────────────── */}
       <section className="border-b bg-card">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-          <h2 className="pm-eyebrow text-muted-foreground mb-6">From submission to publication</h2>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 pm-indexed" data-index="01">
+          <h2 className="pm-eyebrow text-muted-foreground mb-6 pm-rule-label">From submission to publication</h2>
           <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-0">
             {PIPELINE.map((p, i) => (
               <li key={p.step} className={`lg:px-6 ${i === 0 ? "lg:pl-0" : "lg:border-l"}`} data-reveal>
@@ -188,18 +196,30 @@ export default function Home() {
           </div>
 
           {ARTICLES.length > 0 ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {latest.map((a) => <ArticleCard key={a.slug} article={a} />)}
+            <div className="grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 items-start">
+              <div className="lg:sticky lg:top-24">
+                <VolumeCover volume={currentVolume} year={JOURNAL.firstYear + currentVolume - 1} className="max-w-[340px] w-full" />
+                <p className="mt-4 text-sm text-muted-foreground max-w-[340px]">
+                  Volume {currentVolume} is published continuously: each article goes online as soon as it is ready.{" "}
+                  {volumeCount} {volumeCount === 1 ? "article" : "articles"} so far.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-5">
+                {latest.map((a) => <ArticleCard key={a.slug} article={a} />)}
+              </div>
             </div>
           ) : (
-            <div className="rounded-lg border p-10 sm:p-14 text-center pm-grid-light">
-              <div className="pm-eyebrow text-primary mb-3">Volume 1 · {JOURNAL.firstYear}</div>
-              <h3 className="font-serif text-2xl font-semibold mb-3">The first articles are in peer review now</h3>
-              <p className="text-muted-foreground max-w-xl mx-auto mb-6">
-                Submissions are open across all medical and surgical specialties. Authors of the inaugural articles
-                become the founding contributors of the journal's permanent record.
-              </p>
-              <Button onClick={() => navigate("/submit")} className="gap-2"><Send className="h-4 w-4" /> Submit to Volume 1</Button>
+            <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-center">
+              <VolumeCover className="max-w-[420px] w-full mx-auto md:mx-0" />
+              <div>
+                <div className="pm-eyebrow text-primary mb-3">Volume 1 · {JOURNAL.firstYear}</div>
+                <h3 className="font-serif text-3xl sm:text-4xl font-semibold leading-tight mb-4">The first articles are in peer review now</h3>
+                <p className="text-muted-foreground text-lg leading-relaxed max-w-xl mb-6">
+                  Submissions are open across all medical and surgical specialties. Authors of the inaugural articles
+                  become the founding contributors of the journal's permanent record.
+                </p>
+                <Button onClick={() => navigate("/submit")} className="gap-2" data-magnetic><Send className="h-4 w-4" /> Submit to Volume 1</Button>
+              </div>
             </div>
           )}
         </div>
@@ -207,7 +227,7 @@ export default function Home() {
 
       {/* ── Specialties ─────────────────────────────────────── */}
       <section className="py-20 border-y bg-card">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pm-indexed" data-index="02">
           <div className="pm-eyebrow text-primary mb-2">Scope</div>
           <h2 data-split className="font-serif text-3xl font-semibold mb-2">Every specialty, one journal</h2>
           <p className="text-muted-foreground mb-10 max-w-2xl">From primary care to super-specialty surgery. Browse by field or submit work from any discipline not listed here.</p>
@@ -252,7 +272,7 @@ export default function Home() {
               </li>
               <li className="flex gap-3" data-reveal>
                 <MediGlyph icon={MapPin} hue={265} size="sm" />
-                <span className="text-white/80"><strong className="text-white font-semibold">Editorial office.</strong> {JOURNAL.publisherLocation}, the one point marked on the globe.</span>
+                <span className="text-white/80"><strong className="text-white font-semibold">Publisher.</strong> {JOURNAL.publisher}, {JOURNAL.publisherLocation}, the one point marked on the globe.</span>
               </li>
             </ul>
           </div>
@@ -289,7 +309,7 @@ export default function Home() {
 
       {/* ── Discoverability stack ───────────────────────────── */}
       <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center pm-indexed" data-index="03">
           <div>
             <div className="pm-eyebrow text-primary mb-2">Infrastructure</div>
             <h2 data-split className="font-serif text-3xl font-semibold mb-4">Built so your work gets found</h2>
@@ -324,7 +344,7 @@ export default function Home() {
 
       {/* ── Indexing roadmap ────────────────────────────────── */}
       <section className="py-20 border-y bg-card">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-3 gap-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-3 gap-10 pm-indexed" data-index="04">
           <div>
             <div className="pm-eyebrow text-primary mb-2">Transparency</div>
             <h2 data-split className="font-serif text-3xl font-semibold mb-4">Indexing roadmap</h2>
@@ -371,8 +391,11 @@ export default function Home() {
       {/* ── Join ────────────────────────────────────────────── */}
       <section className="pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="pm-ink pm-grain rounded-2xl text-white p-8 sm:p-12 grid lg:grid-cols-3 gap-8 items-center overflow-hidden isolate">
+          <div className="pm-ink pm-grain relative rounded-2xl text-white p-8 sm:p-12 pt-12 sm:pt-16 grid lg:grid-cols-3 gap-8 items-center overflow-hidden isolate">
             <div className="pm-mesh" aria-hidden="true" />
+            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 12 }} aria-hidden="true">
+              <Bojagi className="block w-full h-full" width={1200} height={12} seed={21} minSize={14} stitches={false} />
+            </div>
             <div className="lg:col-span-2">
               <Globe2 className="h-6 w-6 text-sky-200 mb-4" aria-hidden="true" />
               <h2 data-split className="font-serif text-3xl font-semibold text-white mb-3">Help build a journal the world can rely on</h2>

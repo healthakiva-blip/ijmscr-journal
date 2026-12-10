@@ -1,3 +1,4 @@
+import { JOURNAL } from "@shared/journal";
 import { useState } from "react";
 import Layout from "@/components/Layout";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -76,10 +77,10 @@ export default function Contact() {
                 <div className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                   <div>
-                    <h3 className="font-semibold text-sm">Editorial Office</h3>
+                    <h3 className="font-semibold text-sm">Publisher</h3>
                     <p className="text-sm text-muted-foreground">
-                      Akiva Health<br />
-                      Jaipur, Rajasthan, India
+                      {JOURNAL.publisherLegal.name}<br />
+                      {JOURNAL.publisherLegal.address}
                     </p>
                   </div>
                 </div>
@@ -87,8 +88,8 @@ export default function Contact() {
                   <Globe className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">Website</h3>
-                    <a href="https://akivahealth.com" className="text-sm text-primary hover:underline" target="_blank" rel="noopener noreferrer">
-                      akivahealth.com
+                    <a href={JOURNAL.publisherUrl} className="text-sm text-primary hover:underline" target="_blank" rel="noopener noreferrer">
+                      {JOURNAL.publisherUrl.replace(/^https?:\/\//, "")}
                     </a>
                   </div>
                 </div>

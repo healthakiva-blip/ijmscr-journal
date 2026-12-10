@@ -9,6 +9,7 @@ import {
 import { JOURNAL } from "@shared/journal";
 import { useScrollReveal } from "@/lib/motion";
 import { startSmoothScroll, resetScroll } from "@/lib/smooth";
+import Bojagi from "@/components/art/Bojagi";
 
 type NavLink = { label: string; href: string; desc?: string };
 type NavGroup = { label: string; items: NavLink[] };
@@ -207,6 +208,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <main id="main" ref={revealScope} className="flex-1">{children}</main>
       {Palette && <Palette open={paletteOpen} onOpenChange={setPaletteOpen} isDark={isDark} onToggleTheme={toggleTheme} />}
 
+      <Bojagi className="block w-full h-6 sm:h-8" width={1400} height={32} seed={11} minSize={20} />
       <footer className="pm-ink pm-grain text-white/80 mt-0 overflow-hidden isolate">
         <Ecg className="absolute top-0 left-0 w-full h-8 opacity-50 pointer-events-none" beats={16} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
@@ -248,7 +250,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="border-t border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row gap-2 justify-between text-xs text-white/60">
             <span>© {JOURNAL.publisherLegal.name}. Articles are open access under {JOURNAL.license.name}. <Link href="/privacy" className="hover:text-white underline-offset-2 hover:underline">Privacy</Link> · <Link href="/terms" className="hover:text-white underline-offset-2 hover:underline">Terms</Link> · <a href="/third-party-notices.txt" className="hover:text-white underline-offset-2 hover:underline">Open-source credits</a></span>
-            <span>Published by <a href={JOURNAL.publisherUrl} className="hover:text-white underline-offset-2 hover:underline">{JOURNAL.publisher}</a>, {JOURNAL.publisherLocation}</span>
+            <a href={JOURNAL.publisherUrl} className="pm-lockup hover:text-white group" target="_blank" rel="noopener noreferrer">
+              <span className="pm-lockup-mark" aria-hidden="true" />
+              <span>A <strong className="font-semibold text-white/90 group-hover:text-white">{JOURNAL.publisher}</strong> publication · {JOURNAL.publisherLocation}</span>
+            </a>
           </div>
         </div>
       </footer>

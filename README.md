@@ -1,7 +1,7 @@
 # Project Medicine: Global Health & Surgery
 
 Website and publishing system for a peer-reviewed, open-access journal covering all medical and surgical
-specialties. Published by Akiva Health (Triyugnarayan Group LLP). Domain: **projectmedicinejournal.com**.
+specialties. Published by Triyugnarayan Group (Triyugnarayan Group LLP, Hyderabad). Domain: **projectmedicinejournal.com**.
 
 **Going live:** [docs/DEPLOY.md](docs/DEPLOY.md) · **Strategy:** [docs/STRATEGY.md](docs/STRATEGY.md) ·
 **Publishing articles:** [docs/PUBLISHING.md](docs/PUBLISHING.md) · **Editorial workflow:** [docs/EDITORIAL-WORKFLOW.md](docs/EDITORIAL-WORKFLOW.md) ·
