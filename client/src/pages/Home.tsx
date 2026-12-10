@@ -85,7 +85,7 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 pm-hero-glow" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-10 lg:pt-24 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
-            <p className="pm-eyebrow text-sky-200 mb-5 inline-flex items-center gap-2">
+            <p className="pm-eyebrow text-sky-200 mb-5 inline-flex items-center gap-2 max-w-[18rem] sm:max-w-none [text-wrap:balance]">
               <span className="h-1.5 w-1.5 rounded-full bg-sky-300 shadow-[0_0_10px_2px_hsl(195_90%_70%/.7)]" aria-hidden="true" />
               Open access · Double-blind peer review · All specialties
             </p>
@@ -117,11 +117,11 @@ export default function Home() {
             </form>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" className="gap-2 bg-white text-[hsl(222_42%_12%)] hover:bg-white/90 pm-shine" onClick={() => navigate("/submit")} data-testid="button-submit-hero">
-                <Send className="h-4 w-4" aria-hidden="true" /> Submit a manuscript
+              <Button asChild size="lg" className="gap-2 bg-white text-[hsl(222_42%_12%)] hover:bg-white/90 pm-shine focus-visible:ring-sky-300 focus-visible:ring-offset-[hsl(222_42%_11%)]" data-testid="button-submit-hero">
+                <Link href="/submit"><Send className="h-4 w-4" aria-hidden="true" /> Submit a manuscript</Link>
               </Button>
-              <Button size="lg" variant="outline" className="gap-2 bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white" onClick={() => navigate("/guidelines")}>
-                Author guidelines <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Button asChild size="lg" variant="outline" className="group gap-2 bg-transparent [border-color:hsl(0_0%_100%/.32)] text-white hover:bg-white/10 hover:text-white focus-visible:ring-sky-300 focus-visible:ring-offset-[hsl(222_42%_11%)]">
+                <Link href="/guidelines">Author guidelines <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" aria-hidden="true" /></Link>
               </Button>
             </div>
           </div>
@@ -134,9 +134,9 @@ export default function Home() {
         {/* Journal at a glance */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
           <h2 className="sr-only">The journal at a glance</h2>
-          <dl data-stats className="grid grid-cols-2 md:grid-cols-5 rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-md divide-x divide-white/10 overflow-hidden">
-            {FACTS.map((f) => (
-              <div key={f.term} className="p-4 sm:p-5">
+          <dl data-stats className="grid grid-cols-2 md:grid-cols-5 rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-md md:divide-x divide-white/10 overflow-hidden">
+            {FACTS.map((f, i) => (
+              <div key={f.term} className={`p-4 sm:p-5 border-white/10 max-md:[&:nth-child(even)]:border-l ${i < FACTS.length - 1 ? "max-md:border-b" : ""} ${i === FACTS.length - 1 && FACTS.length % 2 === 1 ? "max-md:col-span-2" : ""}`}>
                 <dt className="text-xs text-white/60">{f.term}</dt>
                 <dd className="font-serif text-xl sm:text-2xl font-semibold mt-1 text-white">
                   {f.amount !== undefined ? <Count value={f.amount} prefix="US$" /> : f.value}
@@ -159,7 +159,7 @@ export default function Home() {
 
       {/* ── How publication works ───────────────────────────── */}
       <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 pm-indexed" data-index="01">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-12 pm-indexed" data-index="01">
           <h2 className="pm-eyebrow text-muted-foreground mb-6 pm-rule-label">From submission to publication</h2>
           <div data-draw className="relative">
             {/* The connector: one SVG line drawn left to right (transform: scaleX), nodes settle onto it in order */}
@@ -171,15 +171,16 @@ export default function Home() {
               </defs>
               <line x1="0" y1="1" x2="100" y2="1" stroke="url(#pm-pipe)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
             </svg>
-            <ol className="relative grid sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-0">
+            <span aria-hidden="true" className="pm-connector-v sm:hidden absolute left-[15px] top-4 bottom-8 w-[2px] rounded-full bg-gradient-to-b from-[hsl(205_80%_55%)] via-primary to-[hsl(150_55%_45%)]" />
+            <ol className="relative grid sm:grid-cols-2 lg:grid-cols-5 gap-7 sm:gap-6 lg:gap-0">
               {PIPELINE.map((p, i) => (
-                <li key={p.step} className={`lg:px-6 ${i === 0 ? "lg:pl-0" : ""}`}>
-                  <div className="flex items-center gap-3">
+                <li key={p.step} className={`flex gap-4 sm:block lg:px-6 ${i === 0 ? "lg:pl-0" : ""}`}>
+                  <div className="flex items-center gap-3 shrink-0">
                     <span className="pm-node relative z-10 rounded-[10px] ring-4 ring-background"><MediGlyph icon={p.icon} hue={p.hue} size="sm" /></span>
-                    <span className="pm-mono text-xs text-primary bg-background pr-2">{p.step}</span>
+                    <span className="hidden sm:inline pm-mono text-xs text-primary bg-background pr-2">{p.step}</span>
                   </div>
-                  <div className="pm-step">
-                    <div className="font-serif text-lg font-semibold mt-3">{p.label}</div>
+                  <div className="pm-step min-w-0">
+                    <div className="font-serif text-lg font-semibold leading-snug sm:mt-3"><span className="sm:hidden pm-mono text-xs font-normal text-primary mr-2 align-[2px]">{p.step}</span>{p.label}</div>
                     <p className="text-sm text-muted-foreground mt-1">{p.note}</p>
                   </div>
                 </li>
@@ -209,8 +210,8 @@ export default function Home() {
               <h2 className="font-serif text-3xl font-semibold">New articles</h2>
             </div>
             {ARTICLES.length > 0 && (
-              <Link href="/articles" className="text-sm text-primary flex items-center gap-1 hover:gap-2 transition-all">
-                See all <ArrowRight className="h-4 w-4" />
+              <Link href="/articles" className="group text-sm text-primary flex items-center gap-1 py-1.5">
+                See all <span className="sr-only">articles</span><ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
             )}
           </div>
@@ -238,7 +239,7 @@ export default function Home() {
                   Submissions are open across all medical and surgical specialties. Authors of the inaugural articles
                   become the founding contributors of the journal's permanent record.
                 </p>
-                <Button onClick={() => navigate("/submit")} className="gap-2"><Send className="h-4 w-4" /> Submit to Volume 1</Button>
+                <Button asChild className="gap-2"><Link href="/submit"><Send className="h-4 w-4" aria-hidden="true" /> Submit to Volume 1</Link></Button>
               </div>
             </div>
           )}
@@ -259,7 +260,7 @@ export default function Home() {
                   className="group pm-lift flex items-center gap-3 rounded-xl border bg-background px-4 py-3.5">
                   <MediGlyph icon={s.icon} hue={SPECIALTY_HUES[s.name] ?? 205} />
                   <span className="text-sm font-medium leading-tight flex-1">{s.name}</span>
-                  {n > 0 && <span className="pm-mono text-[11px] text-muted-foreground">{n}</span>}
+                  {n > 0 && <span className="pm-mono text-[11px] leading-none rounded-full bg-muted px-1.5 py-1 text-muted-foreground">{n}<span className="sr-only"> {n === 1 ? "article" : "articles"}</span></span>}
                 </Link>
               );
             })}
@@ -361,8 +362,8 @@ export default function Home() {
 
       {/* ── Indexing roadmap ────────────────────────────────── */}
       <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-3 gap-10 pm-indexed" data-index="04">
-          <div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-3 gap-10">
+          <div className="pm-indexed" data-index="04" data-index-pos="foot">
             <div className="pm-eyebrow text-primary mb-2">Transparency</div>
             <h2 className="font-serif text-3xl font-semibold mb-4">Indexing roadmap</h2>
             <p className="text-muted-foreground">
@@ -392,12 +393,15 @@ export default function Home() {
       {/* ── Article types ───────────────────────────────────── */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="pm-eyebrow text-primary mb-4 text-center">We publish</div>
-          <div className="flex flex-wrap justify-center gap-2">
-            {Object.values(ARTICLE_TYPES).map((t) => (
-              <span key={t} className="rounded-full border px-4 py-1.5 text-sm bg-card">{t}</span>
+          <h2 className="pm-eyebrow text-primary mb-4 text-center">We publish</h2>
+          <ul className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
+            {Object.entries(ARTICLE_TYPES).map(([key, t]) => (
+              <li key={key}>
+                <Link href={`/articles?type=${key}`}
+                  className="inline-block rounded-full border px-4 py-1.5 text-sm bg-card !no-underline transition-colors duration-fast hover:border-primary/50 hover:text-primary">{t}</Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -423,9 +427,9 @@ export default function Home() {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
-              <Button size="lg" className="gap-2 bg-white text-[hsl(222_42%_12%)] hover:bg-white/90 border-white" onClick={() => navigate("/submit")}><Send className="h-4 w-4" aria-hidden="true" /> Submit a manuscript</Button>
-              <Button size="lg" variant="ghost" className="gap-2 text-white ring-1 ring-white/20 hover:bg-white/10 hover:text-white" onClick={() => navigate("/editorial-board")}>
-                <Users className="h-4 w-4" /> Join as editor or reviewer
+              <Button asChild size="lg" className="gap-2 bg-white text-[hsl(222_42%_12%)] hover:bg-white/90 border-white focus-visible:ring-sky-300 focus-visible:ring-offset-[hsl(222_42%_11%)]"><Link href="/submit"><Send className="h-4 w-4" aria-hidden="true" /> Submit a manuscript</Link></Button>
+              <Button asChild size="lg" variant="ghost" className="gap-2 text-white ring-1 ring-white/20 hover:bg-white/10 hover:text-white focus-visible:ring-sky-300 focus-visible:ring-offset-[hsl(222_42%_11%)]">
+                <Link href="/editorial-board"><Users className="h-4 w-4" aria-hidden="true" /> Join as editor or reviewer</Link>
               </Button>
             </div>
           </div>

@@ -30,7 +30,7 @@ export default function AlertsSignup() {
         >
           <label htmlFor="alert-email" className="sr-only">Email address</label>
           <input id="alert-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@institution.org"
-            className="flex-1 h-10 rounded-md border bg-background px-3 text-sm" />
+            autoComplete="email" className="w-full sm:flex-1 h-10 min-w-0 rounded-md border bg-background px-3 text-sm placeholder:text-muted-foreground/70 transition-colors duration-fast focus-visible:border-primary" />
           <input aria-hidden="true" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} style={{ position: "absolute", left: "-10000px" }} />
           <Button type="submit" disabled={state === "busy"} className="gap-2">{state === "busy" && <Loader2 className="h-4 w-4 animate-spin" />} Subscribe</Button>
           {state === "error" && <p className="text-xs text-destructive sm:basis-full">{msg}</p>}

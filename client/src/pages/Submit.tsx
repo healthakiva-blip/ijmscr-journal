@@ -42,6 +42,8 @@ export default function Submit() {
   const [honeypot, setHoneypot] = useState("");
   const errorRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const formTopRef = useRef<HTMLDivElement>(null);
+  const stepListRef = useRef<HTMLOListElement>(null);
 
   // Restore a saved draft after mount (never during the server render)
   useEffect(() => {
@@ -65,9 +67,22 @@ export default function Submit() {
     setErrors([]);
     setStep(n);
     setVisited((v) => Math.max(v, n));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setTimeout(() => headingRef.current?.focus(), 50);
+    // Bring the top of the form (not the page hero) into view, then move focus to the step heading
+    const top = formTopRef.current;
+    if (top && top.getBoundingClientRect().top < 0) {
+      top.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+    setTimeout(() => headingRef.current?.focus({ preventScroll: true }), 50);
   };
+
+  // On phones the step list scrolls sideways: keep the current step in view
+  useEffect(() => {
+    const list = stepListRef.current;
+    const cur = list?.querySelector<HTMLElement>('[aria-current="step"]')?.parentElement;
+    if (!list || !cur || list.scrollWidth <= list.clientWidth) return;
+    const left = cur.offsetLeft - list.offsetLeft - 16;
+    list.scrollTo({ left: Math.max(0, left), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [step]);
 
   const next = () => {
     const e = stepErrors(step, draft, files);
@@ -160,14 +175,14 @@ export default function Submit() {
       </section>
       <Seam from="inkBottom" to="page" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid lg:grid-cols-[220px_minmax(0,1fr)] gap-10">
-        <nav aria-label="Submission steps" className="lg:sticky lg:top-24 self-start">
-          <ol className="pm-toc flex lg:flex-col gap-1 overflow-x-auto pb-2 lg:pb-0">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-10" ref={formTopRef}>
+        <nav aria-label="Submission steps" className="min-w-0 lg:sticky lg:top-24 self-start">
+          <ol ref={stepListRef} className="pm-toc flex lg:flex-col gap-1 overflow-x-auto overscroll-x-contain snap-x pb-2 lg:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 [scrollbar-width:thin]">
             {STEPS.map((s, i) => {
               const done = i < step;
               const reachable = i <= visited;
               return (
-                <li key={s.key} className="shrink-0">
+                <li key={s.key} className="shrink-0 snap-start">
                   <button type="button" disabled={!reachable} onClick={() => goTo(i)} aria-current={i === step ? "step" : undefined}
                     className={`w-full flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-left transition-colors ${i === step ? "bg-primary/10 text-foreground font-medium" : reachable ? "text-muted-foreground hover:bg-muted" : "text-muted-foreground/60 cursor-not-allowed"}`}>
                     <span className={`grid place-items-center h-6 w-6 rounded-full border text-xs shrink-0 ${i === step ? "border-primary text-primary" : done ? "bg-primary border-primary text-primary-foreground" : ""}`} aria-hidden="true">

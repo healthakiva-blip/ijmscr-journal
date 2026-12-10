@@ -33,7 +33,10 @@ box-shadow, clip-path, filter. Shadows change by fading a pre-drawn `::after` la
 | Other below-fold blocks | `[data-reveal]` | Opacity + 12 px rise on entering view | Shown |
 | Page change | View Transitions | 250 ms cross-fade | None |
 | Specialty ribbon | `.pm-ribbon-wrap` | 90 s linear loop; pauses on hover, focus and Pause button | Static, button hidden |
-| Section boundaries | `<Seam>` | Static 120 px gradient (no hard cuts) | Same |
+| Section boundaries | `<Seam>` | Static 120 px gradient with smoothstep stops mixed in OKLab (no hard edge, no muddy grey) | Same |
+| Pipeline on phones | `.pm-connector-v` | Same line, drawn top to bottom through the step icons | Drawn |
+| Buttons | `.pm-press` (in `Button`) | Pressed: scale .98 for the length of the press | None |
+| Theme switch | `withViewTransition` | Whole page cross-fades once (250 ms) instead of per-element colour transitions | Instant |
 
 Starting states for counters, the connector and wipes are set before first paint by `html.pm-motion`
 (inline head script). If the app has not started after 3.5 s the class is removed, so final values always show.

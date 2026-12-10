@@ -30,7 +30,7 @@ export default function ArticleCard({ article, compact = false }: { article: Art
       data-reveal
     >
       {article.thumb && !compact && (
-        <img src={import.meta.env.VITE_PREVIEW === "1" ? article.thumb.replace(/^\//, "") : article.thumb} alt="" loading="lazy" className="mb-4 aspect-[16/9] w-full rounded-lg object-cover border bg-muted" />
+        <img src={import.meta.env.VITE_PREVIEW === "1" ? article.thumb.replace(/^\//, "") : article.thumb} alt="" width={1200} height={630} loading="lazy" decoding="async" className="mb-4 aspect-[16/9] w-full rounded-lg object-cover border bg-muted" />
       )}
       <div className="flex items-center gap-2 mb-3 flex-wrap">
         <TypePill type={article.articleType} />

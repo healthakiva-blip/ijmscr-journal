@@ -8,7 +8,7 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { JOURNAL } from "@shared/journal";
-import { useScrollReveal } from "@/lib/motion";
+import { useScrollReveal, withViewTransition } from "@/lib/motion";
 import Bojagi from "@/components/art/Bojagi";
 
 type NavLink = { label: string; href: string; desc?: string };
@@ -76,7 +76,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     const id = w.requestIdleCallback ? w.requestIdleCallback(load) : window.setTimeout(load, 2500);
     return () => { if (!w.requestIdleCallback) clearTimeout(id); };
   }, [paletteOpen, Palette]);
-  const [isMac, setIsMac] = useState(true);
+  // Unknown until the browser reports its platform; the shortcut hint is filled in then (no text swap = no layout shift)
+  const [isMac, setIsMac] = useState<boolean | null>(null);
 
   // The Cmd/Ctrl+K and / shortcuts for the search palette
   useEffect(() => {
@@ -96,12 +97,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
   }, []);
-  const toggleTheme = () => {
-    const next = !isDark;
+  // The switch happens inside a view transition, so the whole page cross-fades once instead of each
+  // element running its own colour transition at a slightly different moment.
+  const toggleTheme = withViewTransition(() => {
+    const next = !document.documentElement.classList.contains("dark");
     setIsDark(next);
     document.documentElement.classList.toggle("dark", next);
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", next ? "#0e121b" : "#fcfaf8"));
     try { localStorage.setItem("pm-theme", next ? "dark" : "light"); } catch { /* ignore */ }
-  };
+  });
 
   useEffect(() => {
     setMobileOpen(false);
@@ -132,7 +136,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-2 text-sm rounded-md transition-colors ${
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={`px-3 py-2 text-sm rounded-md transition-colors duration-fast ${
                     isActive(item.href) ? "text-primary font-medium" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -157,11 +162,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-1.5">
-            <Button variant="ghost" title="Search the journal" aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"} onClick={() => setPaletteOpen(true)} data-testid="button-search-nav"
+            <Button variant="ghost" title="Search the journal" aria-keyshortcuts={isMac === false ? "Control+K" : "Meta+K"} onClick={() => setPaletteOpen(true)} data-testid="button-search-nav"
               className="h-9 gap-2 px-2.5 lg:pr-1.5 lg:border lg:bg-muted/40 text-muted-foreground">
               <Search className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only lg:not-sr-only text-xs">Search</span>
-              <kbd className="hidden lg:inline-block w-[3.25rem] text-center pm-mono text-[10px] rounded border bg-background px-1.5 py-0.5" aria-hidden="true">{isMac ? "⌘" : "Ctrl"} K</kbd>
+              <kbd className="hidden lg:inline-block w-[3.25rem] h-5 leading-4 text-center pm-mono text-[10px] rounded border bg-background px-1.5 py-0.5" aria-hidden="true">{isMac === null ? "" : isMac ? "⌘ K" : "Ctrl K"}</kbd>
             </Button>
             <Button
               variant="ghost"
@@ -172,23 +177,28 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             >
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </Button>
-            <Button size="sm" className="hidden sm:flex gap-1.5 ml-1" onClick={() => navigate("/submit")} data-testid="button-submit-nav">
-              <Send className="h-3.5 w-3.5" /> Submit
+            <Button asChild size="sm" className="hidden sm:flex gap-1.5 ml-1" data-testid="button-submit-nav">
+              <Link href="/submit"><Send className="h-3.5 w-3.5" aria-hidden="true" /> Submit</Link>
             </Button>
-            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu" data-testid="button-mobile-menu">
+            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close menu" : "Menu"} aria-expanded={mobileOpen} aria-controls="mobile-menu" data-testid="button-mobile-menu">
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
           </div>
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden border-t bg-background">
-            <nav className="max-w-7xl mx-auto px-4 py-3 flex flex-col">
+          <div id="mobile-menu" className="md:hidden border-t bg-background max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain"
+            onKeyDown={(e) => { if (e.key === "Escape") setMobileOpen(false); }}>
+            <nav aria-label="Main" className="max-w-7xl mx-auto px-4 py-3 flex flex-col">
               {NAV.flatMap((item) => ("href" in item ? [item] : item.items)).map((l) => (
-                <Link key={l.href} href={l.href} className="px-3 py-2.5 text-sm rounded-md hover:bg-muted">
+                <Link key={l.href} href={l.href} aria-current={isActive(l.href) ? "page" : undefined}
+                  className={`px-3 py-2.5 text-sm rounded-md transition-colors duration-fast ${isActive(l.href) ? "bg-primary/10 text-primary font-medium" : "hover:bg-muted"}`}>
                   {l.label}
                 </Link>
               ))}
+              <Button asChild className="mt-3 gap-2 sm:hidden">
+                <Link href="/submit"><Send className="h-4 w-4" aria-hidden="true" /> Submit a manuscript</Link>
+              </Button>
             </nav>
           </div>
         )}
@@ -200,13 +210,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <Seam from="page" to="inkTop" />
       <footer className="pm-ink pm-grain text-white/80 mt-0 overflow-hidden isolate">
         <Ecg className="absolute top-0 left-0 w-full h-8 opacity-50 pointer-events-none" beats={16} />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-x-6 gap-y-10 grid-cols-2 lg:grid-cols-5">
+          <div className="col-span-2 space-y-4">
             <div className="flex items-center gap-2.5">
               <LogoMark />
               <div>
                 <div className="font-serif font-semibold text-white">{JOURNAL.shortName}</div>
-                <div className="pm-eyebrow text-[10px] text-white/60">{JOURNAL.subtitle}</div>
+                <div className="pm-eyebrow text-[11px] text-white/60">{JOURNAL.subtitle}</div>
               </div>
             </div>
             <p className="text-sm text-white/60 max-w-sm">{JOURNAL.scope}</p>
@@ -220,28 +230,29 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           ].map((col) => (
             <div key={col.h}>
               <div className="pm-eyebrow text-white/55 mb-3">{col.h}</div>
-              <ul className="space-y-2 text-sm">
+              <ul className="space-y-1 text-sm">
                 {col.l.map(([label, href]) => (
-                  <li key={href}><Link href={href} className="hover:text-white">{label}</Link></li>
+                  <li key={href}><Link href={href} className="inline-block py-1 transition-colors duration-fast hover:text-white">{label}</Link></li>
                 ))}
               </ul>
             </div>
           ))}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <div className="pm-eyebrow text-white/55 mb-3">Machine access</div>
-            <ul className="space-y-2 text-sm pm-mono">
-              <li><a href="/oai?verb=Identify" className="hover:text-white">OAI-PMH</a></li>
-              <li><a href="/sitemap.xml" className="hover:text-white">sitemap.xml</a></li>
-              <li><a href="/feed.xml" className="hover:text-white">RSS feed</a></li>
+            <ul className="flex flex-wrap gap-x-5 lg:block lg:space-y-1 text-sm pm-mono">
+              <li><a href="/oai?verb=Identify" className="inline-block py-1 transition-colors duration-fast hover:text-white">OAI-PMH</a></li>
+              <li><a href="/sitemap.xml" className="inline-block py-1 transition-colors duration-fast hover:text-white">sitemap.xml</a></li>
+              <li><a href="/feed.xml" className="inline-block py-1 transition-colors duration-fast hover:text-white">RSS feed</a></li>
             </ul>
           </div>
         </div>
         <div className="border-t border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row gap-2 justify-between text-xs text-white/60">
-            <span>© {JOURNAL.publisherLegal.name}. Articles are open access under {JOURNAL.license.name}. <Link href="/privacy" className="hover:text-white underline-offset-2 hover:underline">Privacy</Link> · <Link href="/terms" className="hover:text-white underline-offset-2 hover:underline">Terms</Link> · <a href="/third-party-notices.txt" className="hover:text-white underline-offset-2 hover:underline">Open-source credits</a></span>
-            <a href={JOURNAL.publisherUrl} className="pm-lockup hover:text-white group" target="_blank" rel="noopener noreferrer">
+            <span className="leading-relaxed">© <span suppressHydrationWarning>{new Date().getFullYear()}</span> {JOURNAL.publisherLegal.name}. Articles are open access under {JOURNAL.license.name}.{" "}
+              <span className="whitespace-nowrap"><Link href="/privacy" className="inline-block py-1 hover:text-white hover:underline">Privacy</Link> · <Link href="/terms" className="inline-block py-1 hover:text-white hover:underline">Terms</Link> · <a href="/third-party-notices.txt" className="inline-block py-1 hover:text-white hover:underline">Open-source credits</a></span></span>
+            <a href={JOURNAL.publisherUrl} className="pm-lockup py-1 hover:text-white group" target="_blank" rel="noopener noreferrer">
               <span className="pm-lockup-mark" aria-hidden="true" />
-              <span>A <strong className="font-semibold text-white/90 group-hover:text-white">{JOURNAL.publisher}</strong> publication · {JOURNAL.publisherLocation}</span>
+              <span>A <strong className="font-semibold text-white/90 group-hover:text-white">{JOURNAL.publisher}</strong> publication · {JOURNAL.publisherLocation}<span className="sr-only"> (opens in a new tab)</span></span>
             </a>
           </div>
         </div>

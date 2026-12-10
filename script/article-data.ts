@@ -9,6 +9,32 @@ import sanitizeHtml from "sanitize-html";
 import type { Article, ArticlePage } from "../shared/articles";
 import { CONTENT_DIR } from "./content";
 
+/** Pixel size of a PNG, JPEG, GIF or WebP file, read from its header; null if unknown or unreadable. */
+export function imageSize(file: string): { w: number; h: number } | null {
+  if (!existsSync(file)) return null;
+  const b = readFileSync(file);
+  try {
+    if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+    if (b.length > 10 && b.toString("ascii", 0, 3) === "GIF") return { w: b.readUInt16LE(6), h: b.readUInt16LE(8) };
+    if (b.length > 30 && b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") {
+      const kind = b.toString("ascii", 12, 16);
+      if (kind === "VP8X") return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+      if (kind === "VP8L") { const v = b.readUInt32LE(21); return { w: 1 + (v & 0x3fff), h: 1 + ((v >> 14) & 0x3fff) }; }
+      if (kind === "VP8 ") return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+    }
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      let o = 2;
+      while (o + 9 < b.length) {
+        if (b[o] !== 0xff) return null;
+        const m = b[o + 1];
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { w: b.readUInt16BE(o + 7), h: b.readUInt16BE(o + 5) };
+        o += 2 + b.readUInt16BE(o + 2);
+      }
+    }
+  } catch { /* fall through */ }
+  return null;
+}
+
 const slugify = (s: string) =>
   s.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "section";
 
@@ -61,8 +87,14 @@ export function processBody(raw: string, slug: string, refCount: number) {
     return `<h2 id="${id}">${inner}</h2>`;
   });
 
-  // Figures: relative image paths live in the article folder
-  html = html.replace(/<img([^>]*?)src="(?!https?:|\/)([^"]+)"/g, (_m, pre: string, src: string) => `<img${pre}src="/articles/${slug}/${src.replace(/^\.\//, "")}" loading="lazy" decoding="async"`);
+  // Figures: relative image paths live in the article folder. Their pixel size goes on the tag, so the
+  // browser reserves the right height before the image arrives (no layout shift while reading).
+  html = html.replace(/<img([^>]*?)src="(?!https?:|\/)([^"]+)"/g, (_m, pre: string, src: string) => {
+    const rel = src.replace(/^\.\//, "");
+    const size = /\swidth=/.test(pre) ? null : imageSize(path.join(CONTENT_DIR, slug, rel));
+    const dims = size ? ` width="${size.w}" height="${size.h}"` : "";
+    return `<img${pre}src="/articles/${slug}/${rel}"${dims} loading="lazy" decoding="async"`;
+  });
   // Alt text: use the figure caption when the image has none (screen readers)
   html = html.replace(/<figure>([\s\S]*?)<\/figure>/g, (m, inner: string) => {
     if (/<img[^>]*\salt="[^"]+"/.test(inner)) return m;

@@ -1,7 +1,7 @@
 import Seam from "@/components/motion/Seam";
 import { useMemo, useState, useEffect } from "react";
 import Ecg from "@/components/vfx/Ecg";
-import { useSearch, useLocation } from "wouter";
+import { Link, useSearch, useLocation } from "wouter";
 import Layout from "@/components/Layout";
 import ArticleCard from "@/components/ArticleCard";
 import { Button } from "@/components/ui/button";
@@ -153,13 +153,13 @@ export default function Articles() {
               <p className="text-muted-foreground max-w-lg mx-auto mb-6">
                 The first peer-reviewed articles will appear here as soon as they are published. Submissions remain open in every specialty.
               </p>
-              <Button onClick={() => navigate("/submit")} className="gap-2"><Send className="h-4 w-4" /> Submit a manuscript</Button>
+              <Button asChild className="gap-2"><Link href="/submit"><Send className="h-4 w-4" aria-hidden="true" /> Submit a manuscript</Link></Button>
             </div>
           ) : (
             <div className="rounded-2xl border p-12 text-center">
               <p className="font-medium mb-1">No articles match these filters</p>
               <p className="text-sm text-muted-foreground mb-4">Try a broader search or clear the filters.</p>
-              <Button variant="outline" size="sm" onClick={() => navigate("/articles")}>Clear all</Button>
+              <Button asChild variant="outline" size="sm"><Link href="/articles">Clear all</Link></Button>
             </div>
           )}
         </div>

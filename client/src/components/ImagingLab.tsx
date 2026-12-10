@@ -140,7 +140,7 @@ export default function ImagingLab() {
             {POSTERS.map((p) => (
               <figure key={p.label} className="relative bg-[hsl(222_45%_6%)] flex items-center justify-center overflow-hidden">
                 <img src={p.src} alt={`${p.label} MRI slice of the MNI152 average brain`} className="max-h-full max-w-full object-contain opacity-80" loading="lazy" decoding="async" width={512} height={428} />
-                <figcaption className="absolute left-3 top-3 pm-mono text-[10px] tracking-widest text-sky-200/80 uppercase">{p.label}</figcaption>
+                <figcaption className="absolute left-3 top-3 pm-mono text-[11px] tracking-widest text-sky-200/80 uppercase">{p.label}</figcaption>
               </figure>
             ))}
             <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-black/70 via-black/20 to-transparent">
@@ -151,7 +151,7 @@ export default function ImagingLab() {
             </div>
           </div>
         )}
-        <span className="absolute right-3 bottom-3 pm-mono text-[10px] text-white/60 pointer-events-none">
+        <span className="absolute right-3 bottom-3 pm-mono text-[11px] text-white/70 pointer-events-none">
           <span className="hidden sm:inline">MNI ICBM152 · T1-weighted · </span>population average, not patient data
         </span>
       </div>

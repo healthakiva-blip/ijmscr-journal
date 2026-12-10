@@ -117,8 +117,8 @@ export default function ImagingViewport({ className = "" }: { className?: string
         {["left-3 top-3 border-l border-t", "right-3 top-3 border-r border-t", "left-3 bottom-3 border-l border-b", "right-3 bottom-3 border-r border-b"].map((c) => (
           <span key={c} className={`absolute h-5 w-5 border-sky-200/50 ${c}`} />
         ))}
-        <div className="absolute left-5 top-4 pm-mono text-[10px] tracking-wide text-sky-100/70">PROJECT MEDICINE · B-MODE</div>
-        <div className="absolute left-5 bottom-4 pm-mono text-[10px] text-sky-100/50">Illustration, not patient data</div>
+        <div className="absolute left-5 top-4 pm-mono text-[11px] tracking-wide text-sky-100/75">PROJECT MEDICINE · B-MODE</div>
+        <div className="absolute left-5 bottom-4 pm-mono text-[11px] text-sky-100/70">Illustration, not patient data</div>
         <span className="absolute right-5 bottom-4 h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_2px_hsl(150_80%_55%/.6)] pm-blink" />
       </div>
     </div>

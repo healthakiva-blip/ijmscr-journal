@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { prefersReducedMotion } from "@/lib/motion";
 import Layout from "@/components/Layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -553,7 +554,7 @@ const quickNavItems = [
 
 export default function Policies() {
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
   };
 
   return (

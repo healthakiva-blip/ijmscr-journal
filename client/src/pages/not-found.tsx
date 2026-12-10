@@ -12,8 +12,8 @@ export default function NotFound() {
         <h1 className="font-serif text-3xl font-semibold mb-3">Page not found</h1>
         <p className="text-muted-foreground mb-8">The page may have moved, or the link may be mistyped.</p>
         <div className="flex justify-center gap-3">
-          <Link href="/"><Button>Home</Button></Link>
-          <Link href="/articles"><Button variant="outline">Browse articles</Button></Link>
+          <Button asChild><Link href="/">Home</Link></Button>
+          <Button asChild variant="outline"><Link href="/articles">Browse articles</Link></Button>
         </div>
       </div>
     </Layout>

@@ -16,7 +16,7 @@ export default function Guidelines() {
     <Layout>
       <section className="journal-gradient dark:journal-gradient-dark text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h1 className="font-serif text-3xl font-semibold mb-2 text-white">Author Guidelines</h1>
+          <h1 className="font-serif text-3xl font-semibold mb-2 text-white">Author guidelines</h1>
           <p className="text-white/80">Instructions for preparing and submitting your manuscript</p>
         </div>
       </section>
@@ -29,7 +29,7 @@ export default function Guidelines() {
             <CardContent className="p-5">
               <h2 className="font-semibold text-sm mb-3 flex items-center gap-2">
                 <FileText className="h-4 w-4 text-primary" />
-                Quick Reference
+                Quick reference
               </h2>
               <div className="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">
                 <div className="flex justify-between">
@@ -64,11 +64,11 @@ export default function Guidelines() {
             
             <AccordionItem value="manuscript-prep" className="border rounded-lg px-4">
               <AccordionTrigger className="text-base font-semibold py-4">
-                Manuscript Preparation
+                Manuscript preparation
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
-                  <h4 className="text-foreground font-semibold text-sm">General Format</h4>
+                  <h4 className="text-foreground font-semibold text-sm">General format</h4>
                   <ul>
                     <li>Manuscripts should be prepared in MS Word format (.doc or .docx)</li>
                     <li>Use Times New Roman, 12-point font throughout</li>
@@ -77,7 +77,7 @@ export default function Guidelines() {
                     <li>Line numbers should be included for review purposes</li>
                   </ul>
 
-                  <h4 className="text-foreground font-semibold text-sm">Title Page (separate file)</h4>
+                  <h4 className="text-foreground font-semibold text-sm">Title page (separate file)</h4>
                   <ul>
                     <li>Full title of the manuscript (concise and informative)</li>
                     <li>Running title (not exceeding 50 characters)</li>
@@ -102,15 +102,15 @@ export default function Guidelines() {
 
             <AccordionItem value="article-types" className="border rounded-lg px-4">
               <AccordionTrigger className="text-base font-semibold py-4">
-                Article Types & Word Limits
+                Article types & word limits
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b">
-                        <th className="text-left py-2 pr-4 font-semibold">Article Type</th>
-                        <th className="text-left py-2 pr-4 font-semibold">Word Limit</th>
+                        <th className="text-left py-2 pr-4 font-semibold">Article type</th>
+                        <th className="text-left py-2 pr-4 font-semibold">Word limit</th>
                         <th className="text-left py-2 pr-4 font-semibold">Abstract</th>
                         <th className="text-left py-2 font-semibold">References</th>
                       </tr>
@@ -160,7 +160,7 @@ export default function Guidelines() {
 
             <AccordionItem value="structure" className="border rounded-lg px-4">
               <AccordionTrigger className="text-base font-semibold py-4">
-                Manuscript Structure (IMRAD)
+                Manuscript structure (IMRAD)
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
@@ -198,7 +198,7 @@ export default function Guidelines() {
 
             <AccordionItem value="references" className="border rounded-lg px-4">
               <AccordionTrigger className="text-base font-semibold py-4">
-                References (Vancouver Style)
+                References (Vancouver style)
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
@@ -208,7 +208,7 @@ export default function Guidelines() {
                   <p>Use superscript Arabic numerals in the order of appearance. Example: "...as reported previously.<sup>1,3–5</sup>"</p>
                   <p>Preferred format: Author et al. (Year)[Reference number] — e.g., "Smith et al. (2023)[4] reported..."</p>
 
-                  <h4 className="text-foreground font-semibold text-sm">Reference List Examples</h4>
+                  <h4 className="text-foreground font-semibold text-sm">Reference list examples</h4>
                   <p><strong>Journal article:</strong></p>
                   <p className="bg-muted/50 p-2 rounded text-xs font-mono">
                     Sharma A, Patel B, Kumar C. Title of article. J Med Sci. 2024;15(2):123-130. doi:10.1234/jms.2024.001
@@ -234,7 +234,7 @@ export default function Guidelines() {
 
             <AccordionItem value="figures" className="border rounded-lg px-4">
               <AccordionTrigger className="text-base font-semibold py-4">
-                Tables, Figures & Supplementary Material
+                Tables, figures & supplementary material
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
@@ -259,7 +259,7 @@ export default function Guidelines() {
 
             <AccordionItem value="ethics-req" className="border rounded-lg px-4">
               <AccordionTrigger className="text-base font-semibold py-4">
-                Ethical Requirements
+                Ethical requirements
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
@@ -278,7 +278,7 @@ export default function Guidelines() {
 
             <AccordionItem value="submission-process" className="border rounded-lg px-4">
               <AccordionTrigger className="text-base font-semibold py-4">
-                Submission Process
+                Submission process
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
@@ -299,7 +299,7 @@ export default function Guidelines() {
 
             <AccordionItem value="fees" className="border rounded-lg px-4">
               <AccordionTrigger className="text-base font-semibold py-4">
-                Publication Fees
+                Publication fees
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
@@ -321,7 +321,7 @@ export default function Guidelines() {
                         <td className="py-2">US$200 flat</td>
                       </tr>
                       <tr>
-                        <td className="py-2 pr-4">Fee Waiver</td>
+                        <td className="py-2 pr-4">Fee waiver</td>
                         <td className="py-2">On request, guided by World Bank country income classification</td>
                       </tr>
                     </tbody>
@@ -334,11 +334,9 @@ export default function Guidelines() {
 
           {/* CTA */}
           <div className="text-center pt-6">
-            <Link href="/submit">
-              <Button size="lg" className="gap-2">
-                <Send className="h-4 w-4" /> Submit Your Manuscript
-              </Button>
-            </Link>
+            <Button asChild size="lg" className="gap-2">
+              <Link href="/submit"><Send className="h-4 w-4" aria-hidden="true" /> Submit your manuscript</Link>
+            </Button>
           </div>
         </div>
       </div>

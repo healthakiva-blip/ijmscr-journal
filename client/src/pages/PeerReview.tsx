@@ -35,7 +35,7 @@ const timelineSteps = [
   },
   {
     icon: ClipboardCheck,
-    label: "Initial Screening",
+    label: "Initial screening",
     duration: "1–3 days",
     color: "bg-indigo-500",
     lightColor: "bg-indigo-50 dark:bg-indigo-950/20 border-indigo-200 dark:border-indigo-800",
@@ -43,7 +43,7 @@ const timelineSteps = [
   },
   {
     icon: UserPlus,
-    label: "Reviewer Assignment",
+    label: "Reviewer assignment",
     duration: "~1 week",
     color: "bg-violet-500",
     lightColor: "bg-violet-50 dark:bg-violet-950/20 border-violet-200 dark:border-violet-800",
@@ -51,7 +51,7 @@ const timelineSteps = [
   },
   {
     icon: Eye,
-    label: "Peer Review",
+    label: "Peer review",
     duration: "3–4 weeks",
     color: "bg-purple-500",
     lightColor: "bg-purple-50 dark:bg-purple-950/20 border-purple-200 dark:border-purple-800",
@@ -59,7 +59,7 @@ const timelineSteps = [
   },
   {
     icon: Scale,
-    label: "Editorial Decision",
+    label: "Editorial decision",
     duration: "~1 week",
     color: "bg-orange-500",
     lightColor: "bg-orange-50 dark:bg-orange-950/20 border-orange-200 dark:border-orange-800",
@@ -75,7 +75,7 @@ const timelineSteps = [
   },
   {
     icon: CheckCircle2,
-    label: "Final Decision",
+    label: "Final decision",
     duration: "1–2 weeks",
     color: "bg-emerald-500",
     lightColor: "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800",
@@ -116,10 +116,10 @@ export default function PeerReview() {
             <Eye className="h-10 w-10 text-white/80 shrink-0 mt-1" />
             <div>
               <Badge className="bg-white/20 text-white border-white/30 mb-3 hover:bg-white/25">
-                Double-Blind Review
+                Double-blind review
               </Badge>
               <h1 className="font-serif text-3xl sm:text-4xl font-semibold mb-3 text-white">
-                Peer Review Process
+                Peer review process
               </h1>
               <p className="text-white/80 text-sm sm:text-base max-w-2xl leading-relaxed">
                 Project Medicine employs a rigorous double-blind peer review process to ensure the scientific
@@ -188,7 +188,7 @@ export default function PeerReview() {
 
         {/* Timeline */}
         <section data-testid="peer-review-timeline">
-          <h2 className="font-serif text-xl font-semibold mb-6">Review Timeline</h2>
+          <h2 className="font-serif text-xl font-semibold mb-6">Review timeline</h2>
 
           {/* Desktop timeline */}
           <div className="hidden sm:block relative">
@@ -204,7 +204,7 @@ export default function PeerReview() {
                       <Icon className="h-6 w-6 text-white" />
                     </div>
                     <div className="font-semibold text-xs leading-tight mb-1">{step.label}</div>
-                    <Badge variant="outline" className="text-[10px] px-1.5 py-0 mb-2 whitespace-nowrap">
+                    <Badge variant="outline" className="text-[11px] px-1.5 py-0 mb-2 whitespace-nowrap">
                       {step.duration}
                     </Badge>
                   </div>
@@ -240,7 +240,7 @@ export default function PeerReview() {
 
         {/* Possible Decisions */}
         <section>
-          <h2 className="font-serif text-xl font-semibold mb-4">Possible Editorial Decisions</h2>
+          <h2 className="font-serif text-xl font-semibold mb-4">Possible editorial decisions</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {decisions.map((d) => (
               <Card key={d.label} className={`border ${d.color}`} data-testid={`decision-card-${d.label.toLowerCase().replace(/\s/g, '-')}`}>
@@ -255,7 +255,7 @@ export default function PeerReview() {
 
         {/* Accordion: detailed sections */}
         <section>
-          <h2 className="font-serif text-xl font-semibold mb-4">Detailed Guidelines</h2>
+          <h2 className="font-serif text-xl font-semibold mb-4">Detailed guidelines</h2>
           <Accordion type="multiple" defaultValue={["selection", "guidelines"]} className="space-y-3" data-testid="peer-review-accordion">
 
             <AccordionItem value="selection" className="border rounded-lg bg-card px-1" data-testid="accordion-reviewer-selection">
@@ -264,7 +264,7 @@ export default function PeerReview() {
                   <div className="p-1.5 rounded-md bg-primary/10">
                     <Award className="h-4 w-4 text-primary" />
                   </div>
-                  <span className="font-semibold text-sm sm:text-base">Reviewer Selection Criteria</span>
+                  <span className="font-semibold text-sm sm:text-base">Reviewer selection criteria</span>
                 </div>
               </AccordionTrigger>
               <AccordionContent className="px-4 pb-5 pt-1">
@@ -276,7 +276,7 @@ export default function PeerReview() {
                     editorial databases.
                   </p>
                   <div>
-                    <h4 className="font-semibold text-foreground mb-2">Eligibility Requirements</h4>
+                    <h4 className="font-semibold text-foreground mb-2">Eligibility requirements</h4>
                     <ul className="space-y-2">
                       {[
                         "Hold a doctoral degree (PhD, MD, or equivalent) or have equivalent research experience",
@@ -293,7 +293,7 @@ export default function PeerReview() {
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-foreground mb-2">Exclusion Criteria</h4>
+                    <h4 className="font-semibold text-foreground mb-2">Exclusion criteria</h4>
                     <ul className="space-y-2">
                       {[
                         "Co-authors of the submitted manuscript or any closely related work",
@@ -319,7 +319,7 @@ export default function PeerReview() {
                   <div className="p-1.5 rounded-md bg-primary/10">
                     <ClipboardCheck className="h-4 w-4 text-primary" />
                   </div>
-                  <span className="font-semibold text-sm sm:text-base">Reviewer Guidelines</span>
+                  <span className="font-semibold text-sm sm:text-base">Reviewer guidelines</span>
                 </div>
               </AccordionTrigger>
               <AccordionContent className="px-4 pb-5 pt-1">
@@ -331,12 +331,12 @@ export default function PeerReview() {
                   </p>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {[
-                      { title: "Scientific Soundness", desc: "Is the research question valid? Are the methods appropriate and rigorous? Are the statistical analyses correct?" },
-                      { title: "Originality & Novelty", desc: "Does the manuscript make a significant contribution to the field? Does it advance current knowledge?" },
-                      { title: "Clarity & Presentation", desc: "Is the manuscript clearly written and logically structured? Are figures and tables appropriate and well-labelled?" },
-                      { title: "Ethical Compliance", desc: "Is there evidence of ethics approval and informed consent where required? Are data availability and conflicts of interest addressed?" },
-                      { title: "Reference Accuracy", desc: "Are claims supported by appropriate citations? Is important relevant literature cited?" },
-                      { title: "Scope Fit", desc: "Is the content appropriate for Project Medicine's scope and readership?" },
+                      { title: "Scientific soundness", desc: "Is the research question valid? Are the methods appropriate and rigorous? Are the statistical analyses correct?" },
+                      { title: "Originality & novelty", desc: "Does the manuscript make a significant contribution to the field? Does it advance current knowledge?" },
+                      { title: "Clarity & presentation", desc: "Is the manuscript clearly written and logically structured? Are figures and tables appropriate and well-labelled?" },
+                      { title: "Ethical compliance", desc: "Is there evidence of ethics approval and informed consent where required? Are data availability and conflicts of interest addressed?" },
+                      { title: "Reference accuracy", desc: "Are claims supported by appropriate citations? Is important relevant literature cited?" },
+                      { title: "Scope fit", desc: "Is the content appropriate for Project Medicine's scope and readership?" },
                     ].map((item) => (
                       <div key={item.title} className="bg-muted/40 rounded-lg p-3">
                         <p className="font-semibold text-foreground text-xs mb-1">{item.title}</p>
@@ -345,7 +345,7 @@ export default function PeerReview() {
                     ))}
                   </div>
                   <div>
-                    <h4 className="font-semibold text-foreground mb-2">Review Report Requirements</h4>
+                    <h4 className="font-semibold text-foreground mb-2">Review report requirements</h4>
                     <p className="mb-2">Each review report must include:</p>
                     <ul className="space-y-1.5 list-disc list-inside">
                       <li>A <strong>summary</strong> of the manuscript's main claims and contributions</li>
@@ -356,7 +356,7 @@ export default function PeerReview() {
                     </ul>
                   </div>
                   <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
-                    <p className="font-semibold text-foreground text-sm mb-1">Confidentiality Reminder</p>
+                    <p className="font-semibold text-foreground text-sm mb-1">Confidentiality reminder</p>
                     <p>
                       The contents of a manuscript under review are strictly confidential. Reviewers
                       must not share, discuss, or use the manuscript for any purpose prior to
@@ -386,7 +386,7 @@ export default function PeerReview() {
                     explain the basis of their decision to the authors.
                   </p>
                   <div>
-                    <h4 className="font-semibold text-foreground mb-2">Editor Responsibilities</h4>
+                    <h4 className="font-semibold text-foreground mb-2">Editor responsibilities</h4>
                     <ul className="space-y-2">
                       {[
                         "Conduct an initial check for scope, completeness, and quality before assigning reviewers",
@@ -419,7 +419,7 @@ export default function PeerReview() {
                   <div className="p-1.5 rounded-md bg-primary/10">
                     <MessageSquare className="h-4 w-4 text-primary" />
                   </div>
-                  <span className="font-semibold text-sm sm:text-base">Appeal Process</span>
+                  <span className="font-semibold text-sm sm:text-base">Appeal process</span>
                 </div>
               </AccordionTrigger>
               <AccordionContent className="px-4 pb-5 pt-1">
@@ -431,7 +431,7 @@ export default function PeerReview() {
                     accepted.
                   </p>
                   <div>
-                    <h4 className="font-semibold text-foreground mb-2">How to Appeal</h4>
+                    <h4 className="font-semibold text-foreground mb-2">How to appeal</h4>
                     <ol className="space-y-3 list-none">
                       {[
                         { num: "1", text: "Submit a written appeal to support@akivahealth.com within 30 days of the rejection decision." },
@@ -450,7 +450,7 @@ export default function PeerReview() {
                     </ol>
                   </div>
                   <div className="bg-muted/40 rounded-lg p-4">
-                    <p className="font-semibold text-foreground text-sm mb-2">Appeal Outcomes</p>
+                    <p className="font-semibold text-foreground text-sm mb-2">Appeal outcomes</p>
                     <ul className="space-y-1.5 list-disc list-inside text-xs">
                       <li><strong>Upheld:</strong> Manuscript is sent for additional review or reconsidered by a different editor.</li>
                       <li><strong>Partially upheld:</strong> Authors may be invited to resubmit addressing specific concerns.</li>
@@ -472,7 +472,7 @@ export default function PeerReview() {
           <CardContent className="p-5">
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
               <div>
-                <h3 className="font-semibold text-sm mb-1">Become a Reviewer</h3>
+                <h3 className="font-semibold text-sm mb-1">Become a reviewer</h3>
                 <p className="text-sm text-muted-foreground">
                   Experienced researchers are invited to join the Project Medicine reviewer panel. If you are
                   interested in contributing to our peer review process, please contact us at{" "}

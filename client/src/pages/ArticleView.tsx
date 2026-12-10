@@ -19,7 +19,7 @@ import {
 
 function OrcidIcon({ size = 14 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" role="img" aria-label="ORCID iD">
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <circle cx="12" cy="12" r="12" fill="#A6CE39" />
       <text x="12" y="16.3" textAnchor="middle" fill="white" fontSize="9.5" fontFamily="Arial" fontWeight="bold">iD</text>
     </svg>
@@ -120,7 +120,7 @@ function NotFound() {
         <FileQuestion className="h-10 w-10 text-muted-foreground mx-auto mb-4" />
         <h1 className="font-serif text-2xl font-semibold mb-2">Article not found</h1>
         <p className="text-muted-foreground mb-6">This link may be mistyped, or the article may not be published yet.</p>
-        <Link href="/articles"><Button>Browse articles</Button></Link>
+        <Button asChild><Link href="/articles">Browse articles</Link></Button>
       </div>
     </Layout>
   );
@@ -224,13 +224,14 @@ function ArticleBody({ article }: { article: ArticlePage }) {
 
       <section className="border-b">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-10">
-          <Link href="/articles" className="text-sm text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 mb-6">
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> All articles
+          <Link href="/articles" className="group text-sm text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 py-1 mb-5">
+            <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-fast group-hover:-translate-x-0.5" aria-hidden="true" /> All articles
           </Link>
-          <div className="flex items-center gap-3 mb-4 flex-wrap">
+          <div className="flex items-center gap-x-2 gap-y-1 mb-4 flex-wrap text-sm text-muted-foreground">
             <TypePill type={article.articleType} />
-            <span className="text-sm text-muted-foreground">{article.specialty}</span>
-            {article.bodyHtml && <span className="text-sm text-muted-foreground">· Full text</span>}
+            <span aria-hidden="true">·</span>
+            <span>{article.specialty}</span>
+            {article.bodyHtml && <><span aria-hidden="true">·</span><span>Full text</span></>}
           </div>
           <h1 className="font-serif text-3xl sm:text-[2.6rem] font-semibold leading-[1.15] text-foreground max-w-4xl" data-testid="title-article-view">
             {article.title}
@@ -240,9 +241,16 @@ function ArticleBody({ article }: { article: ArticlePage }) {
               <span key={i} className="inline-flex items-center gap-1.5">
                 <span className="font-medium">{fullName(au)}</span>
                 <sup className="text-muted-foreground text-[11px]">{au.affiliations.join(",")}</sup>
-                {au.corresponding && <span className="text-primary text-xs" title="Corresponding author" aria-label="Corresponding author">✉</span>}
+                {au.corresponding && (
+                  <a href="#correspondence" className="inline-grid place-items-center h-6 w-6 -m-1 rounded-full text-primary hover:bg-primary/10" title="Corresponding author">
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" /><span className="sr-only">Corresponding author</span>
+                  </a>
+                )}
                 {au.orcid && (
-                  <a href={`https://orcid.org/${au.orcid}`} target="_blank" rel="noopener noreferrer" title={`ORCID ${au.orcid}`}><OrcidIcon /></a>
+                  <a href={`https://orcid.org/${au.orcid}`} target="_blank" rel="noopener noreferrer" title={`ORCID ${au.orcid}`}
+                    className="inline-grid place-items-center h-6 w-6 -m-1 rounded-full hover:bg-[#A6CE39]/15">
+                    <OrcidIcon /><span className="sr-only">ORCID iD of {fullName(au)} (opens in a new tab)</span>
+                  </a>
                 )}
               </span>
             ))}
@@ -278,7 +286,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
 
           {article.graphicalAbstract ? (
             <figure>
-              <img src={`/articles/${article.slug}/${article.graphicalAbstract}`} alt={`Graphical abstract: ${article.title}`} className="w-full rounded-xl border" loading="lazy" />
+              <img src={`/articles/${article.slug}/${article.graphicalAbstract}`} alt={`Graphical abstract: ${article.title}`} className="w-full h-auto rounded-xl border" loading="lazy" decoding="async" />
               <figcaption className="pm-eyebrow text-muted-foreground mt-2">Graphical abstract</figcaption>
             </figure>
           ) : <VisualAbstract article={article} />}
@@ -337,14 +345,22 @@ function ArticleBody({ article }: { article: ArticlePage }) {
                 {article.references.map((r, i) => {
                   const l = referenceLinks(r);
                   return (
-                    <li key={i} id={`ref-${i + 1}`} className="flex gap-3 scroll-mt-24 target:bg-primary/10 rounded">
+                    <li key={i} id={`ref-${i + 1}`} className="flex gap-3 scroll-mt-24 rounded -mx-2 px-2 py-1 transition-colors duration-med target:bg-primary/10">
                       <span className="pm-mono text-xs text-muted-foreground w-6 shrink-0 text-right pt-0.5">{i + 1}.</span>
-                      <span>
-                        {r}{" "}
-                        <span className="inline-flex gap-2 text-xs ml-1">
-                          {l.doi && <a className="text-primary hover:underline" href={`https://doi.org/${l.doi}`} target="_blank" rel="noopener noreferrer">DOI</a>}
-                          <a className="text-primary hover:underline" href={l.pubmed} target="_blank" rel="noopener noreferrer">PubMed</a>
-                          <a className="text-primary hover:underline" href={l.scholar} target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                      <span className="pm-break min-w-0">
+                        {r}
+                        <span className="flex flex-wrap gap-1.5 mt-1.5 text-xs">
+                          {[
+                            l.doi ? ["DOI", `https://doi.org/${l.doi}`] : null,
+                            ["PubMed", l.pubmed],
+                            ["Google Scholar", l.scholar],
+                          ].filter((x): x is string[] => !!x).map(([label, href]) => (
+                            <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-primary !no-underline transition-colors duration-fast hover:bg-primary/5 hover:border-primary/40">
+                              {label}<ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                              <span className="sr-only"> for reference {i + 1} (opens in a new tab)</span>
+                            </a>
+                          ))}
                         </span>
                       </span>
                     </li>
@@ -429,7 +445,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           </dl>
 
           {corresponding.length > 0 && (
-            <div className="rounded-lg border bg-card p-4 text-sm">
+            <div id="correspondence" className="rounded-lg border bg-card p-4 text-sm scroll-mt-24 target:ring-2 target:ring-primary/30">
               <div className="pm-eyebrow text-muted-foreground mb-2">Correspondence</div>
               {corresponding.map((au) => (
                 <div key={au.email}>{fullName(au)}<br /><a href={`mailto:${au.email}`} className="text-primary text-xs break-all">{au.email}</a></div>

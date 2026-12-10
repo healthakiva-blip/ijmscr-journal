@@ -22,7 +22,7 @@ function EditorCard({ e }: { e: Editor }) {
   return (
     <div className="rounded-xl border p-5 flex gap-4">
       {e.photo ? (
-        <img src={e.photo} alt="" className="h-16 w-16 rounded-full object-cover border" />
+        <img src={e.photo} alt="" width={64} height={64} loading="lazy" decoding="async" className="h-16 w-16 rounded-full object-cover border" />
       ) : (
         <div className="h-16 w-16 rounded-full bg-primary/10 grid place-items-center shrink-0"><UserRound className="h-7 w-7 text-primary" /></div>
       )}
@@ -33,7 +33,7 @@ function EditorCard({ e }: { e: Editor }) {
         <p className="text-sm text-muted-foreground">{[e.institution, e.city, e.country].filter(Boolean).join(", ")}</p>
         <div className="flex gap-3 mt-1.5 text-xs">
           {e.orcid && <a className="text-primary hover:underline" href={`https://orcid.org/${e.orcid}`} target="_blank" rel="noopener noreferrer">ORCID {e.orcid}</a>}
-          {e.email && <a className="text-primary hover:underline inline-flex items-center gap-1" href={`mailto:${e.email}`}><Mail className="h-3 w-3" />{e.email}</a>}
+          {e.email && <a className="text-primary hover:underline inline-flex items-center gap-1 py-1" href={`mailto:${e.email}`}><Mail className="h-3 w-3" aria-hidden="true" />{e.email}</a>}
         </div>
       </div>
     </div>

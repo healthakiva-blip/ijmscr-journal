@@ -39,7 +39,7 @@ export default function Contact() {
     <Layout>
       <section className="journal-gradient dark:journal-gradient-dark text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h1 className="font-serif text-3xl font-semibold mb-2 text-white">Contact Us</h1>
+          <h1 className="font-serif text-3xl font-semibold mb-2 text-white">Contact us</h1>
           <p className="text-white/80">Get in touch with the Project Medicine editorial office</p>
         </div>
       </section>
@@ -54,7 +54,7 @@ export default function Contact() {
                   <Mail className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">Email</h3>
-                    <a href="mailto:support@akivahealth.com" className="text-sm text-primary hover:underline" target="_blank" rel="noopener noreferrer">
+                    <a href="mailto:support@akivahealth.com" className="inline-block py-0.5 text-sm text-primary hover:underline">
                       support@akivahealth.com
                     </a>
                     <p className="text-xs text-muted-foreground mt-0.5">
@@ -66,7 +66,7 @@ export default function Contact() {
                   <Phone className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">WhatsApp</h3>
-                    <a href="https://wa.me/917801009912" className="text-sm text-primary hover:underline" target="_blank" rel="noopener noreferrer">
+                    <a href="https://wa.me/917801009912" className="inline-block py-0.5 text-sm text-primary hover:underline" target="_blank" rel="noopener noreferrer">
                       +91-7801009912
                     </a>
                     <p className="text-xs text-muted-foreground mt-0.5">
@@ -88,7 +88,7 @@ export default function Contact() {
                   <Globe className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                   <div>
                     <h3 className="font-semibold text-sm">Website</h3>
-                    <a href={JOURNAL.publisherUrl} className="text-sm text-primary hover:underline" target="_blank" rel="noopener noreferrer">
+                    <a href={JOURNAL.publisherUrl} className="inline-block py-0.5 text-sm text-primary hover:underline" target="_blank" rel="noopener noreferrer">
                       {JOURNAL.publisherUrl.replace(/^https?:\/\//, "")}
                     </a>
                   </div>
@@ -98,7 +98,7 @@ export default function Contact() {
 
             <Card className="pm-ink text-white border-0">
               <CardContent className="p-5">
-                <h3 className="font-semibold mb-2">Manuscript Status</h3>
+                <h3 className="font-semibold mb-2">Manuscript status</h3>
                 <p className="text-sm text-white">
                   To check the status of your submitted manuscript, email us with your Manuscript ID 
                   (e.g., PM-2027-001) at support@akivahealth.com
@@ -108,7 +108,7 @@ export default function Contact() {
 
             <Card>
               <CardContent className="p-5">
-                <h3 className="font-semibold text-sm mb-2">Response Time</h3>
+                <h3 className="font-semibold text-sm mb-2">Response time</h3>
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div className="flex justify-between">
                     <span>General queries</span>
@@ -135,17 +135,17 @@ export default function Contact() {
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 mb-4">
                     <CheckCircle className="h-8 w-8" />
                   </div>
-                  <h2 className="font-serif text-xl font-semibold mb-2">Message Sent</h2>
+                  <h2 className="font-serif text-xl font-semibold mb-2">Message sent</h2>
                   <p className="text-muted-foreground text-sm mb-4">
                     Thank you for contacting Project Medicine. We will respond within 48 hours.
                   </p>
-                  <Button onClick={() => setSent(false)} variant="outline">Send Another Message</Button>
+                  <Button onClick={() => setSent(false)} variant="outline">Send another message</Button>
                 </CardContent>
               </Card>
             ) : (
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg">Send a Message</CardTitle>
+                  <CardTitle className="text-lg">Send a message</CardTitle>
                   <CardDescription>Fill out the form below and we'll get back to you.</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -190,7 +190,7 @@ export default function Contact() {
                         {contactMutation.isPending ? (
                           <><Loader2 className="h-4 w-4 animate-spin" /> Sending...</>
                         ) : (
-                          <><Send className="h-4 w-4" /> Send Message</>
+                          <><Send className="h-4 w-4" /> Send message</>
                         )}
                       </Button>
                     </div>

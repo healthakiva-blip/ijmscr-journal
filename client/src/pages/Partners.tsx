@@ -1,4 +1,5 @@
 import { JOURNAL } from "@shared/journal";
+import { prefersReducedMotion } from "@/lib/motion";
 import { useState } from "react";
 import Layout from "@/components/Layout";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -235,7 +236,7 @@ export default function Partners() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center gap-3 mb-3">
             <Handshake className="h-8 w-8 text-white/80" />
-            <h1 className="font-serif text-3xl font-semibold text-white">Partners & Affiliations</h1>
+            <h1 className="font-serif text-3xl font-semibold text-white">Partners & affiliations</h1>
           </div>
           <p className="text-white/80 max-w-2xl">
             Institutional partnerships, advisory committees, organizational memberships, and collaborative networks that strengthen Project Medicine's mission.
@@ -246,23 +247,13 @@ export default function Partners() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
 
         {/* ── Quick Navigation ─────────────────── */}
-        <div className="flex flex-wrap gap-2 mb-10">
-          {["Founding Partners", "Partnership Tiers", "Committees", "Memberships", "Become a Partner"].map((label) => (
-            <Button
-              key={label}
-              variant="outline"
-              size="sm"
-              className="text-xs"
-              onClick={() => {
-                const id = label.toLowerCase().replace(/\s+/g, "-");
-                document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-              }}
-              data-testid={`nav-${label.toLowerCase().replace(/\s+/g, "-")}`}
-            >
-              {label}
+        <nav aria-label="On this page" className="flex flex-wrap gap-2 mb-10">
+          {[["Founding partners", "founding-partners"], ["Partnership tiers", "partnership-tiers"], ["Committees", "committees"], ["Memberships", "memberships"], ["Become a partner", "become-a-partner"]].map(([label, id]) => (
+            <Button key={id} asChild variant="outline" size="sm" className="text-xs" data-testid={`nav-${id}`}>
+              <a href={`#${id}`}>{label}</a>
             </Button>
           ))}
-        </div>
+        </nav>
 
         {/* ── Founding partners ─────────────────── */}
         <section id="founding-partners" className="mb-14">
@@ -276,7 +267,7 @@ export default function Partners() {
               </p>
             </div>
             <Button
-              onClick={() => document.getElementById("become-a-partner")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() => document.getElementById("become-a-partner")?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" })}
               className="gap-2"
               data-testid="button-become-partner-cta"
             >
@@ -289,7 +280,7 @@ export default function Partners() {
         <section id="partnership-tiers" className="mb-14">
           <h2 className="font-serif text-xl font-semibold mb-2 flex items-center gap-2">
             <Award className="h-5 w-5 text-primary" />
-            Partnership Tiers
+            Partnership tiers
           </h2>
           <p className="text-sm text-muted-foreground mb-6">
             Three levels of institutional partnership, each designed to meet different collaboration needs. Partnerships are free; the partner benefit is a flat US$200 APC for affiliated corresponding authors.
@@ -327,7 +318,7 @@ export default function Partners() {
         <section id="committees" className="mb-14">
           <h2 className="font-serif text-xl font-semibold mb-2 flex items-center gap-2">
             <Users className="h-5 w-5 text-primary" />
-            Committees & Advisory Groups
+            Committees & advisory groups
           </h2>
           <p className="text-sm text-muted-foreground mb-6">
             Specialized committees that support the journal's operations, quality assurance, and community building.
@@ -382,7 +373,7 @@ export default function Partners() {
         <section id="memberships" className="mb-14">
           <h2 className="font-serif text-xl font-semibold mb-2 flex items-center gap-2">
             <Globe className="h-5 w-5 text-primary" />
-            Organizational Memberships & Affiliations
+            Organizational memberships & affiliations
           </h2>
           <p className="text-sm text-muted-foreground mb-6">
             Standards bodies, registries, and organizations whose guidelines Project Medicine follows or is a member of.
@@ -401,9 +392,9 @@ export default function Partners() {
                     href={org.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                    className="inline-flex items-center gap-1 py-1 text-xs text-primary hover:underline"
                   >
-                    Visit website <ExternalLink className="h-3 w-3" />
+                    Visit website <ExternalLink className="h-3 w-3" aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </CardContent>
               </Card>
@@ -418,7 +409,7 @@ export default function Partners() {
             <div className="lg:col-span-2 space-y-5">
               <h2 className="font-serif text-xl font-semibold flex items-center gap-2">
                 <Handshake className="h-5 w-5 text-primary" />
-                Become a Partner
+                Become a partner
               </h2>
               <p className="text-sm text-muted-foreground">
                 We welcome partnership inquiries from medical colleges, hospitals, research institutions, professional societies, and government health bodies.
@@ -426,7 +417,7 @@ export default function Partners() {
 
               <Card className="pm-ink text-white border-0">
                 <CardContent className="p-5">
-                  <h3 className="font-semibold mb-3 text-white">Why Partner with Project Medicine?</h3>
+                  <h3 className="font-semibold mb-3 text-white">Why partner with Project Medicine?</h3>
                   <ul className="space-y-2 text-sm text-white/90">
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 mt-0.5 shrink-0 text-white/70" />
@@ -454,7 +445,7 @@ export default function Partners() {
 
               <Card>
                 <CardContent className="p-5">
-                  <h3 className="font-semibold text-sm mb-2">Direct Contact</h3>
+                  <h3 className="font-semibold text-sm mb-2">Direct contact</h3>
                   <div className="space-y-2 text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">
                       <Mail className="h-4 w-4 text-primary shrink-0" />
@@ -477,17 +468,17 @@ export default function Partners() {
                     <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 mb-4">
                       <CheckCircle className="h-8 w-8" />
                     </div>
-                    <h2 className="font-serif text-xl font-semibold mb-2">Inquiry Received</h2>
+                    <h2 className="font-serif text-xl font-semibold mb-2">Inquiry received</h2>
                     <p className="text-muted-foreground text-sm mb-4">
                       Thank you for your interest in partnering with Project Medicine. Our team will review your inquiry and respond within 3–5 business days.
                     </p>
-                    <Button variant="outline" onClick={() => setFormSent(false)}>Submit Another Inquiry</Button>
+                    <Button variant="outline" onClick={() => setFormSent(false)}>Submit another inquiry</Button>
                   </CardContent>
                 </Card>
               ) : (
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-lg">Partnership Inquiry</CardTitle>
+                    <CardTitle className="text-lg">Partnership inquiry</CardTitle>
                     <CardDescription>Fill out the form to express interest in partnering with Project Medicine.</CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -528,7 +519,7 @@ export default function Partners() {
                           </Select>
                         </div>
                         <div>
-                          <Label>Partnership Tier of Interest</Label>
+                          <Label>Partnership tier of interest</Label>
                           <Select name="partnershipTier">
                             <SelectTrigger className="mt-1" aria-label="Partnership tier" data-testid="select-partner-tier">
                               <SelectValue placeholder="Select tier" />
@@ -584,16 +575,12 @@ export default function Partners() {
                 If you are an experienced medical professional, educator, or researcher and would like to contribute, we'd love to hear from you.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <Link href="/editorial-board">
-                  <Button variant="outline" className="gap-2" data-testid="button-editorial-board-link">
-                    <Users className="h-4 w-4" /> Editorial Board <ArrowRight className="h-3 w-3" />
-                  </Button>
-                </Link>
-                <Link href="/contact">
-                  <Button variant="outline" className="gap-2" data-testid="button-contact-link">
-                    <Mail className="h-4 w-4" /> Contact Us <ArrowRight className="h-3 w-3" />
-                  </Button>
-                </Link>
+                <Button asChild variant="outline" className="gap-2" data-testid="button-editorial-board-link">
+                  <Link href="/editorial-board"><Users className="h-4 w-4" aria-hidden="true" /> Editorial board <ArrowRight className="h-3 w-3" aria-hidden="true" /></Link>
+                </Button>
+                <Button asChild variant="outline" className="gap-2" data-testid="button-contact-link">
+                  <Link href="/contact"><Mail className="h-4 w-4" aria-hidden="true" /> Contact us <ArrowRight className="h-3 w-3" aria-hidden="true" /></Link>
+                </Button>
               </div>
             </CardContent>
           </Card>

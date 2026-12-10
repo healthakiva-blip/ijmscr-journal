@@ -15,7 +15,7 @@ export default function CopyEndpoint({ label, href, note }: { label: string; hre
   };
   return (
     <li className="pm-copy-row py-2.5 flex items-center gap-3" data-copied={copied || undefined}>
-      <a href={href} className="pm-copy-url pm-mono text-primary hover:underline underline-offset-4 transition-colors">{label}</a>
+      <a href={href} className="pm-copy-url pm-mono inline-block py-1 text-primary hover:underline underline-offset-4 transition-colors duration-fast">{label}</a>
       <span className="text-muted-foreground text-right ml-auto text-sm">{note}</span>
       <button type="button" onClick={copy} className="pm-copy shrink-0 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
         data-copied={copied || undefined} aria-label={`Copy the ${label} address`}>
