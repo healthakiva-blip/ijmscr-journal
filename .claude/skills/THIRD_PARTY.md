@@ -15,8 +15,11 @@ no credential access, network use limited to documentation links). Keep the lice
 | gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-react, gsap-frameworks, gsap-performance, gsap-utils | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | aed9cfd | MIT (GreenSock) |
 | webapp-testing | [anthropics/skills](https://github.com/anthropics/skills) | c82f95b | Apache-2.0 (Anthropic) |
 | brainstorming, writing-plans, test-driven-development, systematic-debugging, verification-before-completion | [obra/superpowers](https://github.com/obra/superpowers) | 22f0b46 | MIT (Jesse Vincent). Some mention other Superpowers skills (executing-plans, subagent-driven-development) that are not installed; skip those steps. |
+| frontend-design | [anthropics/skills](https://github.com/anthropics/skills) | c82f95b | Apache-2.0 (Anthropic), LICENSE.txt in folder. Its "aesthetic risk" advice yields to DESIGN.md and CLAUDE.md here. |
+| critique-typography, critique-composition | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) (visual-critique) | 42241ae | MIT (MC Dean) |
+| requesting-code-review, receiving-code-review, finishing-a-development-branch | [obra/superpowers](https://github.com/obra/superpowers) | 22f0b46 | MIT (Jesse Vincent). Push, merge and discard steps run only after the owner confirms. |
 | publish-article | This repository | — | Same as repository |
 
-Review date for all rows above the publish-article row: 10 Dec 2026 (patterns scanned: pipe-to-shell installers, obfuscated code, reverse shells, hidden Unicode, prompt-injection phrases).
+Review date: 10 Dec 2026 for the first ten rows, 11 Dec 2026 for frontend-design, the critique skills and the three code-review/branch skills (patterns scanned: pipe-to-shell installers, obfuscated code, reverse shells, hidden Unicode, prompt-injection phrases).
 
 To update a skill, re-clone its source, review the diff, and replace the folder.
