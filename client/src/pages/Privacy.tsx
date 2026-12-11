@@ -63,7 +63,7 @@ export default function Privacy() {
       </Section>
       <Section id="contact" title="Contact & grievances">
         <p>
-          Privacy requests and grievances: <a className="text-primary underline" href={`mailto:${JOURNAL.editorialEmail}`}>{JOURNAL.editorialEmail}</a> (Grievance
+          Privacy requests and grievances: <a className="pm-link" href={`mailto:${JOURNAL.editorialEmail}`}>{JOURNAL.editorialEmail}</a> (Grievance
           Officer: {JOURNAL.publisherLegal.managingPartner}). We respond within 30 days.
         </p>
       </Section>

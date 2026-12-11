@@ -33,15 +33,16 @@ export default function Track() {
   return (
     <Layout>
       <PageHero eyebrow="For authors" title="Track your manuscript" lead="Enter your manuscript ID and the corresponding author's email address to see where your submission is." />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12"><div className="max-w-3xl">
         <form onSubmit={submit} className="rounded-2xl border p-6 grid sm:grid-cols-[1fr_1fr_auto] gap-4 items-end">
           <div>
             <Label htmlFor="msid">Manuscript ID</Label>
-            <Input id="msid" required placeholder="PM-2027-001" value={id} onChange={(e) => setId(e.target.value)} className="mt-1 pm-mono" />
+            <Input id="msid" required placeholder="PM-YYYY-NNN" aria-describedby="msid-hint" autoCapitalize="characters" autoCorrect="off" spellCheck={false} value={id} onChange={(e) => setId(e.target.value)} className="mt-1 pm-mono" />
+            <p id="msid-hint" className="text-meta text-muted-foreground mt-1">In your confirmation email</p>
           </div>
           <div>
             <Label htmlFor="msemail">Corresponding author email</Label>
-            <Input id="msemail" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1" />
+            <Input id="msemail" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1" />
           </div>
           <Button type="submit" disabled={busy} className="gap-2">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />} Check
@@ -49,7 +50,7 @@ export default function Track() {
         </form>
 
         {result && (
-          <div className="mt-8 rounded-2xl border p-6" role="status" aria-live="polite">
+          <div className="mt-8 rounded-2xl border p-6" {...(result.ok ? { role: "status", "aria-live": "polite" as const } : {})}>
             {result.ok ? (
               <>
                 <div className="pm-eyebrow text-muted-foreground">{id.toUpperCase()}</div>
@@ -58,21 +59,21 @@ export default function Track() {
                 <ol className="space-y-3">
                   {STAGES.map((s, i) => (
                     <li key={s} className="flex items-center gap-3 text-sm">
-                      {i <= stageIndex ? <CheckCircle2 className="h-4 w-4 text-muted-foreground" /> : <CircleDashed className="h-4 w-4 text-muted-foreground" />}
-                      <span className={i <= stageIndex ? "font-medium" : "text-muted-foreground"}>{s}</span>
+                      {i <= stageIndex ? <CheckCircle2 className="h-4 w-4 text-foreground" aria-hidden="true" /> : <CircleDashed className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
+                      <span className={i === stageIndex ? "font-semibold" : i < stageIndex ? "text-foreground" : "text-muted-foreground"} aria-current={i === stageIndex ? "step" : undefined}>{s}<span className="sr-only">{i < stageIndex ? " (done)" : i === stageIndex ? " (current)" : " (pending)"}</span></span>
                     </li>
                   ))}
                 </ol>
               </>
             ) : (
-              <p className="text-sm">{result.message ?? "No manuscript matches that ID and email."}</p>
+              <p role="alert" className="text-ui text-destructive">{result.message ?? "No manuscript matches that ID and email."}</p>
             )}
           </div>
         )}
         <p className="text-sm text-muted-foreground mt-8">
           Statuses are updated by the editorial office. For anything else, contact the editorial office quoting your manuscript ID.
         </p>
-      </div>
+      </div></div>
     </Layout>
   );
 }

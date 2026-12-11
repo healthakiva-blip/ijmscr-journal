@@ -1,4 +1,5 @@
 import PageShell, { Section } from "@/components/PageShell";
+import { Facts } from "@/components/Ruled";
 import { JOURNAL } from "@shared/journal";
 
 export default function Publisher() {
@@ -12,8 +13,7 @@ export default function Publisher() {
       updated="December 2026"
     >
       <Section id="publisher" title="Publisher">
-        <dl className="grid sm:grid-cols-2 gap-4 rounded-xl border p-5 text-sm">
-          {[
+        <Facts className="not-prose" rows={[
             ["Journal", JOURNAL.title],
             ["Published by", `${JOURNAL.publisher}, a unit of ${L.name}`],
             ["Legal entity", `${L.name} (${L.registration})`],
@@ -22,10 +22,7 @@ export default function Publisher() {
             ["Editorial office", JOURNAL.editorialEmail],
             ["Telephone / WhatsApp", JOURNAL.whatsapp],
             ["Website", L.url],
-          ].map(([k, v]) => (
-            <div key={k}><dt className="pm-eyebrow text-muted-foreground">{k}</dt><dd className="font-medium mt-0.5 break-words">{v}</dd></div>
-          ))}
-        </dl>
+        ] as Array<[string, string]>} />
       </Section>
 
       <Section id="governance" title="Ownership & management">
@@ -81,7 +78,7 @@ export default function Publisher() {
         </p>
         <p>
           Complaints about the journal's processes, staff, editors or published content, including concerns about research
-          misconduct, can be sent to <a className="text-primary underline" href={`mailto:${JOURNAL.editorialEmail}`}>{JOURNAL.editorialEmail}</a>.
+          misconduct, can be sent to <a className="pm-link" href={`mailto:${JOURNAL.editorialEmail}`}>{JOURNAL.editorialEmail}</a>.
           We acknowledge complaints within 5 working days and aim to resolve them within 30 days, following the flowcharts of the
           Committee on Publication Ethics (COPE). Complaints about the Editor-in-Chief are reviewed by a senior board member independent
           of the publisher.

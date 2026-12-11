@@ -40,7 +40,7 @@ export function KeyPointsBox({ article }: { article: ArticlePage }) {
           {qfm.map((x) => (
             <div key={x.k} className="flex flex-col gap-2 sm:px-6 sm:first:pl-0 sm:last:pr-0">
               <dt className="font-medium text-sm">{x.k}</dt>
-              <dd className="text-[15px] leading-relaxed text-foreground/90">{x.v}</dd>
+              <dd className="text-ui leading-relaxed text-foreground/90">{x.v}</dd>
             </div>
           ))}
         </dl>
@@ -146,7 +146,7 @@ export function PlainSummary({ article }: { article: ArticlePage }) {
         <h2 id="pls-title" className="font-serif text-xl flex-1">In plain words</h2>
         <ListenButton id="pls" text={article.plainLanguageSummary} lang="en" speech={speech} />
       </div>
-      <p className="text-[15px] leading-relaxed text-foreground/90 max-w-[68ch]">{article.plainLanguageSummary}</p>
+      <p className="text-ui leading-relaxed text-foreground/90 max-w-[68ch]">{article.plainLanguageSummary}</p>
       <p className="mt-3 text-xs text-muted-foreground">Written by the authors for patients and the public. It is not medical advice.</p>
     </section>
   );
@@ -196,7 +196,7 @@ export function AbstractSection({ article }: { article: ArticlePage }) {
                 <button key={x.lang} ref={(el) => { tabRefs.current[i] = el; }} type="button" role="tab" id={`${tabsId}-tab-${i}`}
                   aria-selected={i === active} aria-controls={`${tabsId}-panel-${i}`} tabIndex={i === active ? 0 : -1}
                   onClick={() => setActive(i)}
-                  className="rounded-md px-3 py-1 text-xs font-medium text-muted-foreground transition-colors duration-fast aria-selected:bg-muted aria-selected:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  className="rounded-md px-3 py-1 text-xs font-medium text-muted-foreground transition-colors duration-fast aria-selected:bg-muted aria-selected:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">
                   <span lang={x.lang}>{name.native}</span>{name.native !== name.english && <span className="sr-only"> ({name.english})</span>}
                 </button>
               );
@@ -224,11 +224,12 @@ export function AbstractSection({ article }: { article: ArticlePage }) {
           </div>
         );
       })}
-      <div className="mt-6 flex flex-wrap gap-2">
-        {article.keywords.map((k) => (
-          <Link key={k} href={`/articles?q=${encodeURIComponent(k)}`} className="text-xs rounded-md border bg-card px-2.5 py-1 transition-colors duration-fast hover:border-foreground/40">{k}</Link>
+      <p className="mt-6 text-meta text-muted-foreground">
+        <span className="font-medium text-foreground">Keywords: </span>
+        {article.keywords.map((k, i) => (
+          <span key={k}>{i > 0 && ", "}<Link href={`/articles?q=${encodeURIComponent(k)}`} className="pm-link">{k}</Link></span>
         ))}
-      </div>
+      </p>
     </section>
   );
 }
@@ -259,7 +260,7 @@ export function VisualAbstract({ article }: { article: ArticlePage }) {
       <div className="grid gap-6 md:grid-cols-3 md:gap-0 md:divide-x">
         <div className="md:pr-6" data-reveal>
           <div className="text-sm font-medium mb-2">Question</div>
-          <p className="text-[15px] leading-relaxed">{kp.question}</p>
+          <p className="text-ui leading-relaxed">{kp.question}</p>
         </div>
         {who.length > 0 && (
           <div className="md:px-6" data-reveal>
@@ -274,10 +275,10 @@ export function VisualAbstract({ article }: { article: ArticlePage }) {
           {va.results?.length ? (
             <ul className="space-y-3">
               {va.results.slice(0, 3).map((r) => (
-                <li key={r.label}><span className="block font-serif text-2xl font-medium text-primary leading-tight tabular-nums">{r.value}</span><span className="block text-sm text-muted-foreground">{r.label}</span></li>
+                <li key={r.label}><span className="block font-serif text-2xl font-medium text-foreground leading-tight tabular-nums">{r.value}</span><span className="block text-sm text-muted-foreground">{r.label}</span></li>
               ))}
             </ul>
-          ) : <p className="text-[15px] leading-relaxed">{kp.findings}</p>}
+          ) : <p className="text-ui leading-relaxed">{kp.findings}</p>}
         </div>
       </div>
       <div className="mt-6 pt-4 border-t border-foreground/80 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6">

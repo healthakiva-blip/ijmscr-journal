@@ -108,7 +108,7 @@
   --sidebar: 30 8% 10%;
   --sidebar-foreground: 39 35% 90%;
   --sidebar-border: 36 7% 20%;
-  --sidebar-primary: 4 65% 53%;
+  --sidebar-primary: 4 66% 49%;
   --sidebar-primary-foreground: 0 0% 100%;
   --sidebar-accent: 36 7% 16%;
   --sidebar-accent-foreground: 39 35% 90%;
@@ -116,7 +116,7 @@
   --popover: 30 8% 11%;
   --popover-foreground: 39 35% 90%;
   --popover-border: 36 7% 22%;
-  --primary: 4 65% 53%;
+  --primary: 4 66% 49%;
   --primary-foreground: 0 0% 100%;
   --secondary: 36 7% 14%;
   --secondary-foreground: 39 35% 90%;
@@ -316,7 +316,7 @@ td, th, time, .pm-mono, .tabular-nums { font-variant-numeric: tabular-nums linin
 .dark ::selection { background: hsl(var(--primary) / .28); }
 .pm-instrument ::selection { background: hsl(8 75% 64% / .35); color: #fff; }
 /* Native checkboxes, radios and progress pick up the brand colour */
-input[type="checkbox"], input[type="radio"], progress { accent-color: hsl(var(--primary)); }
+input[type="checkbox"], input[type="radio"], progress { accent-color: hsl(var(--foreground)); }
 input[type="checkbox"], input[type="radio"] { width: 1.05rem; height: 1.05rem; }
 /* Taps get a quiet brand-tinted flash instead of the default grey box */
 a, button, summary, [role="button"] { -webkit-tap-highlight-color: hsl(var(--primary) / .12); }
@@ -493,7 +493,7 @@ h1.font-serif, h2.font-serif { font-weight: 400; }
 .pm-copy > .pm-copy-done { opacity: 0; transform: scale(.4) rotate(-45deg); }
 .pm-copy[data-copied] > .pm-copy-idle { opacity: 0; transform: scale(.4) rotate(45deg); }
 .pm-copy[data-copied] > .pm-copy-done { opacity: 1; transform: none; }
-.pm-copy-row[data-copied] .pm-copy-url { color: hsl(var(--primary)); }
+.pm-copy-row[data-copied] .pm-copy-url { text-decoration-color: hsl(var(--foreground)); }
 
 /* Section seams: a fixed 120px gradient between sections with different backgrounds, never a hard cut */
 .pm-seam { display: block; height: var(--seam); background: linear-gradient(to bottom, var(--seam-from), var(--seam-to)); }

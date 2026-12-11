@@ -1,43 +1,24 @@
+import { JOURNAL } from "@shared/journal";
 import Layout from "@/components/Layout";
 import { PageHero } from "@/components/PageShell";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import {
-  Shield,
-  Users,
-  UserCheck,
-  Eye,
-  BookOpen,
-  AlertTriangle,
-  RefreshCcw,
-  Database,
-  Bot,
-  MessageSquare,
-  Scale,
-  CheckCircle2,
-  FileWarning,
-} from "lucide-react";
+import { Facts } from "@/components/Ruled";
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
+import { Accordion, AccordionContent, AccordionItem } from "@/components/ui/accordion";
+import { ChevronDown } from "lucide-react";
 
 const sections = [
   {
     id: "cope-compliance",
-    icon: Shield,
     title: "COPE Compliance Statement",
     content: (
-      <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
+      <div className="space-y-4 text-ui text-foreground/85 leading-relaxed">
         <p>
           Project Medicine: Global Health & Surgery is committed to
           upholding the highest standards of publication ethics and quality. Project Medicine adheres to the
           principles and guidelines established by the{" "}
           <a
             href="https://publicationethics.org/"
-            className="text-primary hover:underline"
+            className="pm-link"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -46,7 +27,7 @@ const sections = [
           , the{" "}
           <a
             href="https://www.icmje.org/"
-            className="text-primary hover:underline"
+            className="pm-link"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -55,7 +36,7 @@ const sections = [
           , the{" "}
           <a
             href="https://wame.org/"
-            className="text-primary hover:underline"
+            className="pm-link"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -64,7 +45,7 @@ const sections = [
           , and the{" "}
           <a
             href="https://www.doaj.org/"
-            className="text-primary hover:underline"
+            className="pm-link"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -83,7 +64,7 @@ const sections = [
           Project Medicine follows the COPE Core Practices and uses the{" "}
           <a
             href="https://publicationethics.org/guidance/Flowcharts"
-            className="text-primary hover:underline"
+            className="pm-link"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -93,8 +74,8 @@ const sections = [
           fabrication, duplicate submission, authorship disputes, and undisclosed conflicts of
           interest.
         </p>
-        <div className="bg-muted/60 border border-border rounded-lg p-4 mt-2">
-          <p className="font-medium text-foreground text-sm mb-1">COPE Core Practices</p>
+        <div className="border-t pt-4 mt-2">
+          <h3 className="pm-h3 text-foreground mb-1">COPE Core Practices</h3>
           <p>
             Project Medicine follows COPE's Core Practices for editors and publishers (COPE membership
             will be applied for once the journal is eligible). Any suspected
@@ -107,12 +88,11 @@ const sections = [
   },
   {
     id: "duties-editors",
-    icon: Scale,
     title: "Duties of Editors",
     content: (
-      <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
+      <div className="space-y-5 text-ui text-foreground/85 leading-relaxed">
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Fair Play & Non-Discrimination</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Fair Play & Non-Discrimination</h3>
           <p>
             The Editor-in-Chief and Associate Editors evaluate submitted manuscripts exclusively on
             their intellectual merit, scientific validity, methodological rigour, and relevance to
@@ -123,7 +103,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Confidentiality</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Confidentiality</h3>
           <p>
             Editors must not disclose any information about a submitted manuscript to anyone other
             than the corresponding author, reviewers, potential reviewers, other editorial advisers,
@@ -134,7 +114,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Disclosure & Conflicts of Interest</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Disclosure & Conflicts of Interest</h3>
           <p>
             Editors must recuse themselves from considering manuscripts in which they have a
             conflict of interest arising from competitive, collaborative, or other relationships or
@@ -145,7 +125,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Publication Decisions</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Publication Decisions</h3>
           <p>
             The Editor-in-Chief is responsible for deciding which submitted manuscripts will be
             published, guided by the journal's editorial policies and constrained by legal
@@ -156,7 +136,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Vigilance Over the Published Record</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Vigilance Over the Published Record</h3>
           <p>
             Editors will take prompt and decisive action when ethical concerns are raised about a
             published manuscript. This includes publishing corrections or retractions as necessary,
@@ -170,12 +150,11 @@ const sections = [
   },
   {
     id: "duties-reviewers",
-    icon: Eye,
     title: "Duties of Reviewers",
     content: (
-      <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
+      <div className="space-y-5 text-ui text-foreground/85 leading-relaxed">
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Contribution to Editorial Decisions</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Contribution to Editorial Decisions</h3>
           <p>
             Peer review assists editors in making editorial decisions and, through editorial
             communication with authors, may also assist authors in improving their manuscripts.
@@ -185,7 +164,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Promptness & Standards of Objectivity</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Promptness & Standards of Objectivity</h3>
           <p>
             Reviews must be conducted objectively. Personal criticism of the author is inappropriate.
             Reviewers should express their views clearly and with supporting arguments. Review
@@ -195,7 +174,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Confidentiality</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Confidentiality</h3>
           <p>
             Manuscripts received for review are confidential documents and must be treated as such.
             Reviewers must not share, show, or discuss the manuscript with anyone not authorised by
@@ -204,7 +183,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Acknowledgement of Sources</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Acknowledgement of Sources</h3>
           <p>
             Reviewers should identify relevant published work that has not been cited by the authors.
             Any statement that an observation, derivation, or argument had been previously reported
@@ -214,7 +193,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Disclosure & Conflicts of Interest</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Disclosure & Conflicts of Interest</h3>
           <p>
             Reviewers must not accept manuscripts for review when they have conflicts of interest
             resulting from competitive, collaborative, or other relationships or connections with
@@ -229,12 +208,11 @@ const sections = [
   },
   {
     id: "duties-authors",
-    icon: UserCheck,
     title: "Duties of Authors",
     content: (
-      <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
+      <div className="space-y-5 text-ui text-foreground/85 leading-relaxed">
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Reporting Standards</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Reporting Standards</h3>
           <p>
             Authors of original research must present an accurate account of the work performed and
             an objective discussion of its significance. Underlying data must be represented
@@ -244,7 +222,7 @@ const sections = [
             reported in accordance with{" "}
             <a
               href="http://www.consort-statement.org/"
-              className="text-primary hover:underline"
+              className="pm-link"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -253,7 +231,7 @@ const sections = [
             , and systematic reviews and meta-analyses in accordance with{" "}
             <a
               href="http://www.prisma-statement.org/"
-              className="text-primary hover:underline"
+              className="pm-link"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -263,7 +241,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Originality & Acknowledgement of Sources</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Originality & Acknowledgement of Sources</h3>
           <p>
             Authors must ensure that the submitted work is entirely original. If the authors have
             used the work or words of others, these must be appropriately cited or quoted. Proper
@@ -273,7 +251,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Multiple, Redundant, or Concurrent Submission</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Multiple, Redundant, or Concurrent Submission</h3>
           <p>
             Manuscripts that have been published or are under consideration by another journal or
             publisher must not be submitted to Project Medicine. Submitting the same manuscript to more than
@@ -284,7 +262,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Authorship of a Manuscript</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Authorship of a Manuscript</h3>
           <p>
             Authorship must be limited to those who have made a significant contribution to the
             conception, design, execution, or interpretation of the reported study. All those who
@@ -296,7 +274,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Disclosure of Financial Support & Conflicts of Interest</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Disclosure of Financial Support & Conflicts of Interest</h3>
           <p>
             All authors must disclose any financial or personal relationships with other people or
             organisations that could inappropriately influence their work. A conflict of interest
@@ -307,7 +285,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Fundamental Errors in Published Work</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Fundamental Errors in Published Work</h3>
           <p>
             When an author discovers a significant error or inaccuracy in their own published work,
             it is their obligation to promptly notify the journal's editor and cooperate with the
@@ -318,7 +296,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Ethics Approval & Informed Consent</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Ethics Approval & Informed Consent</h3>
           <p>
             Research involving human participants must have received ethics approval from the
             relevant institutional review board or ethics committee. Authors must state the name of
@@ -333,23 +311,22 @@ const sections = [
   },
   {
     id: "plagiarism",
-    icon: FileWarning,
     title: "Plagiarism Policy",
     content: (
-      <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
+      <div className="space-y-5 text-ui text-foreground/85 leading-relaxed">
         <p>
           Project Medicine has a strict zero-tolerance policy toward plagiarism in all its forms, including
           text plagiarism, idea plagiarism, image plagiarism, and self-plagiarism. All submitted
           manuscripts are screened for originality before being sent for peer review.
         </p>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Detection Software</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Detection Software</h3>
           <p>
             All manuscripts submitted to Project Medicine are checked using industry-standard plagiarism
             detection tools including{" "}
             <a
               href="https://www.ithenticate.com/"
-              className="text-primary hover:underline"
+              className="pm-link"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -360,8 +337,8 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Acceptable Similarity Threshold</h4>
-          <div className="bg-card border border-border rounded-lg p-4">
+          <h3 className="pm-h3 text-foreground mb-2">Acceptable Similarity Threshold</h3>
+          <div className="border-y py-4">
             <p className="font-semibold text-foreground mb-1">Maximum Similarity Index: 15%</p>
             <p>
               The maximum acceptable overall similarity index is <strong>15%</strong> (excluding
@@ -373,8 +350,8 @@ const sections = [
           </div>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Types of Plagiarism</h4>
-          <ul className="space-y-2 list-none">
+          <h3 className="pm-h3 text-foreground mb-2">Types of Plagiarism</h3>
+          <ul className="border-y pm-ruled list-none">
             {[
               { type: "Copy & Paste Plagiarism", desc: "Verbatim copying of text from another source without proper attribution." },
               { type: "Paraphrasing Plagiarism", desc: "Rewording another's ideas or arguments without acknowledging the source." },
@@ -382,32 +359,26 @@ const sections = [
               { type: "Mosaic Plagiarism", desc: "Combining copied phrases and paraphrased content from multiple sources." },
               { type: "Image Plagiarism", desc: "Using figures, images, or data tables from other publications without permission and attribution." },
             ].map((item) => (
-              <li key={item.type} className="flex gap-3">
-                <CheckCircle2 className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+              <li key={item.type} className="py-2.5">
                 <span><strong className="text-foreground">{item.type}:</strong> {item.desc}</span>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Consequences of Plagiarism</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Consequences of Plagiarism</h3>
           <p className="mb-3">
             Depending on the extent and nature of the plagiarism detected, the following actions
             may be taken:
           </p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {[
-              { stage: "Pre-submission", action: "Manuscript returned without review; author notified" },
-              { stage: "Under review", action: "Review suspended; manuscript rejected; authors' institution may be notified" },
-              { stage: "Post-acceptance", action: "Acceptance withdrawn; manuscript removed from queue" },
-              { stage: "Post-publication", action: "Article retracted with a public retraction notice; indexing agencies notified" },
-            ].map((item) => (
-              <div key={item.stage} className="bg-muted/40 rounded-lg p-3">
-                <p className="font-semibold text-foreground text-xs mb-1">{item.stage}</p>
-                <p className="text-xs">{item.action}</p>
-              </div>
-            ))}
-          </div>
+          <Facts
+            rows={[
+              ["Pre-submission", "Manuscript returned without review; author notified"],
+              ["Under review", "Review suspended; manuscript rejected; authors' institution may be notified"],
+              ["Post-acceptance", "Acceptance withdrawn; manuscript removed from queue"],
+              ["Post-publication", "Article retracted with a public retraction notice; indexing agencies notified"],
+            ]}
+          />
         </div>
         <p>
           In all confirmed cases of plagiarism, the authors' institutions and funding agencies may
@@ -419,15 +390,14 @@ const sections = [
   },
   {
     id: "retraction",
-    icon: RefreshCcw,
     title: "Retraction & Correction Policy",
     content: (
-      <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
+      <div className="space-y-5 text-ui text-foreground/85 leading-relaxed">
         <p>
           Project Medicine follows the{" "}
           <a
             href="https://publicationethics.org/retraction-guidelines"
-            className="text-primary hover:underline"
+            className="pm-link"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -436,44 +406,40 @@ const sections = [
           for handling post-publication corrections, retractions, and expressions of concern. The
           journal is committed to maintaining the integrity of the scientific record.
         </p>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <ol className="border-y pm-ruled">
           {[
             {
               title: "Erratum",
-              color: "border-border bg-card",
               badge: "Publisher Error",
               desc: "An erratum is issued to correct an error introduced by the publisher that affects the accuracy of the published content (e.g., typographical errors in figures, tables, or text introduced during production). The original article remains accessible and is linked to the erratum notice.",
             },
             {
               title: "Corrigendum",
-              color: "border-border bg-card",
               badge: "Author Error",
               desc: "A corrigendum is issued at the request of the author(s) to correct a significant error originating from the authors — such as errors in data, calculations, or interpretation — that do not invalidate the paper's conclusions. The correction is linked bidirectionally to the original article.",
             },
             {
               title: "Retraction",
-              color: "border-border bg-card",
               badge: "Article Invalidated",
               desc: "An article is retracted when there is clear evidence of fabricated or falsified data, plagiarism, duplicate publication, undisclosed major conflicts of interest, or fundamental errors that invalidate the conclusions. A retraction notice is published identifying the reason(s) for retraction, remains linked to the original article, and is indexed by all abstracting services.",
             },
             {
               title: "Expression of Concern",
-              color: "border-border bg-card",
               badge: "Under Investigation",
               desc: "An expression of concern is issued when there is inconclusive evidence of research or publication misconduct, when an investigation is ongoing and inconclusive, or when there are unresolved concerns about author conduct that may affect the reliability of published data. It alerts readers to the concern while investigation proceeds.",
             },
           ].map((item) => (
-            <div key={item.title} className={`rounded-lg border p-4 ${item.color}`}>
-              <div className="flex items-center justify-between mb-2">
-                <h4 className="font-semibold text-foreground">{item.title}</h4>
-                <Badge variant="outline" className="text-xs">{item.badge}</Badge>
+            <li key={item.title} className="py-4">
+              <div className="flex items-baseline justify-between gap-4 mb-1">
+                <h3 className="pm-h3 text-foreground">{item.title}</h3>
+                <span className="pm-mono text-meta text-muted-foreground">{item.badge}</span>
               </div>
-              <p className="text-xs leading-relaxed">{item.desc}</p>
-            </div>
+              <p className="text-ui leading-relaxed">{item.desc}</p>
+            </li>
           ))}
-        </div>
+        </ol>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Process for Post-Publication Corrections</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Process for Post-Publication Corrections</h3>
           <ol className="space-y-2 list-decimal list-inside">
             <li>Concerns may be raised by any party (authors, readers, reviewers, or editors) by contacting the editorial office.</li>
             <li>The editorial team acknowledges receipt within 5 working days and initiates a formal review.</li>
@@ -488,10 +454,9 @@ const sections = [
   },
   {
     id: "data-sharing",
-    icon: Database,
     title: "Data Sharing & Reproducibility",
     content: (
-      <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
+      <div className="space-y-5 text-ui text-foreground/85 leading-relaxed">
         <p>
           Project Medicine strongly encourages open science practices and supports the principles of research
           transparency, reproducibility, and data sharing. Authors are encouraged to make underlying
@@ -499,7 +464,7 @@ const sections = [
           ethically and legally permissible.
         </p>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Data Availability Statement</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Data Availability Statement</h3>
           <p>
             All manuscripts must include a Data Availability Statement at the end of the manuscript
             (before the References section), clearly indicating whether the data supporting the
@@ -514,7 +479,7 @@ const sections = [
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Recommended Data Repositories</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Recommended Data Repositories</h3>
           <p className="mb-2">
             Authors are encouraged to deposit their data in publicly accessible, discipline-appropriate repositories before submission, and to provide the accession number or DOI in the manuscript. Recommended repositories include:
           </p>
@@ -526,7 +491,7 @@ const sections = [
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Reproducibility</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Reproducibility</h3>
           <p>
             Authors should provide sufficient methodological detail for the results to be
             independently reproduced. For computational analyses, sharing analysis code (e.g., via
@@ -540,18 +505,17 @@ const sections = [
   },
   {
     id: "ai-policy",
-    icon: Bot,
     title: "AI & Large Language Model (LLM) Policy",
     content: (
-      <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
+      <div className="space-y-5 text-ui text-foreground/85 leading-relaxed">
         <p>
           In line with the emerging recommendations of DOAJ, Scopus, and leading publishers (2024–2025),
           Project Medicine has adopted a clear policy on the use of artificial intelligence (AI) tools and
           large language models (LLMs) in the preparation of manuscripts.
         </p>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Authorship of AI Tools</h4>
-          <div className="bg-card border border-border rounded-lg p-4">
+          <h3 className="pm-h3 text-foreground mb-2">Authorship of AI Tools</h3>
+          <div className="border-y py-4">
             <p>
               <strong className="text-foreground">AI tools and LLMs (e.g., ChatGPT, Claude, Gemini, Copilot, or similar) cannot be listed as authors.</strong>{" "}
               Authorship requires accountability for the integrity of the work, which AI tools
@@ -561,7 +525,7 @@ const sections = [
           </div>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Permitted Uses of AI</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Permitted Uses of AI</h3>
           <p className="mb-2">Authors may use AI tools in a supporting capacity for tasks such as:</p>
           <ul className="space-y-1 list-disc list-inside">
             <li>Language editing, grammar correction, and improving readability</li>
@@ -571,7 +535,7 @@ const sections = [
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Mandatory Disclosure</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Mandatory Disclosure</h3>
           <p>
             Authors must disclose any significant use of AI or LLM tools in the preparation of
             their manuscript. This disclosure must appear in the <em>Methods</em> section (for
@@ -579,14 +543,14 @@ const sections = [
             disclosure must specify the tool(s) used, the version, and the nature of their use.
             For example:
           </p>
-          <div className="bg-muted/50 border rounded p-3 mt-2 font-mono text-xs">
+          <div className="border-y py-3 mt-2 pm-mono text-meta">
             "The authors used ChatGPT-4o (OpenAI, version May 2024) to assist with language editing
             of the Discussion section. The authors reviewed and take full responsibility for the
             final content."
           </div>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Author Responsibility</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Author Responsibility</h3>
           <p>
             Authors are fully responsible for the accuracy, integrity, and originality of all
             AI-assisted content in their manuscripts. AI tools must not be used to generate
@@ -601,24 +565,23 @@ const sections = [
   },
   {
     id: "complaints",
-    icon: MessageSquare,
     title: "Complaints & Appeals Procedure",
     content: (
-      <div className="space-y-5 text-sm text-muted-foreground leading-relaxed">
+      <div className="space-y-5 text-ui text-foreground/85 leading-relaxed">
         <p>
           Project Medicine is committed to providing a fair and transparent process for handling complaints
           and appeals from authors, reviewers, readers, and other stakeholders, in accordance with
           COPE guidelines.
         </p>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Appeal Against Editorial Decision</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Appeal Against Editorial Decision</h3>
           <p>
             Authors who believe their manuscript has been unfairly rejected may submit a formal
             appeal to the Editor-in-Chief within <strong>30 days</strong> of receiving the decision.
             The appeal must:
           </p>
           <ul className="mt-2 space-y-1 list-disc list-inside">
-            <li>Be submitted in writing to <a href="mailto:support@akivahealth.com" className="text-primary hover:underline">support@akivahealth.com</a> with the subject line "Appeal: [Manuscript ID]"</li>
+            <li>Be submitted in writing to <a href={`mailto:${JOURNAL.editorialEmail}`} className="pm-link">{JOURNAL.editorialEmail}</a> with the subject line "Appeal: [Manuscript ID]"</li>
             <li>Provide a detailed, point-by-point rebuttal of the reasons for rejection</li>
             <li>Provide evidence that the decision was based on a significant error of judgement or factual mistake</li>
             <li>Not include new data or substantially revised content (such revisions should be submitted as a new manuscript)</li>
@@ -630,12 +593,12 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Complaints About Editorial Conduct</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Complaints About Editorial Conduct</h3>
           <p>
             Complaints about editorial conduct (e.g., bias, misconduct, breach of confidentiality,
             or conflicts of interest) should be directed to the Editor-in-Chief at{" "}
-            <a href="mailto:support@akivahealth.com" className="text-primary hover:underline">
-              support@akivahealth.com
+            <a href={`mailto:${JOURNAL.editorialEmail}`} className="pm-link">
+              {JOURNAL.editorialEmail}
             </a>
             . If the complaint involves the Editor-in-Chief, it should be directed to the publisher,
             Triyugnarayan Group. All complaints will be acknowledged within 5 working days and
@@ -643,19 +606,19 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Reporting Suspected Research Misconduct</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Reporting Suspected Research Misconduct</h3>
           <p>
             If you have concerns about the integrity of a manuscript under review or a published
             article — including suspected plagiarism, data fabrication, data falsification, or
             inappropriate authorship — please contact the editorial office at{" "}
-            <a href="mailto:support@akivahealth.com" className="text-primary hover:underline">
-              support@akivahealth.com
+            <a href={`mailto:${JOURNAL.editorialEmail}`} className="pm-link">
+              {JOURNAL.editorialEmail}
             </a>
             . All reports are treated confidentially. Where appropriate, investigations are
             conducted following the relevant{" "}
             <a
               href="https://publicationethics.org/guidance/Flowcharts"
-              className="text-primary hover:underline"
+              className="pm-link"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -665,7 +628,7 @@ const sections = [
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-foreground mb-2">Escalation</h4>
+          <h3 className="pm-h3 text-foreground mb-2">Escalation</h3>
           <p>
             If a complainant is not satisfied with the journal's response, they may escalate the
             matter to COPE. COPE will handle allegations of misconduct against editors or journals
@@ -681,140 +644,94 @@ const sections = [
 export default function Ethics() {
   return (
     <Layout>
-      {/* Hero */}
-      <PageHero eyebrow="COPE Compliant" title="Publication Ethics & Malpractice Statement" lead="Project Medicine's comprehensive ethical framework governing the responsibilities of editors, reviewers, and authors — aligned with COPE, ICMJE, WAME, and DOAJ standards.">
-          <p className="mt-6 pm-mono text-xs text-muted-foreground">{["COPE", "ICMJE", "WAME", "DOAJ", "CONSORT"].join(" · ")}</p>
+      <PageHero eyebrow="Follows COPE guidance" title="Publication Ethics & Malpractice Statement" lead="Project Medicine's comprehensive ethical framework governing the responsibilities of editors, reviewers, and authors — aligned with COPE, ICMJE, WAME, and DOAJ standards.">
+          <p className="mt-6 pm-mono text-meta text-muted-foreground">{["COPE", "ICMJE", "WAME", "DOAJ", "CONSORT"].join(" · ")}</p>
       </PageHero>
 
-      {/* Intro card */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-10">
-        <Card className="bg-muted/60 border-border">
-          <CardContent className="p-5">
-            <div className="flex gap-3">
-              <BookOpen className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
-              <div className="text-sm text-muted-foreground leading-relaxed">
-                <p>
-                  This statement describes the ethical standards adopted by Project Medicine and applies to
-                  all parties involved in the publication process. It is based on{" "}
-                  <a
-                    href="https://publicationethics.org/core-practices"
-                    className="text-primary hover:underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    COPE's Core Practices
-                  </a>{" "}
-                  and the{" "}
-                  <a
-                    href="https://www.icmje.org/recommendations/"
-                    className="text-primary hover:underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    ICMJE Recommendations for the Conduct, Reporting, Editing, and Publication of
-                    Scholarly Work in Medical Journals
-                  </a>
-                  . Failure to adhere to these standards may result in rejection, retraction, or
-                  notification of the author's institution.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div className="max-w-3xl">
+          <p className="text-ui text-foreground/85 leading-relaxed mb-10">
+            This statement describes the ethical standards adopted by Project Medicine and applies to
+            all parties involved in the publication process. It is based on{" "}
+            <a
+              href="https://publicationethics.org/core-practices"
+              className="pm-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              COPE's Core Practices
+            </a>{" "}
+            and the{" "}
+            <a
+              href="https://www.icmje.org/recommendations/"
+              className="pm-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ICMJE Recommendations for the Conduct, Reporting, Editing, and Publication of
+              Scholarly Work in Medical Journals
+            </a>
+            . Failure to adhere to these standards may result in rejection, retraction, or
+            notification of the author's institution.
+          </p>
 
-      {/* Accordion sections */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-        <Accordion type="multiple" defaultValue={["cope-compliance"]} className="space-y-3" data-testid="ethics-accordion">
-          {sections.map((section) => {
-            const Icon = section.icon;
-            return (
+          <Accordion type="multiple" defaultValue={["cope-compliance"]} className="border-t" data-testid="ethics-accordion">
+            {sections.map((section) => (
               <AccordionItem
                 key={section.id}
                 value={section.id}
-                className="border rounded-lg bg-card shadow-sm px-1"
+                className="border-b"
                 data-testid={`accordion-item-${section.id}`}
               >
-                <AccordionTrigger
-                  className="px-4 py-4 hover:no-underline [&[data-state=open]>div>svg.chevron]:rotate-180"
-                  data-testid={`accordion-trigger-${section.id}`}
-                >
-                  <div className="flex items-center gap-3 text-left">
-                    <div className="p-1.5 rounded-md bg-muted">
-                      <Icon className="h-4 w-4 text-muted-foreground" />
-                    </div>
-                    <span className="font-semibold text-sm sm:text-base">{section.title}</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="px-4 pb-5 pt-1">
+                <AccordionPrimitive.Header asChild>
+                  <h2 className="flex">
+                    <AccordionPrimitive.Trigger
+                      className="pm-h2 flex flex-1 items-center justify-between gap-4 py-5 text-left [&[data-state=open]>svg]:rotate-180"
+                      data-testid={`accordion-trigger-${section.id}`}
+                    >
+                      <span>{section.title}</span>
+                      <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" aria-hidden="true" />
+                    </AccordionPrimitive.Trigger>
+                  </h2>
+                </AccordionPrimitive.Header>
+                <AccordionContent className="pb-6 pt-1">
                   {section.content}
                 </AccordionContent>
               </AccordionItem>
-            );
-          })}
-        </Accordion>
+            ))}
+          </Accordion>
 
-        {/* Footer attribution */}
-        <Card className="mt-8 bg-muted/30">
-          <CardContent className="p-5">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <Users className="h-6 w-6 text-muted-foreground shrink-0" />
-              <div className="text-sm text-muted-foreground leading-relaxed">
-                <p>
-                  Project Medicine adheres to the principles of the{" "}
-                  <a
-                    href="https://publicationethics.org/"
-                    className="text-primary hover:underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Committee on Publication Ethics (COPE)
-                  </a>
-                  ,{" "}
-                  <a
-                    href="https://www.icmje.org/"
-                    className="text-primary hover:underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    ICMJE
-                  </a>
-                  ,{" "}
-                  <a
-                    href="https://wame.org/"
-                    className="text-primary hover:underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    WAME
-                  </a>
-                  , and{" "}
-                  <a
-                    href="https://www.doaj.org/apply/guide/"
-                    className="text-primary hover:underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    DOAJ criteria
-                  </a>
-                  . Questions or concerns about publication ethics should be directed to the
-                  editorial office at{" "}
-                  <a
-                    href="mailto:support@akivahealth.com"
-                    className="text-primary hover:underline"
-                  >
-                    support@akivahealth.com
-                  </a>
-                  .
-                </p>
-                <p className="mt-2 text-xs">
-                  Last updated: April 2025. This statement is reviewed annually and updated as
-                  necessary to reflect changes in publication ethics standards.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+          <div className="mt-10 text-ui text-foreground/85 leading-relaxed">
+            <p>
+              Project Medicine adheres to the principles of the{" "}
+              <a href="https://publicationethics.org/" className="pm-link" target="_blank" rel="noopener noreferrer">
+                Committee on Publication Ethics (COPE)
+              </a>
+              ,{" "}
+              <a href="https://www.icmje.org/" className="pm-link" target="_blank" rel="noopener noreferrer">
+                ICMJE
+              </a>
+              ,{" "}
+              <a href="https://wame.org/" className="pm-link" target="_blank" rel="noopener noreferrer">
+                WAME
+              </a>
+              , and{" "}
+              <a href="https://www.doaj.org/apply/guide/" className="pm-link" target="_blank" rel="noopener noreferrer">
+                DOAJ criteria
+              </a>
+              . Questions or concerns about publication ethics should be directed to the
+              editorial office at{" "}
+              <a href={`mailto:${JOURNAL.editorialEmail}`} className="pm-link">
+                {JOURNAL.editorialEmail}
+              </a>
+              .
+            </p>
+            <p className="mt-2 text-meta text-muted-foreground">
+              Last updated: April 2025. This statement is reviewed annually and updated as
+              necessary to reflect changes in publication ethics standards.
+            </p>
+          </div>
+        </div>
       </div>
     </Layout>
   );

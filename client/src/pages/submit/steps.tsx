@@ -205,7 +205,7 @@ export function StepAuthors({ d, set }: StepProps) {
             <Field label="City" htmlFor={`ct-${a.id}`}><Input id={`ct-${a.id}`} value={a.city} onChange={(e) => update(i, { city: e.target.value })} /></Field>
             <Field label="Country" required htmlFor={`co-${a.id}`}><Input id={`co-${a.id}`} value={a.country} onChange={(e) => update(i, { country: e.target.value })} autoComplete="country-name" /></Field>
             <Field label="Email" required htmlFor={`em-${a.id}`} help="Institutional email preferred."><Input id={`em-${a.id}`} type="email" value={a.email} onChange={(e) => update(i, { email: e.target.value.trim() })} /></Field>
-            <Field label="ORCID iD" htmlFor={`or-${a.id}`} help={<>Free at <a className="text-primary underline" href="https://orcid.org/register" target="_blank" rel="noreferrer">orcid.org</a>.</>}>
+            <Field label="ORCID iD" htmlFor={`or-${a.id}`} help={<>Free at <a className="pm-link" href="https://orcid.org/register" target="_blank" rel="noreferrer">orcid.org</a>.</>}>
               <Input id={`or-${a.id}`} value={a.orcid} onChange={(e) => update(i, { orcid: e.target.value.replace(/^https?:\/\/orcid\.org\//, "").trim() })} placeholder="0000-0002-1825-0097" />
             </Field>
           </div>
@@ -224,7 +224,7 @@ export function StepAuthors({ d, set }: StepProps) {
               {CREDIT_ROLES.map((r) => {
                 const on = a.credit.includes(r);
                 return (
-                  <label key={r} className={`text-xs rounded-full border px-3 py-1.5 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring ${on ? "border-primary bg-muted text-foreground" : "text-muted-foreground"}`}>
+                  <label key={r} className={`text-xs rounded-full border px-3 py-1.5 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring ${on ? "border-foreground bg-muted text-foreground" : "text-muted-foreground"}`}>
                     <input type="checkbox" className="sr-only" checked={on} onChange={() => update(i, { credit: on ? a.credit.filter((x) => x !== r) : [...a.credit, r] })} />
                     {r}
                   </label>
@@ -436,7 +436,7 @@ export function StepReviewers({ d, set }: StepProps) {
         <h3 className="font-semibold">Publication fee</h3>
         <p className="text-sm text-muted-foreground">
           Submission and peer review are free. If the article is accepted, the fee is US${f.standard.toLocaleString("en-US")}, or a flat US${f.partnerInstitution} for authors from partner institutions.
-          Waivers and reductions follow the World Bank income classification of the authors' countries. <Link href="/fees" className="text-primary underline">Fees and waivers</Link>
+          Waivers and reductions follow the World Bank income classification of the authors' countries. <Link href="/fees" className="pm-link">Fees and waivers</Link>
         </p>
         <label className="flex items-start gap-3 text-sm">
           <Checkbox checked={d.feeAccepted} onCheckedChange={(v) => set({ feeAccepted: v === true })} className="mt-0.5" aria-label="Accept fee terms" />
@@ -505,7 +505,7 @@ export function StepReview({ d, set, files, goTo }: StepProps) {
             const n = files[s.role]?.length ?? 0;
             return (
               <li key={s.role} className="flex items-center gap-2">
-                {n ? <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" /> : <Circle className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
+                {n ? <CheckCircle2 className="h-4 w-4 text-foreground" aria-hidden="true" /> : <Circle className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
                 <span>{s.label}{n > 1 ? ` (${n})` : ""}{!n && s.required ? " — missing" : ""}</span>
               </li>
             );
@@ -517,9 +517,9 @@ export function StepReview({ d, set, files, goTo }: StepProps) {
         <h3 className="font-semibold">Confirmations</h3>
         {agree("agreeOriginal", "The manuscript is original and not under consideration elsewhere.")}
         {agree("agreeAuthors", "All authors have approved the submission and signed the uploaded declaration.")}
-        {agree("agreePolicies", <>We have followed the <Link href="/ethics" className="text-primary underline">publication ethics</Link> and <Link href="/guidelines" className="text-primary underline">author guidelines</Link>, including the plagiarism policy.</>)}
+        {agree("agreePolicies", <>We have followed the <Link href="/ethics" className="pm-link">publication ethics</Link> and <Link href="/guidelines" className="pm-link">author guidelines</Link>, including the plagiarism policy.</>)}
         {agree("agreeLicence", `If accepted, the article will be published open access under ${JOURNAL.license.name}.`)}
-        {agree("privacy", <>I agree to the processing of the personal data in this form as described in the <Link href="/privacy" className="text-primary underline">privacy policy</Link>.</>)}
+        {agree("privacy", <>I agree to the processing of the personal data in this form as described in the <Link href="/privacy" className="pm-link">privacy policy</Link>.</>)}
       </section>
     </div>
   );

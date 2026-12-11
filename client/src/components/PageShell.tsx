@@ -30,15 +30,29 @@ export default function PageShell({
 }) {
   return (
     <Layout>
-      <PageHero eyebrow={eyebrow} title={title} lead={lead} />
+      <PageHero eyebrow={eyebrow} title={title} lead={lead}>
+        {updated && <p className="pm-mono text-meta text-muted-foreground mt-6">Last updated: {updated}</p>}
+      </PageHero>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-[220px_1fr] gap-12">
+        {sections && (
+          <details className="lg:hidden border-y pm-ruled py-3 text-ui">
+            <summary className="cursor-pointer min-h-11 flex items-center font-medium">Contents</summary>
+            <nav aria-label="Sections (mobile)">
+              <ul className="pb-2">
+                {sections.map(([id, label]) => (
+                  <li key={id}><a href={`#${id}`} className="pm-link inline-block py-2">{label}</a></li>
+                ))}
+              </ul>
+            </nav>
+          </details>
+        )}
         <aside className="hidden lg:block">
           {sections && (
             <nav className="sticky top-24 text-sm" aria-label="Sections">
               <div className="pm-eyebrow mb-3">On this page</div>
               <ul className="pm-toc space-y-1.5">
                 {sections.map(([id, label]) => (
-                  <li key={id}><a href={`#${id}`} className="text-muted-foreground hover:text-primary">{label}</a></li>
+                  <li key={id}><a href={`#${id}`} className="text-muted-foreground hover:text-foreground">{label}</a></li>
                 ))}
               </ul>
             </nav>
@@ -46,7 +60,6 @@ export default function PageShell({
         </aside>
         <div className="pm-prose max-w-3xl">
           {children}
-          {updated && <p className="pm-mono text-xs text-muted-foreground mt-12">Last updated: {updated}</p>}
         </div>
       </div>
     </Layout>
@@ -56,8 +69,8 @@ export default function PageShell({
 export function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-24 mb-12">
-      <h2 className="font-serif text-2xl font-normal mb-4">{title}</h2>
-      <div className="space-y-4 text-[15px] leading-relaxed text-foreground/85">{children}</div>
+      <h2 className="pm-h2 mb-4">{title}</h2>
+      <div className="space-y-4 text-ui leading-relaxed text-foreground/85">{children}</div>
     </section>
   );
 }

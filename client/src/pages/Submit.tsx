@@ -6,13 +6,7 @@ import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { encodeFiles, submitManuscript } from "@/lib/api";
-import { AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle, ClipboardList, FileSignature, Loader2, Paperclip, PenLine, RotateCcw, Send, ShieldCheck, UserCheck, Users } from "lucide-react";
-import MediGlyph from "@/components/MediGlyph";
-
-const STEP_GLYPHS = [
-  { icon: ClipboardList, hue: 205 }, { icon: PenLine, hue: 175 }, { icon: Users, hue: 265 }, { icon: ShieldCheck, hue: 150 },
-  { icon: FileSignature, hue: 30 }, { icon: Paperclip, hue: 225 }, { icon: UserCheck, hue: 320 }, { icon: Send, hue: 195 },
-];
+import { AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle, Loader2, RotateCcw, Send } from "lucide-react";
 import { INITIAL_DRAFT, STEPS, fileSlots, stepErrors, toSubmission, type Draft, type Files } from "./submit/model";
 import { STEP_COMPONENTS } from "./submit/steps";
 
@@ -139,7 +133,7 @@ export default function Submit() {
     return (
       <Layout>
         <section className="max-w-2xl mx-auto px-4 sm:px-6 py-20 text-center">
-          <CheckCircle className="h-12 w-12 text-emerald-700 dark:text-emerald-400 mx-auto mb-5" aria-hidden="true" />
+          <CheckCircle className="h-12 w-12 text-foreground mx-auto mb-5" aria-hidden="true" />
           <h1 className="font-serif text-3xl font-semibold">Manuscript submitted</h1>
           <p className="mt-4 text-muted-foreground">Your manuscript ID is</p>
           <p className="pm-mono text-2xl font-medium mt-1" data-testid="text-manuscript-id">{manuscriptId}</p>
@@ -162,9 +156,9 @@ export default function Submit() {
   return (
     <Layout>
       <PageHero eyebrow="Free to submit · Double-blind review" title="Submit a manuscript"
-        lead={<>Eight short steps. Your answers are saved in this browser as you go. Read the <Link href="/guidelines" className="text-foreground underline underline-offset-4 hover:text-primary">author guidelines</Link> first.</>} />
+        lead={<>Eight short steps. Your answers are saved in this browser as you go. Read the <Link href="/guidelines" className="pm-link">author guidelines</Link> first.</>} />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-10" ref={formTopRef}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-10" ref={formTopRef}>
         <nav aria-label="Submission steps" className="min-w-0 lg:sticky lg:top-24 self-start">
           <ol ref={stepListRef} className="pm-toc flex lg:flex-col gap-1 overflow-x-auto overscroll-x-contain snap-x pb-2 lg:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 [scrollbar-width:thin]">
             {STEPS.map((s, i) => {
@@ -174,7 +168,7 @@ export default function Submit() {
                 <li key={s.key} className="shrink-0 snap-start">
                   <button type="button" disabled={!reachable} onClick={() => goTo(i)} aria-current={i === step ? "step" : undefined}
                     className={`w-full flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-left transition-colors ${i === step ? "bg-muted text-foreground font-medium" : reachable ? "text-muted-foreground hover:bg-muted" : "text-muted-foreground/60 cursor-not-allowed"}`}>
-                    <span className={`grid place-items-center h-6 w-6 rounded-full border text-xs shrink-0 ${i === step ? "border-primary text-primary" : done ? "bg-primary border-primary text-primary-foreground" : ""}`} aria-hidden="true">
+                    <span className={`grid place-items-center h-6 w-6 rounded-full border text-xs shrink-0 ${i === step ? "border-foreground text-foreground" : done ? "bg-foreground border-foreground text-background" : ""}`} aria-hidden="true">
                       {done ? <Check className="h-3.5 w-3.5" /> : i + 1}
                     </span>
                     <span className="whitespace-nowrap">{s.label}</span>
@@ -184,7 +178,7 @@ export default function Submit() {
             })}
           </ol>
           {restored && (
-            <button type="button" onClick={startOver} className="mt-4 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary">
+            <button type="button" onClick={startOver} className="mt-4 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Discard saved draft
             </button>
           )}
@@ -192,7 +186,7 @@ export default function Submit() {
 
         <div className="min-w-0">
           {restored && step > 0 && (
-            <p className="mb-5 text-sm rounded-lg bg-muted/60 px-4 py-2.5">Your saved draft was restored. Files are not saved, so attach them again in the Files step.</p>
+            <p className="mb-5 text-ui rounded-lg bg-muted/60 px-4 py-2.5">Your saved draft was restored. Files are not saved, so attach them again in the Files step.</p>
           )}
           <div className="flex items-center gap-3 text-sm text-muted-foreground">
             <span>Step {step + 1} of {STEPS.length}</span>
@@ -203,8 +197,7 @@ export default function Submit() {
               {Math.round(((step + 1) / STEPS.length) * 100)}%
             </span>
           </div>
-          <div className="flex items-center gap-3 mt-1 mb-6">
-            <MediGlyph icon={STEP_GLYPHS[step].icon} hue={STEP_GLYPHS[step].hue} />
+          <div className="mt-1 mb-6">
             <h2 ref={headingRef} tabIndex={-1} className="font-serif text-2xl font-semibold outline-none">{STEPS[step].label}</h2>
           </div>
 
@@ -227,7 +220,7 @@ export default function Submit() {
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back
             </Button>
             {last ? (
-              <Button type="button" onClick={finish} disabled={submit.isPending} className="gap-2" data-testid="button-submit-manuscript">
+              <Button type="button" variant="submit" onClick={finish} disabled={submit.isPending} className="gap-2" data-testid="button-submit-manuscript">
                 {submit.isPending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
                 {submit.isPending ? "Uploading…" : "Submit manuscript"}
               </Button>

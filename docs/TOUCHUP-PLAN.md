@@ -82,16 +82,30 @@ no new dependencies without a reason, policy-page wording untouched unless the o
 - Rubric pass with `critique-typography` and `critique-composition` on every route; fix what fails.
 - Print stylesheet check for the article; dark-mode pass; final Core Web Vitals and axe.
 
-## Owner decisions (block parts of rounds 2 and 4)
+## Decided by the owner (11 Dec 2026)
 
-1. Ethics masthead says "COPE Compliant" and the Policies lead says the framework meets COPE, DOAJ,
-   Scopus and PMC requirements, while other pages say COPE/DOAJ/Crossref are planned. Reconcile.
+- COPE: "Follows COPE guidance"; the Policies lead says the framework is built to COPE, DOAJ and ICMJE
+  guidance and that memberships and indexing applications are planned (applied in Round 1).
+- Home keeps the MRI viewer; the globe moved to About (Round 1).
+- Plain section titles on Home; the hero headline stays (Round 1).
+- Partners: one paragraph on committees being formed, plus the memberships table and the form (Round 1).
+
+## Round 1 status: done on branch `touchup/r1-rules`
+
+Ink buttons by default with a `submit` variant for the red; red only on Submit and the signature square;
+links in ink; one frame; Facts and RuledList on every inner page; headings fixed; tailwind-merge taught the
+new sizes. Checks: axe 0 (desktop, phone, wizard, light and dark), no phone overflow, CLS 0.002,
+LCP 0.4 s desktop / 0.77 s mobile on slow 4G, 42 tests. Review: docs/reviews/2026-12-11/r1-review.md
+(all Critical and Important items fixed). Still open from the review, for later rounds: about 90 `text-sm`
+uses to map onto the scale, remaining arbitrary display sizes, Ethics section title "COPE Compliance
+Statement" (owner call), the MRI panel (Round 2).
+
+## Owner decisions still open
+
+1. Ethics body section title "COPE Compliance Statement" (policy wording; left as is).
 2. The journal's public email is an akivahealth.com address.
 3. Founder's affiliation city: Hyderabad (editors.json) vs Jaipur (Partners page).
-4. Partners page: keep the committee lists with open seats, or collapse to one paragraph and the form.
 5. /policies/ duplicates Ethics, Peer review, Fees and Guidelines: make it an index of links.
-6. Home: keep the globe and the MRI viewer on the home page, or move them to About and the article page.
-7. Hero headline and section titles: keep the current voice or switch to plain titles.
 
 ## Notes
 

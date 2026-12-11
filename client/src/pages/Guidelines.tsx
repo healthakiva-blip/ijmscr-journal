@@ -1,10 +1,9 @@
 import Layout from "@/components/Layout";
 import { PageHero } from "@/components/PageShell";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Facts } from "@/components/Ruled";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Send, FileText, AlertTriangle } from "lucide-react";
+import { Send } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -17,54 +16,34 @@ export default function Guidelines() {
     <Layout>
       <PageHero eyebrow="For authors" title="Author guidelines" lead="Instructions for preparing and submitting your manuscript" />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-        <div className="space-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div className="space-y-8 max-w-3xl">
 
           {/* Quick reference */}
-          <Card className="bg-muted/60 border-border">
-            <CardContent className="p-5">
-              <h2 className="font-semibold text-sm mb-3 flex items-center gap-2">
-                <FileText className="h-4 w-4 text-muted-foreground" />
-                Quick reference
-              </h2>
-              <div className="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Manuscript format</span>
-                  <span className="font-medium">MS Word (.doc/.docx)</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Reference style</span>
-                  <span className="font-medium">Vancouver</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Font</span>
-                  <span className="font-medium">Times New Roman, 12pt</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Line spacing</span>
-                  <span className="font-medium">Double</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Abstract limit</span>
-                  <span className="font-medium">250 words (structured)</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Keywords</span>
-                  <span className="font-medium">3–6 (MeSH terms)</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <section aria-labelledby="quick-ref-title">
+            <h2 id="quick-ref-title" className="pm-h2 mb-4">Quick reference</h2>
+            <Facts
+              rows={[
+                ["Manuscript format", "MS Word (.doc/.docx)"],
+                ["Reference style", "Vancouver"],
+                ["Font", "Times New Roman, 12pt"],
+                ["Line spacing", "Double"],
+                ["Abstract limit", "250 words (structured)"],
+                ["Keywords", "3–6 (MeSH terms)"],
+              ]}
+            />
+          </section>
 
-          <Accordion type="multiple" defaultValue={["manuscript-prep"]} className="space-y-3">
-            
-            <AccordionItem value="manuscript-prep" className="border rounded-lg px-4">
-              <AccordionTrigger className="text-base font-semibold py-4">
+          <h2 className="pm-h2 !mt-12">Requirements by topic</h2>
+
+          <Accordion type="multiple" defaultValue={["manuscript-prep"]} className="border-t">
+            <AccordionItem value="manuscript-prep" className="border-b rounded-none px-0">
+              <AccordionTrigger className="pm-h3 py-4">
                 Manuscript preparation
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
-                  <h4 className="text-foreground font-semibold text-sm">General format</h4>
+                  <h4 className="pm-h3 text-foreground">General format</h4>
                   <ul>
                     <li>Manuscripts should be prepared in MS Word format (.doc or .docx)</li>
                     <li>Use Times New Roman, 12-point font throughout</li>
@@ -73,7 +52,7 @@ export default function Guidelines() {
                     <li>Line numbers should be included for review purposes</li>
                   </ul>
 
-                  <h4 className="text-foreground font-semibold text-sm">Title page (separate file)</h4>
+                  <h4 className="pm-h3 text-foreground">Title page (separate file)</h4>
                   <ul>
                     <li>Full title of the manuscript (concise and informative)</li>
                     <li>Running title (not exceeding 50 characters)</li>
@@ -85,7 +64,7 @@ export default function Guidelines() {
                     <li>Number of tables, figures, and supplementary files</li>
                   </ul>
 
-                  <h4 className="text-foreground font-semibold text-sm">Abstract</h4>
+                  <h4 className="pm-h3 text-foreground">Abstract</h4>
                   <ul>
                     <li><strong>Original research:</strong> Structured abstract (Background, Methods, Results, Conclusion) — max 250 words</li>
                     <li><strong>Case reports:</strong> Unstructured abstract — max 150 words</li>
@@ -96,8 +75,8 @@ export default function Guidelines() {
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="article-types" className="border rounded-lg px-4">
-              <AccordionTrigger className="text-base font-semibold py-4">
+            <AccordionItem value="article-types" className="border-b rounded-none px-0">
+              <AccordionTrigger className="pm-h3 py-4">
                 Article types & word limits
               </AccordionTrigger>
               <AccordionContent className="pb-4">
@@ -154,8 +133,8 @@ export default function Guidelines() {
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="structure" className="border rounded-lg px-4">
-              <AccordionTrigger className="text-base font-semibold py-4">
+            <AccordionItem value="structure" className="border-b rounded-none px-0">
+              <AccordionTrigger className="pm-h3 py-4">
                 Manuscript structure (IMRAD)
               </AccordionTrigger>
               <AccordionContent className="pb-4">
@@ -173,8 +152,8 @@ export default function Guidelines() {
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="summaries" className="border rounded-lg px-4">
-              <AccordionTrigger className="text-base font-semibold py-4">
+            <AccordionItem value="summaries" className="border-b rounded-none px-0">
+              <AccordionTrigger className="pm-h3 py-4">
                 Key Points, plain-language summary, translations and equity statement
               </AccordionTrigger>
               <AccordionContent className="pb-4">
@@ -192,56 +171,53 @@ export default function Guidelines() {
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="references" className="border rounded-lg px-4">
-              <AccordionTrigger className="text-base font-semibold py-4">
+            <AccordionItem value="references" className="border-b rounded-none px-0">
+              <AccordionTrigger className="pm-h3 py-4">
                 References (Vancouver style)
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
                   <p>References must follow the <strong>Vancouver style</strong> (ICMJE recommendations).</p>
                   
-                  <h4 className="text-foreground font-semibold text-sm">In-text Citations</h4>
+                  <h4 className="pm-h3 text-foreground">In-text Citations</h4>
                   <p>Use superscript Arabic numerals in the order of appearance. Example: "...as reported previously.<sup>1,3–5</sup>"</p>
                   <p>Preferred format: Author et al. (Year)[Reference number] — e.g., "Smith et al. (2023)[4] reported..."</p>
 
-                  <h4 className="text-foreground font-semibold text-sm">Reference list examples</h4>
+                  <h4 className="pm-h3 text-foreground">Reference list examples</h4>
                   <p><strong>Journal article:</strong></p>
-                  <p className="bg-muted/50 p-2 rounded text-xs font-mono">
+                  <p className="border-l pl-3 py-1 text-meta font-mono">
                     Sharma A, Patel B, Kumar C. Title of article. J Med Sci. 2024;15(2):123-130. doi:10.1234/jms.2024.001
                   </p>
                   <p><strong>Book:</strong></p>
-                  <p className="bg-muted/50 p-2 rounded text-xs font-mono">
+                  <p className="border-l pl-3 py-1 text-meta font-mono">
                     Park K. Park's Textbook of Preventive and Social Medicine. 26th ed. Jabalpur: Bhanot Publishers; 2021.
                   </p>
                   <p><strong>Web source:</strong></p>
-                  <p className="bg-muted/50 p-2 rounded text-xs font-mono">
+                  <p className="border-l pl-3 py-1 text-meta font-mono">
                     World Health Organization. Global Health Estimates. Available from: https://www.who.int/data. Accessed March 15, 2026.
                   </p>
 
-                  <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-md p-3 mt-3">
-                    <p className="flex items-start gap-2 text-sm">
-                      <AlertTriangle className="h-4 w-4 text-yellow-600 shrink-0 mt-0.5" />
-                      <span>All references must be verifiable and authentic. The editorial team performs reference validation. Fabricated references will lead to manuscript rejection.</span>
-                    </p>
-                  </div>
+                  <p className="border-t pt-3 mt-3 text-sm text-foreground">
+                    All references must be verifiable and authentic. The editorial team performs reference validation. Fabricated references will lead to manuscript rejection.
+                  </p>
                 </div>
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="figures" className="border rounded-lg px-4">
-              <AccordionTrigger className="text-base font-semibold py-4">
+            <AccordionItem value="figures" className="border-b rounded-none px-0">
+              <AccordionTrigger className="pm-h3 py-4">
                 Tables, figures & supplementary material
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
-                  <h4 className="text-foreground font-semibold text-sm">Tables</h4>
+                  <h4 className="pm-h3 text-foreground">Tables</h4>
                   <ul>
                     <li>Submit as editable Word tables (not images)</li>
                     <li>Number consecutively (Table 1, Table 2, etc.)</li>
                     <li>Each table should have a brief, descriptive title</li>
                     <li>Use footnotes for abbreviations and symbols</li>
                   </ul>
-                  <h4 className="text-foreground font-semibold text-sm">Figures</h4>
+                  <h4 className="pm-h3 text-foreground">Figures</h4>
                   <ul>
                     <li>Minimum resolution: 300 dpi</li>
                     <li>Accepted formats: TIFF, JPEG, PNG, EPS</li>
@@ -253,8 +229,8 @@ export default function Guidelines() {
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="ethics-req" className="border rounded-lg px-4">
-              <AccordionTrigger className="text-base font-semibold py-4">
+            <AccordionItem value="ethics-req" className="border-b rounded-none px-0">
+              <AccordionTrigger className="pm-h3 py-4">
                 Ethical requirements
               </AccordionTrigger>
               <AccordionContent className="pb-4">
@@ -272,8 +248,8 @@ export default function Guidelines() {
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="submission-process" className="border rounded-lg px-4">
-              <AccordionTrigger className="text-base font-semibold py-4">
+            <AccordionItem value="submission-process" className="border-b rounded-none px-0">
+              <AccordionTrigger className="pm-h3 py-4">
                 Submission process
               </AccordionTrigger>
               <AccordionContent className="pb-4">
@@ -293,13 +269,13 @@ export default function Guidelines() {
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="fees" className="border rounded-lg px-4">
-              <AccordionTrigger className="text-base font-semibold py-4">
+            <AccordionItem value="fees" className="border-b rounded-none px-0">
+              <AccordionTrigger className="pm-h3 py-4">
                 Publication fees
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground space-y-3">
-                  <p>Project Medicine charges an Article Processing Charge (APC), payable only after acceptance, to cover peer review management, copyediting, typesetting, DOI registration and hosting. Full details are on the <Link href="/fees" className="text-primary underline">Fees & waivers</Link> page.</p>
+                  <p>Project Medicine charges an Article Processing Charge (APC), payable only after acceptance, to cover peer review management, copyediting, typesetting, DOI registration and hosting. Full details are on the <Link href="/fees" className="pm-link">Fees & waivers</Link> page.</p>
                   <table className="text-sm">
                     <thead>
                       <tr className="border-b">
@@ -322,16 +298,16 @@ export default function Guidelines() {
                       </tr>
                     </tbody>
                   </table>
-                  <p className="text-xs">Fees are charged only after acceptance, never at submission. No submission fee is charged.</p>
+                  <p className="text-meta">Fees are charged only after acceptance, never at submission. No submission fee is charged.</p>
                 </div>
               </AccordionContent>
             </AccordionItem>
           </Accordion>
 
           {/* CTA */}
-          <div className="text-center pt-6">
-            <Button asChild size="lg" className="gap-2">
-              <Link href="/submit"><Send className="h-4 w-4" aria-hidden="true" /> Submit your manuscript</Link>
+          <div className="pt-6">
+            <Button asChild size="lg" variant="submit" className="gap-2">
+              <Link href="/submit">Submit your manuscript</Link>
             </Button>
           </div>
         </div>

@@ -12,7 +12,7 @@ export function Field({ label, required, help, children, htmlFor }: { label: str
         {required && <span className="sr-only"> (required)</span>}
       </Label>
       {children}
-      {help && <p className="text-xs text-muted-foreground leading-relaxed">{help}</p>}
+      {help && <p className="text-meta text-muted-foreground leading-relaxed">{help}</p>}
     </div>
   );
 }
@@ -29,7 +29,7 @@ export function Choice<T extends string>({ name, value, onChange, options, colum
       <div className={`grid gap-2 ${cols}`}>
         {options.map((o) => (
           <label key={o.value}
-            className={`flex gap-3 items-start rounded-lg border p-3 cursor-pointer transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring ${value === o.value ? "border-primary bg-muted/60" : "hover:border-foreground/40"}`}>
+            className={`flex gap-3 items-start rounded-lg border p-3 cursor-pointer transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring ${value === o.value ? "border-foreground bg-muted/60" : "hover:border-foreground/40"}`}>
             <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="mt-1 accent-[hsl(var(--primary))]" />
             <span>
               <span className="block text-sm font-medium">{o.label}</span>
@@ -61,9 +61,9 @@ export function FileInput({ slot, files, onChange }: { slot: FileSlot; files: Fi
             {slot.label}
             {slot.required ? <span className="text-destructive" aria-hidden="true"> *</span> : <span className="text-muted-foreground font-normal"> (optional)</span>}
           </p>
-          <p className="text-xs text-muted-foreground mt-0.5 max-w-prose">{slot.help}</p>
+          <p className="text-meta text-muted-foreground mt-0.5 max-w-prose">{slot.help}</p>
         </div>
-        <label htmlFor={id} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm cursor-pointer hover:bg-muted has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
+        <label htmlFor={id} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-ui cursor-pointer hover:bg-muted has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
           <Upload className="h-4 w-4" aria-hidden="true" /> {files.length && !slot.multiple ? "Replace" : "Choose file"}
           <input id={id} type="file" className="sr-only" accept={slot.accept === "*" ? undefined : slot.accept} multiple={slot.multiple}
             aria-label={`${slot.label}${slot.required ? " (required)" : ""}`} onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
@@ -75,7 +75,7 @@ export function FileInput({ slot, files, onChange }: { slot: FileSlot; files: Fi
             <li key={`${f.name}-${i}`} className="flex items-center gap-2 text-sm">
               <FileText className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
               <span className="truncate">{f.name}</span>
-              <span className="text-xs text-muted-foreground shrink-0">{(f.size / MB).toFixed(1)} MB</span>
+              <span className="text-meta text-muted-foreground shrink-0">{(f.size / MB).toFixed(1)} MB</span>
               <button type="button" onClick={() => onChange(files.filter((_, j) => j !== i))}
                 className="ml-auto p-1 rounded hover:bg-muted" aria-label={`Remove ${f.name}`}>
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -91,7 +91,7 @@ export function FileInput({ slot, files, onChange }: { slot: FileSlot; files: Fi
 
 export function Note({ tone = "info", children }: { tone?: "info" | "warn"; children: ReactNode }) {
   return (
-    <div className={`rounded-lg border px-4 py-3 text-sm leading-relaxed ${tone === "warn" ? "border-amber-300 bg-amber-50 text-amber-950 dark:bg-amber-950/30 dark:text-amber-100 dark:border-amber-800" : "bg-muted/50"}`}>
+    <div className={`rounded-lg border px-4 py-3 text-sm leading-relaxed ${tone === "warn" ? "border-l-2 border-foreground bg-muted text-foreground rounded-none" : "bg-muted/50"}`}>
       {children}
     </div>
   );

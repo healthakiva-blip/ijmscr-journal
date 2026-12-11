@@ -1,7 +1,7 @@
 import Seam from "@/components/motion/Seam";
 import { Link, useLocation } from "wouter";
 import { useState, useEffect, type ComponentType } from "react";
-import { Menu, X, Sun, Moon, Search, ChevronDown, Send } from "lucide-react";
+import { Menu, X, Sun, Moon, Search, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
@@ -15,7 +15,7 @@ type NavGroup = { label: string; items: NavLink[] };
 const NAV: Array<NavLink | NavGroup> = [
   { label: "Articles", href: "/articles" },
   {
-    label: "For Authors",
+    label: "For authors",
     items: [
       { label: "Submit a manuscript", href: "/submit", desc: "Online submission in about 10 minutes" },
       { label: "Track a manuscript", href: "/track", desc: "Check the status of your submission" },
@@ -46,8 +46,8 @@ export function LogoMark({ className = "h-[18px] w-[18px]" }: { className?: stri
 function Wordmark() {
   return (
     <div className="leading-none">
-      <div className="font-serif text-[19px] font-medium tracking-[-0.01em] text-foreground">{JOURNAL.shortName}</div>
-      <div className="text-[12px] text-muted-foreground mt-1 hidden sm:block">{JOURNAL.subtitle}</div>
+      <div className="font-serif text-xl font-medium tracking-[-0.01em] text-foreground">{JOURNAL.shortName}</div>
+      <div className="text-xs text-muted-foreground mt-1 hidden sm:block">{JOURNAL.subtitle}</div>
     </div>
   );
 }
@@ -161,7 +161,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               className="h-9 gap-2 px-2.5 lg:pr-1.5 lg:border lg:bg-card text-muted-foreground">
               <Search className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only lg:not-sr-only text-xs">Search</span>
-              <kbd className="hidden lg:inline-block w-[3.25rem] h-5 leading-4 text-center pm-mono text-[10px] rounded border bg-background px-1.5 py-0.5" aria-hidden="true">{isMac === null ? "" : isMac ? "⌘ K" : "Ctrl K"}</kbd>
+              <kbd className="hidden lg:inline-block w-[3.25rem] h-5 leading-4 text-center pm-mono text-xs rounded border bg-background px-1.5 py-0.5" aria-hidden="true">{isMac === null ? "" : isMac ? "⌘ K" : "Ctrl K"}</kbd>
             </Button>
             <Button
               variant="ghost"
@@ -172,7 +172,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             >
               {isDark ? <Sun className="h-4 w-4" strokeWidth={1.5} /> : <Moon className="h-4 w-4" strokeWidth={1.5} />}
             </Button>
-            <Button asChild size="sm" className="hidden sm:flex gap-1.5 ml-1" data-testid="button-submit-nav">
+            {/* On Home the hero carries the red Submit; the header one steps back to an outline so red appears once per screen */}
+            <Button asChild size="sm" variant={location === "/" ? "outline" : "submit"} className="hidden sm:flex gap-1.5 ml-1" data-testid="button-submit-nav">
               <Link href="/submit">Submit</Link>
             </Button>
             <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close menu" : "Menu"} aria-expanded={mobileOpen} aria-controls="mobile-menu" data-testid="button-mobile-menu">
@@ -185,15 +186,23 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div id="mobile-menu" className="md:hidden border-t bg-background max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain"
             onKeyDown={(e) => { if (e.key === "Escape") setMobileOpen(false); }}>
             <nav aria-label="Main" className="max-w-7xl mx-auto px-4 py-3 flex flex-col">
-              {NAV.flatMap((item) => ("href" in item ? [item] : item.items)).map((l) => (
-                <Link key={l.href} href={l.href} aria-current={isActive(l.href) ? "page" : undefined}
-                  className={`flex items-center gap-2.5 px-3 py-2.5 text-sm rounded-md transition-colors duration-fast ${isActive(l.href) ? "text-foreground bg-muted" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
-                  {isActive(l.href) && <span className="pm-square h-1.5 w-1.5" aria-hidden="true" />}
-                  {l.label}
-                </Link>
-              ))}
-              <Button asChild className="mt-3 gap-2 sm:hidden">
-                <Link href="/submit"><Send className="h-4 w-4" aria-hidden="true" /> Submit a manuscript</Link>
+              {NAV.map((item, gi) => {
+                const links = "href" in item ? [item] : item.items;
+                return (
+                  <div key={item.label} className={gi > 0 ? "border-t mt-2 pt-2" : ""}>
+                    {!("href" in item) && <p className="text-meta text-muted-foreground pt-2 pb-1">{item.label}</p>}
+                    {links.map((l) => (
+                      <Link key={l.href} href={l.href} aria-current={isActive(l.href) ? "page" : undefined}
+                        className="flex items-center gap-2.5 min-h-11 text-base text-foreground">
+                        {isActive(l.href) && <span className="pm-square h-1.5 w-1.5" aria-hidden="true" />}
+                        {l.label}
+                      </Link>
+                    ))}
+                  </div>
+                );
+              })}
+              <Button asChild variant="submit" className="mt-3 sm:hidden">
+                <Link href="/submit">Submit a manuscript</Link>
               </Button>
             </nav>
           </div>
@@ -205,7 +214,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       <Seam from="page" to="colophon" />
       <footer className="bg-muted text-foreground">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-14 grid gap-x-6 gap-y-10 grid-cols-2 lg:grid-cols-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-0 pb-12 grid gap-x-6 gap-y-10 grid-cols-2 lg:grid-cols-12">
           <div className="col-span-2 lg:col-span-5 space-y-4">
             <div className="flex items-start gap-3">
               <LogoMark className="h-[18px] w-[18px] mt-px" />
@@ -231,10 +240,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           ))}
           <div className="col-span-2 lg:col-span-3">
             <div className="pm-eyebrow mb-3">Machine access</div>
-            <ul className="flex flex-wrap gap-x-5 lg:block lg:space-y-1 text-sm pm-mono">
-              <li><a href="/oai?verb=Identify" className="inline-block py-1 text-foreground/80 transition-colors duration-fast hover:text-foreground hover:underline">OAI-PMH</a></li>
-              <li><a href="/sitemap.xml" className="inline-block py-1 text-foreground/80 transition-colors duration-fast hover:text-foreground hover:underline">sitemap.xml</a></li>
-              <li><a href="/feed.xml" className="inline-block py-1 text-foreground/80 transition-colors duration-fast hover:text-foreground hover:underline">RSS feed</a></li>
+            <ul className="flex flex-wrap gap-x-5 lg:block lg:space-y-1 text-sm">
+              <li><a href="/oai?verb=Identify" className="inline-block py-1 text-foreground/80 transition-colors duration-fast hover:text-foreground hover:underline">OAI-PMH <span className="pm-mono text-xs">/oai</span></a></li>
+              <li><a href="/sitemap.xml" className="inline-block py-1 text-foreground/80 transition-colors duration-fast hover:text-foreground hover:underline">Sitemap <span className="pm-mono text-xs">/sitemap.xml</span></a></li>
+              <li><a href="/feed.xml" className="inline-block py-1 text-foreground/80 transition-colors duration-fast hover:text-foreground hover:underline">RSS feed <span className="pm-mono text-xs">/feed.xml</span></a></li>
             </ul>
           </div>
         </div>

@@ -1,20 +1,18 @@
 import { Link } from "wouter";
 import Layout from "@/components/Layout";
-import { Button } from "@/components/ui/button";
-import { Compass } from "lucide-react";
 
 export default function NotFound() {
   return (
     <Layout>
-      <div className="max-w-xl mx-auto px-4 py-28 text-center">
-        <div className="pm-mono text-sm text-primary mb-3">404</div>
-        <Compass className="h-10 w-10 text-muted-foreground mx-auto mb-4" />
-        <h1 className="font-serif text-3xl font-semibold mb-3">Page not found</h1>
-        <p className="text-muted-foreground mb-8">The page may have moved, or the link may be mistyped.</p>
-        <div className="flex justify-center gap-3">
-          <Button asChild><Link href="/">Home</Link></Button>
-          <Button asChild variant="outline"><Link href="/articles">Browse articles</Link></Button>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+        <p className="pm-mono text-meta text-muted-foreground mb-4">404</p>
+        <h1 className="pm-display text-[2.5rem] sm:text-5xl mb-4">Page not found</h1>
+        <p className="text-muted-foreground mb-8 max-w-xl">The page may have moved, or the link may be mistyped.</p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-1 text-ui">
+          <li><Link href="/" className="pm-link inline-block py-2">Home</Link></li>
+          <li><Link href="/articles" className="pm-link inline-block py-2">Articles</Link></li>
+          <li><Link href="/contact" className="pm-link inline-block py-2">Contact</Link></li>
+        </ul>
       </div>
     </Layout>
   );

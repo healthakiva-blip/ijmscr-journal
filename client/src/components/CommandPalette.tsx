@@ -53,13 +53,13 @@ export default function CommandPalette({ open, onOpenChange, isDark, onToggleThe
       <CommandInput placeholder="Search articles, authors, pages…" value={q} onValueChange={setQ} />
       <CommandList className="max-h-[60vh]">
         {!articles.length && !pages.length && !showTheme && <div className="py-6 text-center text-sm">
-          No match. <button type="button" className="text-primary underline underline-offset-4" onClick={() => go(`/articles?q=${encodeURIComponent(q)}`)}>Search all articles for “{q}”</button>
+          No match. <button type="button" className="pm-link" onClick={() => go(`/articles?q=${encodeURIComponent(q)}`)}>Search all articles for “{q}”</button>
         </div>}
         {articles.length > 0 && (
           <CommandGroup heading="Articles">
             {articles.map((a) => (
               <CommandItem key={a.slug} value={`article ${a.title} ${a.authors.join(" ")} ${a.keywords.join(" ")}`} onSelect={() => go(`/articles/${a.slug}`)}>
-                <FileText className="text-primary" aria-hidden="true" />
+                <FileText className="text-muted-foreground" aria-hidden="true" />
                 <div className="min-w-0">
                   <div className="truncate">{a.title}</div>
                   <div className="text-xs text-muted-foreground truncate">{a.specialty} · {a.authors.slice(0, 3).join(", ")}{a.authors.length > 3 ? " et al." : ""}</div>

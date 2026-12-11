@@ -6,7 +6,6 @@ import AlertsSignup from "@/components/AlertsSignup";
 import { Button } from "@/components/ui/button";
 import { ARTICLES, SPECIALTIES } from "@/lib/content";
 import { JOURNAL, ARTICLE_TYPES } from "@shared/journal";
-import GlobeScene from "@/components/vfx/GlobeScene";
 import ImagingLab from "@/components/ImagingLab";
 import VolumeCover from "@/components/art/VolumeCover";
 import Count from "@/components/motion/Count";
@@ -34,12 +33,6 @@ const FACTS: Array<{ term: string; value: string; amount?: number }> = [
   { term: "Partner institutions", value: usd(JOURNAL.fees.partnerInstitution), amount: JOURNAL.fees.partnerInstitution },
   { term: "Peer review", value: "Double-blind" },
   { term: "Licence", value: JOURNAL.license.name },
-];
-
-const REACH = [
-  { term: "Open to authors worldwide", body: "Submissions are accepted from every country and every specialty." },
-  { term: "Fair fees", body: "Waivers follow the World Bank income classification.", link: { href: "/fees", label: "See fees" } },
-  { term: "Publisher", body: `${JOURNAL.publisher}, ${JOURNAL.publisherLocation}, the one point marked in red on the globe.` },
 ];
 
 const DISCOVERY = [
@@ -76,7 +69,7 @@ function Opening({ label, title, id, children }: { label: string; title: string;
   return (
     <div className="mb-10">
       <p className="pm-eyebrow pm-rule-label mb-5">{label}</p>
-      <h2 id={id} className="font-serif text-[2rem] sm:text-[2.5rem] leading-[1.1] tracking-[-0.018em] max-w-3xl">{title}</h2>
+      <h2 id={id} className="pm-h2 max-w-3xl">{title}</h2>
       {children && <div className="mt-4 text-muted-foreground text-lg leading-relaxed max-w-2xl">{children}</div>}
     </div>
   );
@@ -120,25 +113,26 @@ export default function Home() {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search articles, authors, keywords"
-                className="flex-1 min-w-0 bg-transparent text-[15px] outline-none py-2 placeholder:text-muted-foreground"
+                className="flex-1 min-w-0 bg-transparent text-ui outline-none py-2 placeholder:text-muted-foreground"
                 data-testid="input-hero-search"
               />
               <Button type="submit" size="sm" variant="secondary">Search</Button>
             </form>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Button asChild size="lg" className="h-12 px-6 text-[15px]" data-testid="button-submit-hero">
+              <Button asChild size="lg" variant="submit" className="h-12 px-6 text-ui" data-testid="button-submit-hero">
                 <Link href="/submit">Submit a manuscript</Link>
               </Button>
-              <Link href="/guidelines" className="group inline-flex items-center gap-2 py-2 text-[15px] text-foreground underline-offset-4 hover:underline">
+              <Link href="/guidelines" className="group inline-flex items-center gap-2 py-2 text-ui text-foreground underline-offset-4 hover:underline">
                 Author guidelines <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
           <div className="lg:col-span-5 lg:justify-self-end w-full max-w-[400px] mx-auto lg:mx-0">
-            <Link href="/articles" className="block" aria-label={`Volume ${currentVolume}: browse its articles`}>
-              <VolumeCover volume={currentVolume} year={JOURNAL.firstYear + currentVolume - 1} />
+            <Link href="/articles" className="block">
+              <span className="sr-only">Volume {currentVolume}, {JOURNAL.firstYear + currentVolume - 1}: browse its articles</span>
+              <VolumeCover decorative volume={currentVolume} year={JOURNAL.firstYear + currentVolume - 1} />
             </Link>
             <p className="mt-5 text-sm text-muted-foreground">
               Volume {currentVolume} is published continuously: each article goes online as soon as it is ready.
@@ -153,7 +147,7 @@ export default function Home() {
           <dl data-stats className="grid grid-cols-2 md:grid-cols-5 border-y md:divide-x">
             {FACTS.map((f, i) => (
               <div key={f.term} className={`py-5 md:px-6 md:first:pl-0 ${i % 2 === 1 ? "max-md:pl-5 max-md:border-l" : ""} ${i < FACTS.length - 1 ? "max-md:border-b" : ""} ${i === FACTS.length - 1 && FACTS.length % 2 === 1 ? "max-md:col-span-2" : ""}`}>
-                <dt className="text-[13px] text-muted-foreground">{f.term}</dt>
+                <dt className="text-meta text-muted-foreground">{f.term}</dt>
                 <dd className="font-serif text-[1.75rem] leading-tight mt-1.5 tabular-nums">
                   {f.amount !== undefined ? <Count value={f.amount} prefix="US$" /> : f.value}
                 </dd>
@@ -162,13 +156,13 @@ export default function Home() {
           </dl>
           <p className="mt-4 text-sm text-muted-foreground">
             The publication fee is charged only after acceptance; waivers follow the World Bank income classification.{" "}
-            <Link href="/fees" className="text-foreground underline underline-offset-4 hover:text-primary">Fees and waivers</Link>
+            <Link href="/fees" className="pm-link">Fees and waivers</Link>
           </p>
         </div>
       </section>
 
       {/* ── How publication works ───────────────────────────── */}
-      <section className="pb-24">
+      <section className="pb-16 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h2 className="pm-eyebrow pm-rule-label mb-10">From submission to publication</h2>
           <div data-draw className="relative">
@@ -177,7 +171,7 @@ export default function Home() {
             <span aria-hidden="true" className="pm-connector-v sm:hidden absolute left-[5px] top-2 bottom-10 w-px bg-foreground/35" />
             <ol className="relative grid sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-0">
               {PIPELINE.map((p, i) => (
-                <li key={p.step} className={`flex gap-5 sm:block lg:pr-8 ${i === 0 ? "" : ""}`}>
+                <li key={p.step} className="flex gap-5 sm:block lg:pr-8">
                   <span className="pm-node relative z-10 mt-0.5 sm:mt-0 block h-[11px] w-[11px] shrink-0 rounded-full bg-foreground ring-4 ring-background" aria-hidden="true" />
                   <div className="pm-step min-w-0 sm:mt-6">
                     <div className="pm-mono text-xs text-muted-foreground">{p.step}</div>
@@ -193,7 +187,7 @@ export default function Home() {
 
       {/* ── Editor's picks ──────────────────────────────────── */}
       {featured.length > 0 && (
-        <section className="pb-24">
+        <section className="pb-16 sm:pb-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <Opening label="Editor's picks" title="Highlighted research" />
             <div className="grid md:grid-cols-3 gap-6">{featured.map((a) => <ArticleCard key={a.slug} article={a} />)}</div>
@@ -202,7 +196,7 @@ export default function Home() {
       )}
 
       {/* ── Contents: latest articles ───────────────────────── */}
-      <section className="pb-24">
+      <section className="pb-16 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-end justify-between gap-6 [&>div:first-child]:flex-1">
             <Opening label="Latest" title={ARTICLES.length > 0 ? "New articles" : "The first articles are in peer review now"} />
@@ -219,7 +213,7 @@ export default function Home() {
                 <li key={a.slug} data-reveal>
                   <Link href={`/articles/${a.slug}`} className="group grid grid-cols-[minmax(0,1fr)_auto] gap-x-8 gap-y-2 py-7 sm:grid-cols-[minmax(0,1fr)_200px]" data-testid={`card-article-${a.slug}`}>
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-x-2 text-[13px] text-muted-foreground">
+                      <div className="flex flex-wrap items-center gap-x-2 text-meta text-muted-foreground">
                         <TypePill type={a.articleType} /><span aria-hidden="true">·</span><span>{a.specialty}</span><span aria-hidden="true">·</span><span>{fmtDate(a.published)}</span>
                       </div>
                       <h3 className="font-serif text-[1.5rem] leading-snug mt-2 max-w-3xl decoration-1 underline-offset-[5px] group-hover:underline">{a.title}</h3>
@@ -249,9 +243,9 @@ export default function Home() {
       </section>
 
       {/* ── Index of specialties ────────────────────────────── */}
-      <section className="pb-24">
+      <section className="pb-16 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <Opening label="Scope" title="Every specialty, one journal">
+          <Opening label="Scope" title="Specialties">
             From primary care to super-specialty surgery. Browse by field or submit work from any discipline not listed here.
           </Opening>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 border-t">
@@ -260,7 +254,7 @@ export default function Home() {
               return (
                 <li key={s.name} className="border-b">
                   <Link href={`/articles?specialty=${encodeURIComponent(s.name)}`}
-                    className="group flex items-baseline gap-3 py-3.5 text-[15px] !no-underline">
+                    className="group flex items-baseline gap-3 py-3.5 text-ui !no-underline">
                     <span className="underline-offset-4 decoration-1 group-hover:underline">{s.name}</span>
                     {n > 0 && <>
                       <span className="pm-leader" aria-hidden="true" />
@@ -274,39 +268,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Global reach: the globe drawn in ink ────────────── */}
-      <section className="pb-24" aria-labelledby="global-title">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <Opening label="Global health" title="Written anywhere, read everywhere" id="global-title">
-              Clinicians in any country can submit, and every published article is free to read, download and reuse
-              under {JOURNAL.license.name}, with no login and no paywall.
-            </Opening>
-            <dl className="border-t pm-ruled max-w-xl">
-              {REACH.map((r) => (
-                <div key={r.term} className="py-4 grid sm:grid-cols-[12rem_minmax(0,1fr)] gap-x-6 gap-y-1" data-reveal>
-                  <dt className="text-sm font-medium">{r.term}</dt>
-                  <dd className="text-sm text-muted-foreground">
-                    {r.body}{r.link && <> <Link href={r.link.href} className="text-foreground underline underline-offset-4 hover:text-primary">{r.link.label}</Link></>}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <figure className="mx-auto w-full max-w-[520px]">
-            <GlobeScene className="w-full" />
-            <figcaption className="mt-3 text-center text-xs text-muted-foreground">Drag to turn the globe</figcaption>
-          </figure>
-        </div>
-      </section>
-
       {/* ── Imaging: the one dark instrument ────────────────── */}
-      <section className="pb-24" aria-labelledby="imaging-title">
+      <section className="pb-16 sm:pb-24" aria-labelledby="imaging-title">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4">
-            <Opening label="Imaging, in the browser" title="Figures you can turn over in your hands" id="imaging-title">
-              Imaging deserves more than a flat thumbnail. This viewer renders a real MRI volume on your graphics card:
-              spin it, slice through it and change the colour map.
+            <Opening label="In the browser" title="Imaging" id="imaging-title">
+              A real MRI volume you can rotate and slice in the browser. The data is a population average, not patient data.
             </Opening>
             <p className="text-xs text-muted-foreground leading-relaxed -mt-4">
               Volume: MNI ICBM152 2009 template, an average of 152 healthy adult brains (© 1993–2009 Louis Collins,
@@ -320,36 +287,34 @@ export default function Home() {
       </section>
 
       {/* ── Infrastructure ──────────────────────────────────── */}
-      <section className="pb-24">
+      <section className="pb-16 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7">
-            <Opening label="Infrastructure" title="Built so your work gets found">
-              Publishing is only half the job. Each article ships with the machine-readable metadata that search engines,
+            <Opening label="Infrastructure" title="Discovery and indexing">
+              Each article ships with the machine-readable metadata that search engines,
               citation databases and indexers rely on.
             </Opening>
             <div className="grid sm:grid-cols-2 gap-x-10">
               {DISCOVERY.map((d) => (
                 <div key={d.title} className="border-t py-5" data-reveal>
-                  <h3 className="text-[15px] font-medium mb-1.5">{d.title}</h3>
+                  <h3 className="pm-h3 mb-1.5">{d.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{d.body}</p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="lg:col-span-5 lg:pt-[6.5rem]" data-reveal>
-            <div className="rounded-xl border bg-card p-6">
-              <h3 className="font-serif text-xl mb-1">Machine access</h3>
-              <p className="text-sm text-muted-foreground mb-4">Open endpoints that indexers and reference managers can read directly.</p>
-              <ul className="divide-y text-sm">
-                {MACHINE.map((m) => <CopyEndpoint key={m.href} {...m} />)}
-              </ul>
-            </div>
+          <div className="lg:col-span-5" data-reveal>
+            <h3 className="font-serif text-xl mb-1">Machine access</h3>
+            <p className="text-sm text-muted-foreground mb-4">Open endpoints that indexers and reference managers can read directly.</p>
+            <ul className="border-y pm-ruled text-sm">
+              {MACHINE.map((m) => <CopyEndpoint key={m.href} {...m} />)}
+            </ul>
           </div>
         </div>
       </section>
 
       {/* ── Indexing roadmap ────────────────────────────────── */}
-      <section className="pb-24">
+      <section className="pb-16 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
             <Opening label="Transparency" title="Indexing roadmap">
@@ -357,13 +322,13 @@ export default function Home() {
               has actually accepted the journal.
             </Opening>
           </div>
-          <div data-wipe className="lg:col-span-7 lg:pt-[6.5rem] border-y pm-ruled">
+          <div data-wipe className="lg:col-span-7 border-y pm-ruled">
             {ROADMAP.map((r) => {
               const s = STATUS[r.status];
               return (
                 <div key={r.name} data-wipe-item className="flex items-baseline gap-4 py-4">
                   <div className="flex-1 min-w-0">
-                    <div className="text-[15px]">{r.name}</div>
+                    <div className="text-ui">{r.name}</div>
                     <div className="text-sm text-muted-foreground mt-0.5">{r.when}</div>
                   </div>
                   <span className={`pm-wipe items-center gap-2 text-sm ${s.text}`}>
@@ -377,7 +342,7 @@ export default function Home() {
       </section>
 
       {/* ── Article types ───────────────────────────────────── */}
-      <section className="pb-20">
+      <section className="pb-16 sm:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h2 className="pm-eyebrow pm-rule-label mb-6">We publish</h2>
           <ul className="flex flex-wrap gap-x-2 gap-y-2 font-serif text-xl sm:text-2xl leading-relaxed max-w-5xl">
@@ -397,11 +362,11 @@ export default function Home() {
       </section>
 
       {/* ── Join ────────────────────────────────────────────── */}
-      <section className="pb-24">
+      <section className="pb-16 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="rounded-2xl border bg-card p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-end">
+          <div className="border-t pt-10 grid lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
-              <h2 className="font-serif text-[2rem] sm:text-[2.5rem] leading-[1.1] tracking-[-0.018em] mb-4">Help build a journal the world can rely on</h2>
+              <h2 className="pm-h2 mb-4">Editors and reviewers</h2>
               <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl">
                 We are recruiting section editors and peer reviewers in every specialty and region. Experienced
                 clinicians and researchers with an indexed publication record are invited to apply.

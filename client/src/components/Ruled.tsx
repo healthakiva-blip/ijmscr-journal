@@ -16,9 +16,9 @@ export function Facts({ rows, mono = false, className = "" }: { rows: Array<[Rea
   return (
     <dl className={`border-y pm-ruled ${className}`}>
       {rows.map(([term, value], i) => (
-        <div key={i} className="grid grid-cols-[minmax(0,11rem)_minmax(0,1fr)] gap-x-6 py-3">
+        <div key={i} className="grid grid-cols-1 gap-y-0.5 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] gap-x-6 py-3">
           <dt className="text-meta text-muted-foreground">{term}</dt>
-          <dd className={mono ? "pm-mono text-meta" : "text-ui"}>{value}</dd>
+          <dd className={`pm-break min-w-0 ${mono ? "pm-mono text-meta" : "text-ui"}`}>{value}</dd>
         </div>
       ))}
     </dl>

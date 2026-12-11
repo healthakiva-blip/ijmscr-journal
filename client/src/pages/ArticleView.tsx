@@ -10,7 +10,7 @@ import { useMetrics, recordMetric } from "@/lib/metrics";
 import { JOURNAL } from "@shared/journal";
 import {
   type ArticlePage, citeAPA, citeBibtex, citeRIS, citeVancouver, doiUrl, fullName, pdfPath,
-  articleUrl, splitAbstract, publishedYear, affName, referenceLinks,
+  articleUrl, publishedYear, affName, referenceLinks,
 } from "@shared/articles";
 import {
   Download, Quote, Share2, Copy, Check, Mail, Linkedin, MessageCircle, Twitter, FileQuestion, ArrowLeft, AlertTriangle, Printer, Eye, Info, Paperclip, History, ExternalLink,
@@ -18,9 +18,9 @@ import {
 
 function OrcidIcon({ size = 14 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="12" fill="#A6CE39" />
-      <text x="12" y="16.3" textAnchor="middle" fill="white" fontSize="9.5" fontFamily="Arial" fontWeight="bold">iD</text>
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="text-muted-foreground">
+      <circle cx="12" cy="12" r="12" fill="currentColor" />
+      <text x="12" y="16.3" textAnchor="middle" fill="hsl(var(--background))" fontSize="9.5" fontFamily="Arial" fontWeight="bold">iD</text>
     </svg>
   );
 }
@@ -33,7 +33,7 @@ function CopyBlock({ label, text, mono }: { label: string; text: string; mono?: 
         <span className="pm-eyebrow text-muted-foreground">{label}</span>
         <Button variant="ghost" size="sm" className="h-7 px-2 text-xs gap-1"
           onClick={() => navigator.clipboard.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); })}>
-          {copied ? <><Check className="h-3 w-3 text-emerald-600" /> Copied</> : <><Copy className="h-3 w-3" /> Copy</>}
+          {copied ? <><Check className="h-3 w-3 text-foreground" /> Copied</> : <><Copy className="h-3 w-3" /> Copy</>}
         </Button>
       </div>
       <pre className={`text-xs p-3 rounded-lg bg-muted/60 border whitespace-pre-wrap break-words leading-relaxed ${mono ? "pm-mono" : "font-sans"}`}>{text}</pre>
@@ -87,7 +87,7 @@ function ShareRow({ article }: { article: ArticlePage }) {
       ))}
       <button aria-label="Copy link to this article" onClick={() => navigator.clipboard.writeText(url).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); })}
         className="h-9 w-9 grid place-items-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted">
-        {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Share2 className="h-4 w-4" />}
+        {copied ? <Check className="h-4 w-4 text-foreground" /> : <Share2 className="h-4 w-4" />}
       </button>
     </div>
   );
@@ -129,7 +129,7 @@ function Loading() {
   return (
     <Layout>
       <div className="h-64 border-b bg-card" />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-4 animate-pulse" aria-busy="true" aria-label="Loading article">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-4 animate-pulse" aria-busy="true" aria-label="Loading article">
         {[80, 95, 70, 90, 60].map((w, i) => <div key={i} className="h-4 rounded bg-muted" style={{ width: `${w}%` }} />)}
       </div>
     </Layout>
@@ -222,8 +222,8 @@ function ArticleBody({ article }: { article: ArticlePage }) {
       </Dialog>
 
       <section className="border-b">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-10">
-          <Link href="/articles" className="group text-sm text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 py-1 mb-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-10">
+          <Link href="/articles" className="group text-meta text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 py-1 mb-5">
             <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-fast group-hover:-translate-x-0.5" aria-hidden="true" /> All articles
           </Link>
           <div className="flex items-center gap-x-2 gap-y-1 mb-4 flex-wrap text-sm text-muted-foreground">
@@ -235,19 +235,19 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           <h1 className="font-serif text-3xl sm:text-[2.6rem] font-semibold leading-[1.15] text-foreground max-w-4xl" data-testid="title-article-view">
             {article.title}
           </h1>
-          <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[15px]" data-testid="authors-list-view">
+          <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-ui" data-testid="authors-list-view">
             {article.authors.map((au, i) => (
               <span key={i} className="inline-flex items-center gap-1.5">
                 <span className="font-medium">{fullName(au)}</span>
-                <sup className="text-muted-foreground text-[11px]">{au.affiliations.join(",")}</sup>
+                <sup className="text-muted-foreground text-xs">{au.affiliations.join(",")}</sup>
                 {au.corresponding && (
-                  <a href="#correspondence" className="inline-grid place-items-center h-6 w-6 -m-1 rounded-full text-primary hover:bg-muted" title="Corresponding author">
+                  <a href="#correspondence" className="inline-grid place-items-center h-6 w-6 -m-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted" title="Corresponding author">
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" /><span className="sr-only">Corresponding author</span>
                   </a>
                 )}
                 {au.orcid && (
                   <a href={`https://orcid.org/${au.orcid}`} target="_blank" rel="noopener noreferrer" title={`ORCID ${au.orcid}`}
-                    className="inline-grid place-items-center h-6 w-6 -m-1 rounded-full hover:bg-[#A6CE39]/15">
+                    className="inline-grid place-items-center h-6 w-6 -m-1 rounded-full hover:bg-muted">
                     <OrcidIcon /><span className="sr-only">ORCID iD of {fullName(au)} (opens in a new tab)</span>
                   </a>
                 )}
@@ -257,29 +257,29 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           <ol className="mt-3 space-y-0.5 text-sm text-muted-foreground">
             {article.affiliations.map((aff, i) => <li key={i}><sup>{i + 1}</sup> {affName(aff)}</li>)}
           </ol>
-          <div className="pm-mono text-xs text-muted-foreground mt-6 pt-4 border-t flex flex-wrap gap-x-5 gap-y-1.5">
+          <div className="pm-mono text-meta text-muted-foreground mt-6 pt-4 border-t flex flex-wrap gap-x-5 gap-y-1.5">
             <span>{JOURNAL.abbreviation}. {publishedYear(article)};{article.volume}{article.issue ? `(${article.issue})` : ""}:{article.elocator}</span>
-            {article.doi && <a href={doiUrl(article)} className="text-primary hover:underline">doi:{article.doi}</a>}
+            {article.doi && <a href={doiUrl(article)} className="pm-link">doi:{article.doi}</a>}
             <span>Published {fmtDate(article.dates.published)}</span>
           </div>
         </div>
       </section>
 
       {(article.status === "retracted" || article.notices?.length) && (
-        <div className="border-b bg-amber-50 dark:bg-amber-950/30">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 space-y-2 text-sm">
+        <div className="border-b border-l-4 border-l-foreground bg-muted">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-2 text-sm">
             {article.status === "retracted" && (
-              <p className="flex gap-2"><AlertTriangle className="h-4 w-4 text-destructive shrink-0 mt-0.5" /><span><strong>This article has been retracted.</strong> {article.retractionNote}</span></p>
+              <p className="flex gap-2"><AlertTriangle className="h-4 w-4 text-destructive shrink-0 mt-0.5" aria-hidden="true" /><span><strong>This article has been retracted.</strong> {article.retractionNote}</span></p>
             )}
             {article.notices?.map((n, i) => (
-              <p key={i} className="flex gap-2"><Info className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
-                <span><strong>{NOTICE_LABEL[n.type]} ({fmtDate(n.date)}):</strong> {n.text}{n.doi && <> <a className="text-primary underline" href={`https://doi.org/${n.doi}`}>doi:{n.doi}</a></>}</span></p>
+              <p key={i} className="flex gap-2"><Info className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" aria-hidden="true" />
+                <span><strong>{NOTICE_LABEL[n.type]} ({fmtDate(n.date)}):</strong> {n.text}{n.doi && <> <a className="pm-link" href={`https://doi.org/${n.doi}`}>doi:{n.doi}</a></>}</span></p>
             ))}
           </div>
         </div>
       )}
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid lg:grid-cols-[minmax(0,1fr)_280px] gap-12 xl:gap-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid lg:grid-cols-[minmax(0,1fr)_280px] gap-12 xl:gap-16">
         <article className="min-w-0 space-y-12">
           <KeyPointsBox article={article} />
 
@@ -306,8 +306,8 @@ function ArticleBody({ article }: { article: ArticlePage }) {
               <ul className="space-y-2">
                 {article.supplementary.map((s) => (
                   <li key={s.file}>
-                    <a className="inline-flex items-center gap-2 text-sm text-primary hover:underline" href={`/articles/${article.slug}/supplementary/${s.file}`}>
-                      <Paperclip className="h-4 w-4" /> {s.title} <span className="pm-mono text-xs text-muted-foreground">({s.file})</span>
+                    <a className="inline-flex items-center gap-2 text-ui pm-link" href={`/articles/${article.slug}/supplementary/${s.file}`}>
+                      <Paperclip className="h-4 w-4 text-muted-foreground" aria-hidden="true" /> {s.title} <span className="pm-mono text-xs text-muted-foreground">({s.file})</span>
                     </a>
                   </li>
                 ))}
@@ -318,7 +318,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           {hasDeclarations && (
             <section id="declarations" className="scroll-mt-24">
               <h2 className="font-serif text-2xl font-semibold mb-5">Declarations</h2>
-              <dl className="space-y-4 text-sm">
+              <dl className="space-y-4 text-ui">
                 {([
                   ["Ethics approval and consent", article.ethicsStatement],
                   ["Trial registration", article.trialRegistration],
@@ -340,25 +340,27 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           {article.references && article.references.length > 0 && (
             <section id="references" className="scroll-mt-24">
               <h2 className="font-serif text-2xl font-semibold mb-5">References</h2>
-              <ol className="space-y-3 text-sm text-foreground/85">
+              <ol className="space-y-3 text-ui text-foreground/85">
                 {article.references.map((r, i) => {
                   const l = referenceLinks(r);
                   return (
                     <li key={i} id={`ref-${i + 1}`} className="flex gap-3 scroll-mt-24 rounded -mx-2 px-2 py-1 transition-colors duration-med target:bg-muted">
-                      <span className="pm-mono text-xs text-muted-foreground w-6 shrink-0 text-right pt-0.5">{i + 1}.</span>
+                      <span className="pm-mono text-meta text-muted-foreground w-6 shrink-0 text-right pt-0.5">{i + 1}.</span>
                       <span className="pm-break min-w-0">
                         {r}
-                        <span className="flex flex-wrap gap-1.5 mt-1.5 text-xs">
+                        <span className="block mt-1 text-meta text-muted-foreground">
                           {[
                             l.doi ? ["DOI", `https://doi.org/${l.doi}`] : null,
                             ["PubMed", l.pubmed],
                             ["Google Scholar", l.scholar],
-                          ].filter((x): x is string[] => !!x).map(([label, href]) => (
-                            <a key={label} href={href} target="_blank" rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-primary !no-underline transition-colors duration-fast hover:bg-muted/60 hover:border-foreground/40">
-                              {label}<ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-                              <span className="sr-only"> for reference {i + 1} (opens in a new tab)</span>
-                            </a>
+                          ].filter((x): x is string[] => !!x).map(([label, href], j) => (
+                            <span key={label}>
+                              {j > 0 && <span aria-hidden="true"> · </span>}
+                              <a href={href} target="_blank" rel="noopener noreferrer" className="pm-link hover:text-foreground">
+                                {label}
+                                <span className="sr-only"> for reference {i + 1} (opens in a new tab)</span>
+                              </a>
+                            </span>
                           ))}
                         </span>
                       </span>
@@ -370,23 +372,23 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           )}
 
           <section id="history" className="scroll-mt-24">
-            <h2 className="font-serif text-2xl font-semibold mb-5 flex items-center gap-2"><History className="h-5 w-5 text-muted-foreground" /> Article history</h2>
+            <h2 className="font-serif text-2xl font-semibold mb-5 flex items-center gap-2"><History className="h-5 w-5 text-muted-foreground" aria-hidden="true" /> Article history</h2>
             <ol className="relative border-l ml-2 space-y-4">
               {[
                 ["Received", article.dates.received], ["Accepted", article.dates.accepted], ["Published", article.dates.published],
                 ...(article.notices ?? []).map((n) => [NOTICE_LABEL[n.type], n.date]),
               ].map(([k, d], i) => (
                 <li key={i} className="pl-5 relative">
-                  <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-primary" />
+                  <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-foreground" />
                   <span className="text-sm font-medium">{k}</span> <span className="pm-mono text-xs text-muted-foreground ml-2">{fmtDate(d)}</span>
                 </li>
               ))}
             </ol>
           </section>
 
-          <section className="rounded-xl border p-5 text-sm text-muted-foreground">
+          <section className="border-t pt-4 text-meta text-muted-foreground">
             © {publishedYear(article)} The Authors. This is an open-access article distributed under the{" "}
-            <a href={JOURNAL.license.url} className="text-primary hover:underline">{JOURNAL.license.name}</a> licence, which permits
+            <a href={JOURNAL.license.url} className="pm-link">{JOURNAL.license.name}</a> licence, which permits
             unrestricted use, distribution and reproduction in any medium, provided the original work is properly cited.
           </section>
 
@@ -400,7 +402,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
 
         <aside className="space-y-4 pm-no-print lg:h-full">
           {article.hasPdf !== false && (
-            <Button className="w-full gap-2" asChild data-testid="button-download-pdf-view">
+            <Button variant="outline" className="w-full gap-2" asChild data-testid="button-download-pdf-view">
               <a href={pdfPath(article)} onClick={() => recordMetric(article.slug, "download")}><Download className="h-4 w-4" /> Download PDF</a>
             </Button>
           )}
@@ -412,8 +414,8 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           <div className="rounded-lg border bg-card p-4">
             <div className="pm-eyebrow text-muted-foreground mb-3">Metrics</div>
             <div className="grid grid-cols-2 gap-3 text-center">
-              <div><div className="font-serif text-xl font-semibold">{metrics ? metrics.views.toLocaleString() : "—"}</div><div className="text-xs text-muted-foreground flex items-center justify-center gap-1"><Eye className="h-3 w-3" /> Views</div></div>
-              <div><div className="font-serif text-xl font-semibold">{metrics ? metrics.downloads.toLocaleString() : "—"}</div><div className="text-xs text-muted-foreground flex items-center justify-center gap-1"><Download className="h-3 w-3" /> Downloads</div></div>
+              <div><div className="font-serif text-xl font-semibold">{metrics ? metrics.views.toLocaleString() : "—"}</div><div className="text-xs text-muted-foreground flex items-center justify-center gap-1"><Eye className="h-3 w-3" aria-hidden="true" /> Views</div></div>
+              <div><div className="font-serif text-xl font-semibold">{metrics ? metrics.downloads.toLocaleString() : "—"}</div><div className="text-xs text-muted-foreground flex items-center justify-center gap-1"><Download className="h-3 w-3" aria-hidden="true" /> Downloads</div></div>
             </div>
             {article.doi && <div className="mt-4 pt-4 border-t"><AttentionBadges doi={article.doi} /></div>}
           </div>
@@ -424,7 +426,7 @@ function ArticleBody({ article }: { article: ArticlePage }) {
           </div>
 
 
-          <dl className="rounded-lg border bg-card p-4 text-sm space-y-2.5" data-testid="card-article-details">
+          <dl className="border-y pm-ruled text-ui" data-testid="card-article-details">
             {[
               ["Volume", `${article.volume}${issue}`],
               ["Article number", article.elocator],
@@ -435,29 +437,29 @@ function ArticleBody({ article }: { article: ArticlePage }) {
               ...(article.figureCount ? [["Figures", String(article.figureCount)]] : []),
               ...(article.tableCount ? [["Tables", String(article.tableCount)]] : []),
             ].map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-3"><dt className="text-muted-foreground">{k}</dt><dd className="pm-mono text-xs text-right">{v}</dd></div>
+              <div key={k} className="flex justify-between gap-3 py-2"><dt className="text-meta text-muted-foreground">{k}</dt><dd className="pm-mono text-meta text-right">{v}</dd></div>
             ))}
             {article.doi && (
-              <div className="pt-2 border-t"><dt className="text-muted-foreground mb-1">DOI</dt>
-                <dd><a href={doiUrl(article)} className="pm-mono text-xs text-primary hover:underline break-all inline-flex items-center gap-1">{article.doi} <ExternalLink className="h-3 w-3" /></a></dd></div>
+              <div className="py-2"><dt className="text-meta text-muted-foreground mb-1">DOI</dt>
+                <dd><a href={doiUrl(article)} className="pm-mono text-meta pm-link break-all inline-flex items-center gap-1">{article.doi} <ExternalLink className="h-3 w-3" aria-hidden="true" /></a></dd></div>
             )}
           </dl>
 
           {corresponding.length > 0 && (
-            <div id="correspondence" className="rounded-lg border bg-card p-4 text-sm scroll-mt-24 target:ring-2 target:ring-foreground/20">
+            <div id="correspondence" className="rounded-lg border bg-card p-4 text-ui scroll-mt-24 target:ring-2 target:ring-foreground/20">
               <div className="pm-eyebrow text-muted-foreground mb-2">Correspondence</div>
               {corresponding.map((au) => (
-                <div key={au.email}>{fullName(au)}<br /><a href={`mailto:${au.email}`} className="text-primary text-xs break-all">{au.email}</a></div>
+                <div key={au.email}>{fullName(au)}<br /><a href={`mailto:${au.email}`} className="pm-link text-meta break-all">{au.email}</a></div>
               ))}
             </div>
           )}
           <nav className="hidden lg:block lg:sticky lg:top-24 border-t pt-4" aria-label="On this page">
             <div className="pm-eyebrow text-muted-foreground mb-2">On this page</div>
-            <ul className="pm-toc space-y-0.5 text-sm border-l">
+            <ul className="pm-toc space-y-0.5 text-ui border-l">
               {toc.map(([id, label]) => (
                 <li key={id}>
                   <a href={`#${id}`} aria-current={activeId === id ? "location" : undefined}
-                    className={`block -ml-px border-l-2 pl-3 py-1 line-clamp-1 transition-colors ${activeId === id ? "border-primary text-foreground font-medium" : "border-transparent text-muted-foreground hover:text-primary"}`}>
+                    className={`block -ml-px border-l-2 pl-3 py-1 line-clamp-1 transition-colors ${activeId === id ? "border-foreground text-foreground font-medium" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
                     {label}
                   </a>
                 </li>

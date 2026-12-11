@@ -15,16 +15,16 @@ function FilterGroup({
     <div>
       <div className="pm-eyebrow text-muted-foreground mb-2">{title}</div>
       <div className="space-y-0.5">
-        {[{ value: "", label: "All", count: -1 }, ...options].map((o) => (
+        {[{ value: "", label: "All", count: -1 }, ...options.filter((o) => o.count > 0 || o.value === value)].map((o) => (
           <button
             key={o.value || "all"}
             onClick={() => onChange(o.value)}
-            className={`w-full flex items-center justify-between rounded-md px-2.5 py-1.5 text-sm text-left transition-colors ${
-              value === o.value ? "bg-muted text-primary font-medium" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+            className={`w-full flex items-center justify-between rounded-md px-2.5 py-1.5 text-ui text-left transition-colors ${
+              value === o.value ? "bg-muted text-foreground font-medium" : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
             <span className="truncate">{o.label}</span>
-            {o.count >= 0 && <span className="pm-mono text-[11px]">{o.count}</span>}
+            {o.count >= 0 && <span className="pm-mono text-xs">{o.count}</span>}
           </button>
         ))}
       </div>
@@ -82,7 +82,7 @@ export default function Articles() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Title, author, keyword or DOI"
-              aria-label="Search articles" className="flex-1 bg-transparent text-[15px] placeholder:text-muted-foreground outline-none py-2"
+              aria-label="Search articles" className="flex-1 bg-transparent text-ui placeholder:text-muted-foreground outline-none py-2"
               data-testid="input-archive-search"
             />
             <Button type="submit" size="sm">Search</Button>
@@ -116,28 +116,31 @@ export default function Articles() {
         <div className="min-w-0">
           <div className="flex items-center gap-3 flex-wrap mb-6">
             <Button variant="outline" size="sm" className="lg:hidden gap-1.5" onClick={() => setShowFilters(!showFilters)}>
-              <SlidersHorizontal className="h-3.5 w-3.5" /> Filters
+              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" /> Filters
             </Button>
-            <span className="pm-mono text-xs text-muted-foreground" data-testid="badge-article-count">
-              {results.length} result{results.length === 1 ? "" : "s"}
+            <span className="text-sm text-muted-foreground" data-testid="badge-article-count">
+              {results.length} {results.length === 1 ? "article" : "articles"}
             </span>
             {specialty && (
-              <a href={`/feeds/${specialtySlug(specialty)}.xml`} className="ml-auto text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1">
-                <Rss className="h-3.5 w-3.5" /> RSS for {specialty}
+              <a href={`/feeds/${specialtySlug(specialty)}.xml`} className="ml-auto text-meta text-muted-foreground hover:text-foreground inline-flex items-center gap-1">
+                <Rss className="h-3.5 w-3.5" aria-hidden="true" /> RSS for {specialty}
               </a>
             )}
             {activeFilters.map(([key, label]) => (
               <button key={key} onClick={() => setParam(key, "")}
-                className="text-xs rounded-full bg-muted text-primary px-2.5 py-1 flex items-center gap-1 hover:bg-muted">
-                {label} <X className="h-3 w-3" />
+                className="text-meta rounded-md border border-foreground bg-background text-foreground px-2.5 py-1 flex items-center gap-1 hover:bg-muted">
+                {label} <X className="h-3 w-3" aria-hidden="true" /><span className="sr-only"> (remove filter)</span>
               </button>
             ))}
           </div>
 
           {results.length > 0 ? (
-            <div className="space-y-4">
-              {results.map((a) => <ArticleCard key={a.slug} article={a} />)}
-            </div>
+            <>
+              <h2 className="sr-only">Articles</h2>
+              <div className="space-y-4">
+                {results.map((a) => <ArticleCard key={a.slug} article={a} />)}
+              </div>
+            </>
           ) : ARTICLES.length === 0 ? (
             <div className="rounded-2xl border border-dashed p-12 text-center pm-grid-light">
               <FileSearch className="h-8 w-8 text-muted-foreground mx-auto mb-4" />
@@ -145,12 +148,12 @@ export default function Articles() {
               <p className="text-muted-foreground max-w-lg mx-auto mb-6">
                 The first peer-reviewed articles will appear here as soon as they are published. Submissions remain open in every specialty.
               </p>
-              <Button asChild className="gap-2"><Link href="/submit"><Send className="h-4 w-4" aria-hidden="true" /> Submit a manuscript</Link></Button>
+              <Button asChild variant="submit" className="gap-2"><Link href="/submit">Submit a manuscript</Link></Button>
             </div>
           ) : (
             <div className="rounded-2xl border p-12 text-center">
               <p className="font-medium mb-1">No articles match these filters</p>
-              <p className="text-sm text-muted-foreground mb-4">Try a broader search or clear the filters.</p>
+              <p className="text-ui text-muted-foreground mb-4">Try a broader search or clear the filters.</p>
               <Button asChild variant="outline" size="sm"><Link href="/articles">Clear all</Link></Button>
             </div>
           )}

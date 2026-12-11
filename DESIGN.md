@@ -46,7 +46,7 @@ Metric-matched fallback faces keep the font swap from moving text.
 | foreground | 33 17% 10% (ink #1f1b16) | 39 35% 90% | Text, rules, ink buttons |
 | muted-foreground | 33 10% 40% | 39 7% 58% | Secondary text, icons |
 | border | 37 22% 86% | 36 7% 20% | Hairlines |
-| primary | 3 71% 41% (rosso #b3261e) | 8 75% 64% | Submit, the signature square |
+| primary | 3 71% 41% (rosso #b3261e) | 4 66% 49% (#cf352a, white text 5:1) | Submit, the signature square |
 | ring | ink | paper | Focus rings |
 
 All text pairs meet WCAG 2.1 AA (4.5:1) in both modes; verified with axe on every page.

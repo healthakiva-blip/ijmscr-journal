@@ -2,9 +2,9 @@ import Count from "@/components/motion/Count";
 import { Link } from "wouter";
 import PageShell, { Section } from "@/components/PageShell";
 import { JOURNAL } from "@shared/journal";
+import { Facts } from "@/components/Ruled";
 import { Check } from "lucide-react";
 
-const usd = (n: number) => `US$${n.toLocaleString("en-US")}`;
 
 export default function Fees() {
   const f = JOURNAL.fees;
@@ -17,23 +17,23 @@ export default function Fees() {
       updated="December 2026"
     >
       <Section id="apc" title="Article processing charge">
-        <div data-stats className="grid sm:grid-cols-3 gap-4 not-prose">
-          {([
+        <div data-stats className="not-prose">
+          <Facts rows={([
             ["Submission & review", f.submissionFee, "No fee to submit or to be reviewed"],
             ["Standard APC", f.standard, "Charged only after acceptance"],
             ["Partner institutions", f.partnerInstitution, "Flat fee for partnered medical colleges"],
-          ] as const).map(([k, v, d]) => (
-            <div key={k} className="rounded-xl border p-5">
-              <div className="pm-eyebrow text-muted-foreground">{k}</div>
-              <div className="font-serif text-3xl font-semibold mt-1"><Count value={v} prefix="US$" /></div>
-              <div className="text-sm text-muted-foreground mt-1">{d}</div>
-            </div>
-          ))}
+          ] as const).map(([k, v, d]) => [
+            k,
+            <>
+              <span className="font-serif text-2xl"><Count value={v} prefix="US$" /></span>
+              <span className="block text-meta text-muted-foreground mt-0.5">{d}</span>
+            </>,
+          ])} />
         </div>
         <p>
           There are no submission, page, colour-figure or supplementary-file charges. The partner rate applies when the
           corresponding author is affiliated with a medical college that has a signed partnership agreement with the
-          publisher; partner institutions are listed on the <Link href="/partners" className="text-primary underline">Partners</Link> page.
+          publisher; partner institutions are listed on the <Link href="/partners" className="pm-link">Partners</Link> page.
         </p>
       </Section>
 
@@ -52,12 +52,12 @@ export default function Fees() {
       <Section id="waivers" title="Waivers and discounts">
         <p>
           Authors who cannot pay the APC may request a full or partial waiver. Requests are considered on a case-by-case basis,
-          guided by the <a className="text-primary underline" href="https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups" target="_blank" rel="noopener noreferrer">World Bank country income classification</a> of
+          guided by the <a className="pm-link" href="https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups" target="_blank" rel="noopener noreferrer">World Bank country income classification</a> of
           the corresponding author's country and the authors' access to research funding.
         </p>
         <p>
           To request a waiver, tick the waiver option on the submission form or email{" "}
-          <a className="text-primary underline" href={`mailto:${JOURNAL.editorialEmail}`}>{JOURNAL.editorialEmail}</a> with the manuscript ID
+          <a className="pm-link" href={`mailto:${JOURNAL.editorialEmail}`}>{JOURNAL.editorialEmail}</a> with the manuscript ID
           before acceptance. The decision is communicated in writing before any invoice is issued.
         </p>
       </Section>

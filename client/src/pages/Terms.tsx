@@ -11,7 +11,7 @@ export default function Terms() {
     >
       <Section id="content" title="Articles and licensing">
         <p>
-          Articles are published open access under the <a className="text-primary underline" href={JOURNAL.license.url}>{JOURNAL.license.name}</a> licence.
+          Articles are published open access under the <a className="pm-link" href={JOURNAL.license.url}>{JOURNAL.license.name}</a> licence.
           Authors keep copyright. Anyone may read, download, copy, distribute, adapt and reuse them for any purpose, including
           commercially, provided the original article is properly cited.
         </p>

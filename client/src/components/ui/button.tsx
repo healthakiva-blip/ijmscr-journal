@@ -10,7 +10,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        // Ink is the default action colour. Red is reserved for submitting a manuscript (DESIGN.md: one red, used rarely).
         default:
+          "bg-foreground text-background border border-foreground hover:bg-foreground/90",
+        submit:
           "bg-primary text-primary-foreground border border-primary-border",
         destructive:
           "bg-destructive text-destructive-foreground border border-destructive-border",
