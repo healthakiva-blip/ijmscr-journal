@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Box, Layers, ScanLine, Brain, Loader2, Play, RotateCcw } from "lucide-react";
+import { Loader2, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /*
@@ -20,10 +20,10 @@ const POSTERS = [
 
 // NiiVue's SLICE_TYPE values
 const VIEWS = [
-  { id: 4, label: "3D render", icon: Box },
-  { id: 3, label: "Three planes", icon: Layers },
-  { id: 0, label: "Axial", icon: ScanLine },
-  { id: 2, label: "Sagittal", icon: Brain },
+  { id: 4, label: "3D", title: "3D render" },
+  { id: 3, label: "Planes", title: "Three planes" },
+  { id: 0, label: "Axial", title: "Axial" },
+  { id: 2, label: "Sagittal", title: "Sagittal" },
 ] as const;
 
 const MAPS = [
@@ -126,59 +126,69 @@ export default function ImagingLab() {
     nvRef.current?.setClipPlane(v === 0 ? [2, 0, 0] : [0.5 - v / 200, 270, 0]);
   };
 
+  const ready = state === "ready";
   return (
-    <div className="pm-instrument rounded-2xl overflow-hidden">
-      <div className="relative aspect-[4/3] sm:aspect-[16/10]">
+    <div className="pm-instrument rounded-2xl overflow-hidden dark:ring-1 dark:ring-white/15">
+      <div className="relative h-[260px] sm:h-[340px] lg:h-[420px]">
         <canvas
           ref={canvasRef}
-          className={`absolute inset-0 h-full w-full transition-opacity duration-slow ${state === "ready" ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 h-full w-full transition-opacity duration-slow ${ready ? "opacity-100" : "opacity-0"}`}
           aria-label="Interactive MRI viewer. Drag to rotate the 3D view or move the crosshair in the slice views."
           onPointerDown={() => setSpin(false)}
         />
-        {state !== "ready" && (
+        {!ready && (
           <div className="absolute inset-0 grid grid-cols-3 gap-px bg-[#efe9de]/10">
             {POSTERS.map((p) => (
-              <figure key={p.label} className="relative bg-[#12110f] flex items-center justify-center overflow-hidden">
-                <img src={p.src} alt={`${p.label} MRI slice of the MNI152 average brain`} className="max-h-full max-w-full object-contain opacity-80" loading="lazy" decoding="async" width={512} height={428} />
-                <figcaption className="absolute left-3 top-3 pm-mono text-xs text-[#efe9de]/75">{p.label.charAt(0) + p.label.slice(1).toLowerCase()}</figcaption>
+              <figure key={p.label} className="relative m-0 bg-black overflow-hidden">
+                {/* Black cell matches the scan's own background; the top strip keeps the label off the anatomy */}
+                <img src={p.src} alt={`${p.label} MRI slice of the MNI152 average brain`} className="absolute inset-0 h-full w-full object-contain object-center px-2 pb-2 pt-9 sm:px-4 sm:pb-4 sm:pt-10 brightness-90" loading="lazy" decoding="async" width={512} height={428} />
+                <figcaption className="absolute left-3 top-3 pm-mono text-xs text-[#efe9de]/75">{p.label}</figcaption>
               </figure>
             ))}
-            <div className="absolute inset-0 flex items-center justify-center bg-black/35">
-              <Button size="lg" onClick={open} disabled={state === "loading"} className="gap-2 bg-[#efe9de] text-[#1f1b16] hover:bg-white border-transparent focus-visible:ring-[#efe9de] focus-visible:ring-offset-[#12110f]">
-                {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-                {state === "loading" ? "Loading the scan…" : state === "error" ? "Try again" : "Open the 3D scan"}
-              </Button>
-            </div>
           </div>
         )}
-        <span className="absolute right-3 bottom-3 pm-mono text-xs text-[#efe9de]/70 pointer-events-none">
+      </div>
+
+      {/* Under the panels, so nothing covers the anatomy */}
+      <div className="border-t border-[#efe9de]/10 px-4 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[#efe9de] min-h-[3.5rem]">
+        {ready ? (
+          <p className="text-meta text-[#efe9de]/75">Drag to rotate the 3D view, or move the crosshair in the slice views.</p>
+        ) : (
+          <Button size="sm" onClick={open} disabled={state === "loading"} className="gap-2 bg-[#efe9de] text-[#1f1b16] hover:bg-white border-transparent focus-visible:ring-[#efe9de] focus-visible:ring-offset-[#12110f]">
+            {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
+            {state === "loading" ? "Loading the scan…" : state === "error" ? "Try again" : "Open the 3D scan"}
+          </Button>
+        )}
+        <span role="status" aria-live="polite" className="sr-only">
+          {state === "loading" ? "Loading the 3D scan" : state === "error" ? "The 3D scan could not be loaded" : ready ? "3D scan ready" : ""}
+        </span>
+        <span className="pm-mono text-xs text-[#efe9de]/70">
           <span className="hidden sm:inline">MNI ICBM152 · T1-weighted · </span>population average, not patient data
         </span>
       </div>
 
-      <div className="border-t border-[#efe9de]/10 p-4 grid gap-4 lg:grid-cols-[auto_auto_1fr] lg:items-center text-[#efe9de]">
-        <div role="group" aria-label="View" className="flex flex-wrap gap-1.5">
-          {VIEWS.map((v) => (
-            <button key={v.id} type="button" disabled={state !== "ready"} aria-pressed={view === v.id} onClick={() => pickView(v.id)}
-              className="pm-chip inline-flex items-center gap-1.5 rounded-md border border-[#efe9de]/15 px-3 py-1.5 text-xs disabled:opacity-40 aria-pressed:bg-[#efe9de] aria-pressed:text-[#1f1b16]">
-              <v.icon className="h-3.5 w-3.5" aria-hidden="true" /> {v.label}
+      <div className="border-t border-[#efe9de]/10 px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-nowrap text-[#efe9de]">
+        <div role="group" aria-label="View" className="inline-flex rounded-md border border-[#efe9de]/15 overflow-hidden shrink-0">
+          {VIEWS.map((v, i) => (
+            <button key={v.id} type="button" title={v.title} aria-label={v.title} disabled={!ready} aria-pressed={view === v.id} onClick={() => pickView(v.id)}
+              className={`pm-chip min-h-9 px-3 text-xs disabled:opacity-40 aria-pressed:bg-[#efe9de] aria-pressed:text-[#1f1b16] ${i > 0 ? "border-l border-[#efe9de]/15" : ""}`}>
+              {v.label}
             </button>
           ))}
         </div>
-        <div role="group" aria-label="Colour map" className="flex flex-wrap gap-1.5">
-          {MAPS.map((m) => (
-            <button key={m.id} type="button" disabled={state !== "ready"} aria-pressed={cmap === m.id} onClick={() => pickMap(m.id)}
-              className="pm-chip rounded-md border border-[#efe9de]/15 px-3 py-1.5 text-xs disabled:opacity-40 aria-pressed:bg-[#efe9de] aria-pressed:text-[#1f1b16]">
-              {m.label}
-            </button>
-          ))}
+        <div className="flex items-center gap-2 shrink-0">
+          <label htmlFor="mri-cmap" className="text-xs text-[#efe9de]/75 whitespace-nowrap">Colour map</label>
+          <select id="mri-cmap" value={cmap} disabled={!ready} onChange={(e) => pickMap(e.target.value)}
+            className="pm-chip min-h-9 rounded-md border border-[#efe9de]/15 bg-[#12110f] text-[#efe9de] px-2 text-xs disabled:opacity-40">
+            {MAPS.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+          </select>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-1 min-w-[14rem] w-full lg:w-auto">
           <label htmlFor="mri-cut" className="text-xs text-[#efe9de]/75 whitespace-nowrap">Cut away</label>
-          <input id="mri-cut" type="range" min={0} max={100} value={cut} disabled={state !== "ready" || view !== 4}
-            onChange={(e) => setDepth(Number(e.target.value))} className="pm-range flex-1 disabled:opacity-40" />
-          <button type="button" disabled={state !== "ready"} onClick={() => { setDepth(0); pickView(4); nvRef.current?.setRenderAzimuthElevation(120, 12); setSpin(true); }}
-            className="pm-chip inline-flex items-center gap-1 rounded-md border border-[#efe9de]/15 px-3 py-1.5 text-xs disabled:opacity-40" aria-label="Reset the view">
+          <input id="mri-cut" type="range" min={0} max={100} value={cut} disabled={!ready || view !== 4}
+            onChange={(e) => setDepth(Number(e.target.value))} className="pm-range flex-1 min-w-0 disabled:opacity-40" />
+          <button type="button" disabled={!ready} onClick={() => { setDepth(0); pickView(4); nvRef.current?.setRenderAzimuthElevation(120, 12); setSpin(true); }}
+            className="pm-chip inline-flex items-center gap-1 rounded-md border border-[#efe9de]/15 min-h-9 px-3 text-xs disabled:opacity-40" aria-label="Reset the view">
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Reset
           </button>
         </div>

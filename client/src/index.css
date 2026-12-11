@@ -409,7 +409,7 @@ h1.font-serif, h2.font-serif { font-weight: 400; }
 .pm-chip { transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
 .pm-chip:not(:disabled):hover { border-color: hsl(40 30% 90% / .45); }
 .pm-chip:focus-visible, .pm-range:focus-visible { outline: 2px solid #efe9de; outline-offset: 2px; }
-.pm-range { accent-color: #e8705e; height: 1.5rem; }
+.pm-range { accent-color: #efe9de; height: 1.5rem; }
 
 /* Speaking indicator on the Listen button */
 .pm-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-left: 2px; }

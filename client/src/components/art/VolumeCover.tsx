@@ -26,7 +26,8 @@ export default function VolumeCover({ volume = 1, year = JOURNAL.firstYear, clas
         <line x1={M} x2={W - M} y1="102" y2="102" stroke={INK} strokeWidth="1" />
         {/* Forms */}
         <g className="pm-cover-forms">
-          <circle cx={W - M - 96} cy="214" r="96" fill={RED} />
+          {/* r = 104: three grid columns wide, its left edge on the fourth column line (x = cols[3]) */}
+          <circle cx={cols[3] + 104} cy="222" r="104" fill={RED} />
           <path d={`M ${W - M} 318 A 152 152 0 0 0 ${W - M - 152} 470 L ${W - M} 470 Z`} fill={INK} />
         </g>
         {/* The volume numeral */}

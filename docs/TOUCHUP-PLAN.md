@@ -53,6 +53,38 @@ no new dependencies without a reason, policy-page wording untouched unless the o
 - Closing movement without cards; colophon footer with real colophon facts; phone menu with group labels.
 - Plain section titles instead of slogans (owner approves the copy).
 
+### Round 2 spec (lead's composition, 11 Dec 2026)
+
+Grid: inside `max-w-7xl px-4 sm:px-6` (1232px wide at desktop), `lg:grid-cols-6 gap-x-6` (one column ≈ 185px).
+Every movement after the hero puts its label in column 1 (a mono folio "01"… plus a 13px muted label) and its
+content in columns 2–6. Movements are 128px apart (`pt-32` desktop, `pt-20` phone); parts inside a movement 48–64px.
+No hairline-to-the-margin labels any more; the left column is the vertical axis.
+
+1. **Masthead and cover.** Text in columns 1–4: h1 (unchanged), lede, one red Submit and the "Author guidelines"
+   text link. No hero search (the header search and Ctrl/⌘K remain). The folio line moves to the running head.
+   Cover in columns 5–6, top-aligned with the h1. Phones: h1, then the cover at about 60% width, then lede and actions.
+   Facts strip below, full width, six cells: To submit, Publication fee, Partner institutions (serif numerals,
+   tabular), Peer review, Licence, Language (sans 15/500). Phones 2×3. One-line fee note under it.
+2. **01 Contents.** h2 "New articles" (or "The first articles are in peer review now"); the ruled contents list;
+   "All articles" link at the end of the list.
+3. **02 Scope.** h2 "Specialties"; ruled index in three columns; leaders and counts only once the journal has
+   five or more articles.
+4. **03 In the browser.** h2 "Imaging"; the lead; the MRI instrument across columns 2–6; the credit line under it.
+5. **04 For authors.** h2 "From submission to publication"; the pipeline (five steps in the five content columns);
+   "We publish" as a ruled four-column list of article types; h3 "Editors and reviewers" with its paragraph and one
+   ink text link "Apply to the editorial board".
+6. **05 Transparency.** h2 "Discovery and indexing"; the four discovery notes; the indexing roadmap (columns 2–4)
+   beside machine access (columns 5–6), both ruled lists.
+7. **Alerts.** A single hairline row: label, short text, an input with a bottom border only, a text Subscribe button.
+
+Chrome: a 32px running head above the header bar on desktop (not sticky): "Volume 1 · 2027" in mono on the left,
+"Open access · CC BY 4.0 · eISSN application in progress" on the right (values from shared/journal.ts). Footer on
+the same 6-column grid: brand and scope (1–2), Publish (3), Journal (4), Machine access (5), Colophon (6):
+"Set in Source Serif 4, IBM Plex Sans and IBM Plex Mono. Published by {publisher}, {location}. Articles are
+licensed {licence}." MRI: panel about 420px tall with slices contained, the "Open the 3D scan" control not covering
+anatomy, controls on one row (view as a segmented control, colour map as a select, the cut slider), a visible
+hairline frame in dark mode. Cover circle snapped to the cover's grid (r = 104).
+
 ## Round 3: the article as a printed page
 
 - One summary object: Key points as a ruled list; the visual abstract as an image link or one figure.
@@ -99,6 +131,19 @@ LCP 0.4 s desktop / 0.77 s mobile on slow 4G, 42 tests. Review: docs/reviews/202
 (all Critical and Important items fixed). Still open from the review, for later rounds: about 90 `text-sm`
 uses to map onto the scale, remaining arbitrary display sizes, Ethics section title "COPE Compliance
 Statement" (owner call), the MRI panel (Round 2).
+
+## Round 2 status: done on branch `touchup/r2-home`
+
+Home on one 6-column grid with five numbered movements; hero without the search box, cover beside the text from
+`md` up with the text block centred against it; six-cell facts strip (2×3 phones, 3×2 tablets, one row desktop);
+"We publish" and the discovery notes on the column lines. Deliberate exception: the specialty index keeps three
+columns inside the 5-column field, because the names do not fit 185px columns. Running head on desktop; footer on
+the grid with a Colophon that names the typefaces only (publisher and licence are already in the bottom bar).
+MRI panel 420px on black cells, labels in their own strip, open button and status under the panels, one control row,
+slider in paper not coral. Unsupported empty-state claim "The first articles are in peer review now" replaced with
+"Volume 1 is open for submissions". Checks: docs/reviews/2026-12-11/r2-checks.md; review:
+docs/reviews/2026-12-11/r2-review.md. Left for later rounds: `text-sm` and arbitrary sizes (Round 5), the MRI
+crosshair colour (functional, visible only in the opened viewer), "Volume 1" is fixed text until Volume 2 exists.
 
 ## Owner decisions still open
 

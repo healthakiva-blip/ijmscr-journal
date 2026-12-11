@@ -115,6 +115,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           Preview build. The article shown is a labelled test file, and the forms are not connected.
         </p>
       )}
+      {/* Running head: folio information, desktop only, scrolls away. Static values only, so server and client render the same. */}
+      <div className="hidden lg:block h-8 border-b bg-background text-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
+          <span className="pm-mono text-foreground">Volume 1 · {JOURNAL.firstYear}</span>
+          <span className="text-muted-foreground">
+            Open access · {JOURNAL.license.name} · {JOURNAL.eissn ? `eISSN ${JOURNAL.eissn}` : "eISSN application in progress"}
+          </span>
+        </div>
+      </div>
       <header className="sticky top-0 z-50 bg-background border-b">
         <div className="pm-progress" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-6">
@@ -214,8 +223,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       <Seam from="page" to="colophon" />
       <footer className="bg-muted text-foreground">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-0 pb-12 grid gap-x-6 gap-y-10 grid-cols-2 lg:grid-cols-12">
-          <div className="col-span-2 lg:col-span-5 space-y-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-0 pb-12 grid gap-x-6 gap-y-10 grid-cols-2 lg:grid-cols-6">
+          <div className="col-span-2 space-y-4">
             <div className="flex items-start gap-3">
               <LogoMark className="h-[18px] w-[18px] mt-px" />
               <Wordmark />
@@ -229,7 +238,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             { h: "Publish", l: [["Submit manuscript", "/submit"], ["Track manuscript", "/track"], ["Author guidelines", "/guidelines"], ["Fees & waivers", "/fees"], ["Peer review", "/peer-review"], ["Ethics", "/ethics"]] },
             { h: "Journal", l: [["Articles", "/articles"], ["About", "/about"], ["Editorial board", "/editorial-board"], ["Policies", "/policies"], ["Publisher & ownership", "/publisher"], ["Contact", "/contact"]] },
           ].map((col) => (
-            <div key={col.h} className="lg:col-span-2">
+            <div key={col.h}>
               <div className="pm-eyebrow mb-3">{col.h}</div>
               <ul className="space-y-1 text-sm">
                 {col.l.map(([label, href]) => (
@@ -238,13 +247,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </ul>
             </div>
           ))}
-          <div className="col-span-2 lg:col-span-3">
+          <div>
             <div className="pm-eyebrow mb-3">Machine access</div>
-            <ul className="flex flex-wrap gap-x-5 lg:block lg:space-y-1 text-sm">
+            <ul className="space-y-1 text-sm">
               <li><a href="/oai?verb=Identify" className="inline-block py-1 text-foreground/80 transition-colors duration-fast hover:text-foreground hover:underline">OAI-PMH <span className="pm-mono text-xs">/oai</span></a></li>
               <li><a href="/sitemap.xml" className="inline-block py-1 text-foreground/80 transition-colors duration-fast hover:text-foreground hover:underline">Sitemap <span className="pm-mono text-xs">/sitemap.xml</span></a></li>
               <li><a href="/feed.xml" className="inline-block py-1 text-foreground/80 transition-colors duration-fast hover:text-foreground hover:underline">RSS feed <span className="pm-mono text-xs">/feed.xml</span></a></li>
             </ul>
+          </div>
+          <div>
+            <div className="pm-eyebrow mb-3">Colophon</div>
+            <p className="text-meta text-muted-foreground">
+              Set in Source Serif 4, IBM Plex Sans and IBM Plex Mono.
+            </p>
           </div>
         </div>
         <div className="border-t">
