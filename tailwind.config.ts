@@ -5,6 +5,12 @@ export default {
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      // Type scale additions (Round 1): meta 13px for labels and captions, ui 15px for list rows and controls.
+      // Everything else uses the defaults: xs 12, sm 14, base 16, lg 18, xl 20, 2xl 24 and the display sizes.
+      fontSize: {
+        meta: ["0.8125rem", { lineHeight: "1.45" }],
+        ui: ["0.9375rem", { lineHeight: "1.55" }],
+      },
       borderRadius: {
         lg: ".5625rem", /* 9px */
         md: ".375rem", /* 6px */
